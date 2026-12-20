@@ -180,6 +180,16 @@ APPS = [
             {"pattern": r"^YTKACE_.*_YouTube_iOS16_[\d.]+\.ipa$"},
         ],
     },
+    {
+        "slug": "open-screen-sharing", "repo": "nekohasekai/open-screen-sharing",
+        "name": "Open Screen Sharing",
+        "developer": "nekohasekai", "subtitle": "开源远程桌面客户端",
+        "description": "开源远程桌面客户端：连接局域网内的 Mac 屏幕共享，也支持 RDP 协议远程 Windows 等设备，支持语音传输。",
+        "tint": "5e5ce6", "category": "utilities",
+        "icon": "https://github.com/nekohasekai/open-screen-sharing/releases/latest/download/icon.png",
+        "screenshots": [],
+        "asset_pattern": r"^OpenScreenSharing\.ipa$", "asset_template": "OpenScreenSharing.ipa",
+    },
 ]
 
 
@@ -474,7 +484,7 @@ def main():
         rows.append((cfg, entry))
     news.sort(key=lambda n: n["date"], reverse=True)
     source = {
-        "name": "HandSonic's Repo",
+        "name": "HandSonic Source",
         "identifier": "io.github.sheyliu.ios-altstore-source",
         "subtitle": "常用开源 iOS 软件合集，每周自动同步上游更新",
         "description": "收录 Facet、GestaltX、WCLab、BattLab、Orca、Eros-FE、BiliSail、BiliFast、cilicili、轻哩 LiLite 等开源 iOS 软件。IPA 均直接链接各上游 GitHub Release，未作修改；每周一自动同步最新版。",
@@ -492,7 +502,7 @@ def main():
 
 def write_readme(rows):
     lines = [
-        "# HandSonic's Repo",
+        "# HandSonic Source",
         "",
         "把下面链接添加到 AltStore / SideStore 的「源」里即可：",
         "",
