@@ -23,12 +23,12 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE_URL = "https://raw.githubusercontent.com/sheyliu/ios-altstore-source/main/apps.json"
+SOURCE_URL = "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/apps.json"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
-# Reloc: upstream (Reukix/Reloc) currently publishes no IPA asset, so this
-# entry is skipped until an IPA appears there or this repo is pointed at a
-# fork that builds one (e.g. "sheyliu/Reloc").
+# Reloc: upstream (Reukix/Reloc) publishes no IPA, so the entry points at
+# the hndsonc/Reloc fork, whose Actions sync upstream weekly and build an
+# unsigned IPA release whenever the source changes.
 APPS = [
     {
         "slug": "facet", "repo": "huami1314/Facet", "name": "Facet",
@@ -139,13 +139,42 @@ APPS = [
         "asset_pattern": r"^LiLite-.*\.ipa$", "asset_template": "LiLite-{v}-unsigned.ipa",
     },
     {
-        "slug": "reloc", "repo": "Reukix/Reloc", "name": "Reloc",
+        "slug": "reloc", "repo": "hndsonc/Reloc", "name": "Reloc",
         "developer": "Reukix", "subtitle": "本机虚拟外设定位模拟",
-        "description": "iPhone/iPad 本机虚拟外设定位模拟工具：创建虚拟外设注入模拟坐标，支持定格定位、轨迹模拟、虚拟摇杆与快捷指令，无需电脑、配对文件或实体外设。项目已停更。",
+        "description": "iPhone/iPad 本机虚拟外设定位模拟工具：创建虚拟外设注入模拟坐标，支持定格定位、轨迹模拟、虚拟摇杆与快捷指令，无需电脑、配对文件或实体外设。项目已停更；此 IPA 由 fork 仓库 Actions 从上游源码构建并注入 MFi 凭据。",
         "tint": "34c759", "category": "navigation",
         "icon": "https://raw.githubusercontent.com/Reukix/Reloc/main/docs/icon.png",
         "screenshots": [],
         "asset_pattern": r"^Reloc.*\.ipa$", "asset_template": "Reloc.ipa",
+    },
+    {
+        "slug": "ireloc", "repo": "copymuse/iReloc", "name": "iReloc",
+        "developer": "copymuse", "subtitle": "虚拟外设 GPS 定位模拟",
+        "description": "iOS 外设级定位模拟工具（虚拟外设 GPS）：通过虚拟外设向系统注入模拟坐标，支持轨迹模拟与防回弹等功能。IPA 直接链接上游 Release。",
+        "tint": "30b0c7", "category": "navigation",
+        "icon": "https://raw.githubusercontent.com/copymuse/iReloc/main/docs/icon.png",
+        "screenshots": ["https://raw.githubusercontent.com/copymuse/iReloc/main/docs/home.jpg"],
+        "asset_pattern": r"^iReloc-.*\.ipa$", "asset_template": "iReloc-v{v}.ipa",
+    },
+    {
+        # Merged from the former hndsonc/ytkace-altstore source. Two IPA
+        # variants per release: current YouTube (iOS 17+) and an iOS 16
+        # build; AltStore picks by minOSVersion.
+        "slug": "ytkace", "repo": "itzzace/ytkace", "name": "YouTube (YTKACE)",
+        "developer": "itzzace", "subtitle": "YTKACE 增强版 YouTube",
+        "description": "YTKACE 增强版 YouTube：去广告、下载、后台播放、SponsorBlock、Liquid Glass 界面等。包含两个版本：新版 YouTube（iOS 17+）与 iOS 16 专用版，AltStore 会按系统版本自动选择。",
+        "tint": "bf0013", "category": "entertainment",
+        "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/01/77/e7/0177e7c3-4911-c8e3-3a9f-c3b4c25ccad0/logo_youtube_2024_q4_color-0-0-1x_U007emarketing-0-0-0-7-0-0-0-85-220.png/512x512bb.jpg",
+        "screenshots": [
+            "https://raw.githubusercontent.com/itzzace/ytkace/main/screenshots/framed/settings.png",
+            "https://raw.githubusercontent.com/itzzace/ytkace/main/screenshots/framed/video-download-menu.png",
+            "https://raw.githubusercontent.com/itzzace/ytkace/main/screenshots/framed/audio-player.png",
+            "https://raw.githubusercontent.com/itzzace/ytkace/main/screenshots/framed/glass-menu.png",
+        ],
+        "assets": [
+            {"pattern": r"^YTKACE_.*_YouTube_(?!iOS16_)[\d.]+\.ipa$"},
+            {"pattern": r"^YTKACE_.*_YouTube_iOS16_[\d.]+\.ipa$"},
+        ],
     },
 ]
 
@@ -166,18 +195,22 @@ def latest_release(cfg):
         with http(f"https://api.github.com/repos/{repo}/releases/latest") as r:
             rel = json.load(r)
         ipas = [a for a in rel.get("assets", []) if a["name"].lower().endswith(".ipa")]
-        pat = re.compile(cfg["asset_pattern"])
-        chosen = next((a for a in ipas if pat.search(a["name"])), None)
-        if chosen is None and ipas:
-            chosen = max(ipas, key=lambda a: a["size"])
-        if chosen is None:
-            raise RuntimeError(f"{repo} latest release {rel.get('tag_name')} has no IPA asset")
+        specs = cfg.get("assets") or [{"pattern": cfg["asset_pattern"]}]
+        chosen_list = []
+        for spec in specs:
+            pat = re.compile(spec["pattern"])
+            chosen = next((a for a in ipas if pat.search(a["name"])), None)
+            if chosen is None and len(specs) == 1 and ipas:
+                chosen = max(ipas, key=lambda a: a["size"])
+            if chosen is None:
+                raise RuntimeError(f"{repo} latest release {rel.get('tag_name')} has no IPA asset matching {spec['pattern']}")
+            chosen_list.append({"name": chosen["name"], "url": chosen["browser_download_url"],
+                                "size": chosen["size"], "updated_at": chosen["updated_at"]})
         return {
             "tag": rel["tag_name"], "body": rel.get("body") or "",
-            "published_at": rel.get("published_at") or chosen["updated_at"],
+            "published_at": rel.get("published_at") or chosen_list[0]["updated_at"],
             "html_url": rel["html_url"],
-            "asset": {"name": chosen["name"], "url": chosen["browser_download_url"],
-                      "size": chosen["size"], "updated_at": chosen["updated_at"]},
+            "assets": chosen_list,
         }
     except urllib.error.HTTPError as e:
         if e.code not in (403, 429):
@@ -198,6 +231,8 @@ def latest_release(cfg):
         raise RuntimeError(f"{repo}: cannot resolve latest tag from {loc!r}")
     tag = urllib.request.unquote(m.group(1))
     version = tag[1:] if tag.startswith("v") else tag
+    if "assets" in cfg:
+        raise RuntimeError(f"{repo}: multi-asset app needs the GitHub API (rate limited)")
     asset_name = cfg["asset_template"].format(v=version)
     url = f"https://github.com/{repo}/releases/download/{tag}/{asset_name}"
     with http(url, method="HEAD") as r:
@@ -207,8 +242,8 @@ def latest_release(cfg):
         "tag": tag, "body": "",
         "published_at": updated.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "html_url": f"https://github.com/{repo}/releases/tag/{tag}",
-        "asset": {"name": asset_name, "url": url, "size": size,
-                  "updated_at": updated.strftime("%Y-%m-%dT%H:%M:%SZ")},
+        "assets": [{"name": asset_name, "url": url, "size": size,
+                    "updated_at": updated.strftime("%Y-%m-%dT%H:%M:%SZ")}],
     }
 
 
@@ -259,12 +294,20 @@ def extract_icon(zf, app, slug):
         if not (n.startswith(f"Payload/{app}/") and n.lower().endswith(".png")):
             continue
         base = n.rsplit("/", 1)[-1].lower()
-        if "icon" not in base:
+        if "icon" not in base or n.count("/") > 2:
             continue
         data = zf.read(n)
         if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n":
             continue
-        w, h = struct.unpack(">II", data[16:24])
+        # Find IHDR (iOS-optimized CgBI PNGs have a CgBI chunk before it).
+        w = h = 0
+        pos = 8
+        while pos + 8 <= len(data):
+            length = struct.unpack(">I", data[pos:pos + 4])[0]
+            if data[pos + 4:pos + 8] == b"IHDR":
+                w, h = struct.unpack(">II", data[pos + 8:pos + 16])
+                break
+            pos += 12 + length
         if w == h and w * h > best_area:
             best, best_area = data, w * h
     if best is None:
@@ -273,31 +316,49 @@ def extract_icon(zf, app, slug):
     out.parent.mkdir(exist_ok=True)
     if not out.exists() or out.read_bytes() != best:
         out.write_bytes(best)
-    return f"https://raw.githubusercontent.com/sheyliu/ios-altstore-source/main/icons/{slug}.png"
+    return f"https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/{slug}.png"
 
 
 def build_entry(cfg):
     rel = latest_release(cfg)
-    asset = rel["asset"]
-    with http(asset["url"]) as r:
-        data = r.read()
-    if len(data) != asset["size"]:
-        raise RuntimeError(f"{cfg['repo']}: size mismatch {len(data)} != {asset['size']}")
-    sha = hashlib.sha256(data).hexdigest()
-    zf, app, info, privacy, entitlements = parse_ipa(data)
-    version = str(info.get("CFBundleShortVersionString") or rel["tag"].lstrip("v"))
-    build = str(info.get("CFBundleVersion") or version)
-    min_os = str(info.get("MinimumOSVersion") or "16.0")
-    bundle = info.get("CFBundleIdentifier")
-    if not bundle:
-        raise RuntimeError(f"{cfg['repo']}: no bundle id in IPA")
-    date = asset["updated_at"]
     notes = rel["body"].strip()
     if len(notes) > 1500:
         notes = notes[:1500].rstrip() + "…"
-    if not notes:
-        notes = f"{cfg['name']} {version}（上游 {rel['tag']}）。"
-    icon = cfg["icon"] or extract_icon(zf, app, cfg["slug"])
+    versions = []
+    bundle = privacy = entitlements = icon = None
+    for asset in rel["assets"]:
+        with http(asset["url"]) as r:
+            data = r.read()
+        if len(data) != asset["size"]:
+            raise RuntimeError(f"{cfg['repo']}: size mismatch {len(data)} != {asset['size']}")
+        sha = hashlib.sha256(data).hexdigest()
+        zf, app, info, priv, ent = parse_ipa(data)
+        version = str(info.get("CFBundleShortVersionString") or rel["tag"].lstrip("v"))
+        build = str(info.get("CFBundleVersion") or version)
+        min_os = str(info.get("MinimumOSVersion") or "16.0")
+        if bundle is None:
+            bundle = info.get("CFBundleIdentifier")
+            privacy, entitlements = priv, ent
+            # Prefer the real icon extracted from the IPA (committed to
+            # icons/); fall back to the configured upstream icon URL.
+            icon = extract_icon(zf, app, cfg["slug"]) or cfg["icon"]
+        if not bundle:
+            raise RuntimeError(f"{cfg['repo']}: no bundle id in IPA")
+        versions.append({
+            "version": version,
+            "buildVersion": build,
+            "date": asset["updated_at"],
+            "localizedDescription": notes or f"{cfg['name']} {version}（上游 {rel['tag']}）。",
+            "downloadURL": asset["url"],
+            "size": asset["size"],
+            "sha256": sha,
+            "minOSVersion": min_os,
+        })
+        print(f"{cfg['name']}: {version} (build {build}, iOS {min_os}+, {asset['size']} bytes)")
+    first = versions[0]
+    version, date = first["version"], first["date"]
+    notes = first["localizedDescription"]
+    asset = rel["assets"][0]
     entry = {
         "name": cfg["name"],
         "bundleIdentifier": bundle,
@@ -308,16 +369,7 @@ def build_entry(cfg):
         "tintColor": cfg["tint"],
         "category": cfg["category"],
         "screenshots": cfg["screenshots"],
-        "versions": [{
-            "version": version,
-            "buildVersion": build,
-            "date": date,
-            "localizedDescription": notes,
-            "downloadURL": asset["url"],
-            "size": asset["size"],
-            "sha256": sha,
-            "minOSVersion": min_os,
-        }],
+        "versions": versions,
         "appPermissions": {"entitlements": entitlements, "privacy": privacy},
         # Legacy fields for older AltStore versions.
         "version": version,
@@ -336,7 +388,6 @@ def build_entry(cfg):
         "url": rel["html_url"],
         "notify": False,
     }
-    print(f"{cfg['name']}: {version} (build {build}, iOS {min_os}+, {asset['size']} bytes)")
     return entry, news
 
 
@@ -368,13 +419,13 @@ def main():
         rows.append((cfg, entry))
     news.sort(key=lambda n: n["date"], reverse=True)
     source = {
-        "name": "Shey 的 AltStore 源",
+        "name": "HandSonic's Repo",
         "identifier": "io.github.sheyliu.ios-altstore-source",
         "subtitle": "常用开源 iOS 软件合集，每周自动同步上游更新",
         "description": "收录 Facet、GestaltX、WCLab、BattLab、Orca、Eros-FE、BiliSail、BiliFast、cilicili、轻哩 LiLite 等开源 iOS 软件。IPA 均直接链接各上游 GitHub Release，未作修改；每周一自动同步最新版。",
-        "iconURL": "https://raw.githubusercontent.com/sheyliu/ios-altstore-source/main/icons/source.png",
+        "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/source.png",
         "tintColor": "0a84ff",
-        "website": "https://github.com/sheyliu/ios-altstore-source",
+        "website": "https://github.com/hndsonc/ios-altstore-source",
         "sourceURL": SOURCE_URL,
         "apps": entries,
         "news": news[:10],
@@ -386,7 +437,7 @@ def main():
 
 def write_readme(rows):
     lines = [
-        "# Shey 的 AltStore / SideStore 源",
+        "# HandSonic's Repo",
         "",
         "把下面链接添加到 AltStore / SideStore 的「源」里即可：",
         "",
