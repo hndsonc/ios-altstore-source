@@ -164,6 +164,10 @@ APPS = [
         "developer": "itzzace", "subtitle": "YTKACE 增强版 YouTube",
         "description": "YTKACE 增强版 YouTube：去广告、下载、后台播放、SponsorBlock、Liquid Glass 界面等。包含两个版本：新版 YouTube（iOS 17+）与 iOS 16 专用版，AltStore 会按系统版本自动选择。",
         "tint": "bf0013", "category": "entertainment",
+        # The IPA's primary icon file is a transparent glyph (red play
+        # button, no background); the official App Store artwork below
+        # renders better in the source list, so prefer it over extraction.
+        "prefer_configured_icon": True,
         "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/01/77/e7/0177e7c3-4911-c8e3-3a9f-c3b4c25ccad0/logo_youtube_2024_q4_color-0-0-1x_U007emarketing-0-0-0-7-0-0-0-85-220.png/512x512bb.jpg",
         "screenshots": [
             "https://raw.githubusercontent.com/itzzace/ytkace/main/screenshots/framed/settings.png",
@@ -287,29 +291,75 @@ def extract_entitlements(zf, app, info):
     return sorted(keys)
 
 
-def extract_icon(zf, app, slug):
-    """Save the largest loose AppIcon PNG from the .app into icons/<slug>.png."""
-    best, best_area = None, 0
+def _png_size(data):
+    if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n":
+        return 0, 0
+    # Find IHDR (iOS-optimized CgBI PNGs have a CgBI chunk before it).
+    pos = 8
+    while pos + 8 <= len(data):
+        length = struct.unpack(">I", data[pos:pos + 4])[0]
+        if data[pos + 4:pos + 8] == b"IHDR":
+            return struct.unpack(">II", data[pos + 8:pos + 16])
+        pos += 12 + length
+    return 0, 0
+
+
+def _icon_stem(base):
+    """'AppIcon60x60@3x.png' / 'icon1@2x~ipad.png' -> 'appicon60x60' / 'icon1'."""
+    stem = base.lower()
+    if stem.endswith(".png"):
+        stem = stem[:-4]
+    stem = re.sub(r"(@\dx)?(~ipad|~iphone)?$", "", stem)
+    return stem
+
+
+def extract_icon(zf, app, slug, info):
+    """Save the primary AppIcon PNG from the .app into icons/<slug>.png.
+
+    The primary icon is identified from Info.plist (CFBundlePrimaryIcon);
+    alternate icons (CFBundleAlternateIcons) must never be picked — e.g.
+    YouTube ships loose alternate icons (icon1…icon7) larger than its
+    primary logo file, and picking the largest *icon*.png grabbed a
+    retro-TV alternate instead of the YouTube logo.
+    """
+    primary, alternate = set(), set()
+    for key in ("CFBundleIcons", "CFBundleIcons~ipad"):
+        icons = info.get(key) or {}
+        prim = icons.get("CFBundlePrimaryIcon") or {}
+        for name in prim.get("CFBundleIconFiles") or []:
+            primary.add(name.lower())
+        if prim.get("CFBundleIconName"):
+            primary.add(str(prim["CFBundleIconName"]).lower())
+        for alt in (icons.get("CFBundleAlternateIcons") or {}).values():
+            for name in (alt or {}).get("CFBundleIconFiles") or []:
+                alternate.add(name.lower())
+    for name in info.get("CFBundleIconFiles") or []:
+        primary.add(name.lower())
+    if info.get("CFBundleIconName"):
+        primary.add(str(info["CFBundleIconName"]).lower())
+
+    best_primary = best_other = None
+    best_primary_area = best_other_area = 0
     for n in zf.namelist():
         if not (n.startswith(f"Payload/{app}/") and n.lower().endswith(".png")):
             continue
-        base = n.rsplit("/", 1)[-1].lower()
-        if "icon" not in base or n.count("/") > 2:
+        if n.count("/") > 2:
+            continue
+        base = n.rsplit("/", 1)[-1]
+        stem = _icon_stem(base)
+        is_primary = stem in primary or (
+            stem not in alternate and any(stem.startswith(p) for p in primary))
+        if not is_primary and ("icon" not in base.lower() or stem in alternate):
             continue
         data = zf.read(n)
-        if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n":
+        w, h = _png_size(data)
+        if w != h or w == 0:
             continue
-        # Find IHDR (iOS-optimized CgBI PNGs have a CgBI chunk before it).
-        w = h = 0
-        pos = 8
-        while pos + 8 <= len(data):
-            length = struct.unpack(">I", data[pos:pos + 4])[0]
-            if data[pos + 4:pos + 8] == b"IHDR":
-                w, h = struct.unpack(">II", data[pos + 8:pos + 16])
-                break
-            pos += 12 + length
-        if w == h and w * h > best_area:
-            best, best_area = data, w * h
+        if is_primary and w * h > best_primary_area:
+            best_primary, best_primary_area = data, w * h
+        elif not is_primary and w * h > best_other_area:
+            best_other, best_other_area = data, w * h
+    best = best_primary or best_other
     if best is None:
         return None
     out = ROOT / "icons" / f"{slug}.png"
@@ -339,9 +389,14 @@ def build_entry(cfg):
         if bundle is None:
             bundle = info.get("CFBundleIdentifier")
             privacy, entitlements = priv, ent
-            # Prefer the real icon extracted from the IPA (committed to
-            # icons/); fall back to the configured upstream icon URL.
-            icon = extract_icon(zf, app, cfg["slug"]) or cfg["icon"]
+            # Prefer the real primary icon extracted from the IPA
+            # (committed to icons/); fall back to the configured upstream
+            # icon URL. Apps flagged prefer_configured_icon skip
+            # extraction (e.g. transparent-glyph primary icons).
+            if cfg.get("prefer_configured_icon"):
+                icon = cfg["icon"]
+            else:
+                icon = extract_icon(zf, app, cfg["slug"], info) or cfg["icon"]
         if not bundle:
             raise RuntimeError(f"{cfg['repo']}: no bundle id in IPA")
         versions.append({
