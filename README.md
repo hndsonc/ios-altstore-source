@@ -1,0 +1,27 @@
+# Shey 的 AltStore / SideStore 源
+
+把下面链接添加到 AltStore / SideStore 的「源」里即可：
+
+```text
+https://raw.githubusercontent.com/sheyliu/ios-altstore-source/main/apps.json
+```
+
+[添加到 AltStore](altstore://source?url=https://raw.githubusercontent.com/sheyliu/ios-altstore-source/main/apps.json) · [添加到 SideStore](sidestore://source?url=https://raw.githubusercontent.com/sheyliu/ios-altstore-source/main/apps.json)
+
+IPA 均直接链接各上游 GitHub Release，未作修改。GitHub Actions 每周一 10:00（Asia/Singapore）自动同步上游最新版，也可在 Actions 页手动触发。
+
+| 软件 | 版本 | 最低 iOS | 上游仓库 |
+|---|---|---|---|
+| Facet | 0.2.5 | 16.0 | [huami1314/Facet](https://github.com/huami1314/Facet) |
+| GestaltX | 1.1.1 | 26.0 | [huami1314/GestaltX](https://github.com/huami1314/GestaltX) |
+| WCLab | 2.0.5 | 16.0 | [huami1314/WCLab](https://github.com/huami1314/WCLab) |
+| BattLab | 0.1.2 | 16.0 | [huami1314/BattLab](https://github.com/huami1314/BattLab) |
+| Orca | 0.1.10 | 26.0 | [huami1314/orca-ios](https://github.com/huami1314/orca-ios) |
+| Eros-FE | 1.9.2 | 15.6 | [erosTeam/eros_fe](https://github.com/erosTeam/eros_fe) |
+| BiliSail · 哔帆 | 1.3.3 | 15.0 | [CKopoer/BiliSail](https://github.com/CKopoer/BiliSail) |
+| BiliFast | 1.6.1 | 26.0 | [KaiC5504/BiliFast](https://github.com/KaiC5504/BiliFast) |
+| cilicili | 2.2.3 | 26.1 | [Rone89/cilicili](https://github.com/Rone89/cilicili) |
+| 轻哩 LiLite | 1.0.80 | 17.0 | [liuliuya2333/LiLite](https://github.com/liuliuya2333/LiLite) |
+| Reloc | 上游暂无 IPA，未收录 | - | [Reukix/Reloc](https://github.com/Reukix/Reloc) |
+
+本源为非官方整理，各软件版权归其原作者所有。

@@ -1,0 +1,415 @@
+#!/usr/bin/env python3
+"""Regenerate the AltStore/SideStore source (apps.json) from upstream releases.
+
+For each app below, fetch the latest GitHub release, download its IPA,
+read bundle id / version / minimum iOS / privacy strings / entitlements
+from inside the IPA, and rewrite apps.json + README.md deterministically.
+If an app fails (e.g. upstream has no IPA asset), its previous entry is
+kept; if there is none, the app is skipped with a warning.
+"""
+import hashlib
+import io
+import json
+import os
+import plistlib
+import re
+import struct
+import sys
+import urllib.error
+import urllib.request
+import zipfile
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCE_URL = "https://raw.githubusercontent.com/sheyliu/ios-altstore-source/main/apps.json"
+TOKEN = os.environ.get("GITHUB_TOKEN", "")
+
+# Reloc: upstream (Reukix/Reloc) currently publishes no IPA asset, so this
+# entry is skipped until an IPA appears there or this repo is pointed at a
+# fork that builds one (e.g. "sheyliu/Reloc").
+APPS = [
+    {
+        "slug": "facet", "repo": "huami1314/Facet", "name": "Facet",
+        "developer": "huami1314", "subtitle": "iOS 系统自定义工具",
+        "description": "iOS 系统自定义工具：Wallet 卡面、自定义 App 图标与角标、状态栏覆盖、相机开关、系统 tweaks、通话录音提示音、控制中心小部件。部分功能需要较高系统版本（控制中心小部件需 iOS 18+）。",
+        "tint": "7c5cff", "category": "utilities",
+        "icon": "https://raw.githubusercontent.com/huami1314/Facet/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+        "screenshots": [
+            "https://raw.githubusercontent.com/huami1314/Facet/main/docs/facet-tools.png",
+            "https://raw.githubusercontent.com/huami1314/Facet/main/docs/app-card-list.png",
+            "https://raw.githubusercontent.com/huami1314/Facet/main/docs/statusbar-page.png",
+            "https://raw.githubusercontent.com/huami1314/Facet/main/docs/facet-about.png",
+        ],
+        "asset_pattern": r"^Facet_.*\.ipa$", "asset_template": "Facet_{v}.ipa",
+    },
+    {
+        "slug": "gestaltx", "repo": "huami1314/GestaltX", "name": "GestaltX",
+        "developer": "huami1314", "subtitle": "MobileGestalt 编辑器",
+        "description": "MobileGestalt 编辑器：改地区码尝试启用 Apple Intelligence、灵动岛/AOD 等设备能力预设、字段编辑、备份恢复。注意：本机 MobileGestalt 功能仅支持 iOS/iPadOS 27.0–27.3 beta 1，签名时需保留 App Group 与分享扩展。",
+        "tint": "0a84ff", "category": "utilities",
+        "icon": "https://raw.githubusercontent.com/huami1314/GestaltX/main/GestaltX/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+        "screenshots": [],
+        "asset_pattern": r"^GestaltX_.*\.ipa$", "asset_template": "GestaltX_{v}.ipa",
+    },
+    {
+        "slug": "wclab", "repo": "huami1314/WCLab", "name": "WCLab",
+        "developer": "huami1314", "subtitle": "微信实验室开关工具",
+        "description": "在 iPhone 上开关微信灰度实验（如液态玻璃），不注入、不重签微信、不越狱，只改微信本地实验缓存。",
+        "tint": "07c160", "category": "utilities",
+        "icon": "https://raw.githubusercontent.com/huami1314/WCLab/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+        "screenshots": [],
+        "asset_pattern": r"^WCLab_.*\.ipa$", "asset_template": "WCLab_{v}.ipa",
+    },
+    {
+        "slug": "battlab", "repo": "huami1314/BattLab", "name": "BattLab",
+        "developer": "huami1314", "subtitle": "电池底层遥测体检",
+        "description": "手机端电池底层遥测体检：只读分析系统 Analytics 日志，显示真实容量保持率、循环次数、内阻、电芯真伪等。",
+        "tint": "30d158", "category": "utilities",
+        "icon": "https://raw.githubusercontent.com/huami1314/BattLab/main/Sources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+        "screenshots": [],
+        "asset_pattern": r"^BattLab_.*\.ipa$", "asset_template": "BattLab_{v}.ipa",
+    },
+    {
+        "slug": "orca", "repo": "huami1314/orca-ios", "name": "Orca",
+        "developer": "huami1314", "subtitle": "Orca AI Agent 远程客户端",
+        "description": "远程查看与操作 Orca 的 AI agent 聊天、终端与工作区，支持实时活动、画中画与推送通知。需要 iOS 26+。",
+        "tint": "64d2ff", "category": "productivity",
+        "icon": "https://raw.githubusercontent.com/huami1314/orca-ios/main/docs/images/icon.png",
+        "screenshots": ["https://raw.githubusercontent.com/huami1314/orca-ios/main/docs/images/preview.png"],
+        "asset_pattern": r"^Orca-iOS-.*\.ipa$", "asset_template": "Orca-iOS-v{v}-unsigned.ipa",
+    },
+    {
+        "slug": "eros-fe", "repo": "erosTeam/eros_fe", "name": "Eros-FE",
+        "developer": "erosTeam", "subtitle": "非官方 E-Hentai 客户端",
+        "description": "Flutter 编写的非官方 E-Hentai 客户端，可浏览、搜索、阅读和下载画廊。",
+        "tint": "e88ca0", "category": "entertainment",
+        "icon": "https://raw.githubusercontent.com/erosTeam/eros_fe/master/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+        "screenshots": [
+            "https://raw.githubusercontent.com/erosTeam/eros_fe/master/screenshot/home.png",
+            "https://raw.githubusercontent.com/erosTeam/eros_fe/master/screenshot/gallery1.png",
+            "https://raw.githubusercontent.com/erosTeam/eros_fe/master/screenshot/search1.png",
+            "https://raw.githubusercontent.com/erosTeam/eros_fe/master/screenshot/read1.png",
+        ],
+        "asset_pattern": r"^Eros-FE_.*\.ipa$", "asset_template": "Eros-FE_{v}.ipa",
+    },
+    {
+        "slug": "bilisail", "repo": "CKopoer/BiliSail", "name": "BiliSail · 哔帆",
+        "developer": "CKopoer", "subtitle": "第三方哔哩哔哩客户端",
+        "description": "专注观看体验的跨平台哔哩哔哩第三方客户端，支持弹幕、离线下载和多标签浏览。",
+        "tint": "00aeec", "category": "entertainment",
+        "icon": "https://raw.githubusercontent.com/CKopoer/BiliSail/master/assets/branding/app_icon.png",
+        "screenshots": [],
+        "asset_pattern": r"^BiliSail-.*\.ipa$", "asset_template": "BiliSail-{v}-ios-arm64-unsigned.ipa",
+    },
+    {
+        "slug": "bilifast", "repo": "KaiC5504/BiliFast", "name": "BiliFast",
+        "developer": "KaiC5504", "subtitle": "主打播放更快的 B 站客户端",
+        "description": "界面仿官方、内置 BTR 多 CDN 并行下载引擎的第三方 B 站 iOS 客户端，主打播放更快。需要 iOS 26+。",
+        "tint": "fb7299", "category": "entertainment",
+        "icon": "https://raw.githubusercontent.com/KaiC5504/BiliFast/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+        "screenshots": [
+            "https://raw.githubusercontent.com/KaiC5504/BiliFast/main/docs/screenshots/home.png",
+            "https://raw.githubusercontent.com/KaiC5504/BiliFast/main/docs/screenshots/video.png",
+        ],
+        "asset_pattern": r"^BiliFast-.*\.ipa$", "asset_template": "BiliFast-{v}.ipa",
+    },
+    {
+        "slug": "cilicili", "repo": "Rone89/cilicili", "name": "cilicili",
+        "developer": "Rone89", "subtitle": "原生 SwiftUI B 站客户端",
+        "description": "原生 SwiftUI 第三方 B 站 iOS/iPadOS 客户端，支持浏览、动态、HLS 播放、弹幕、直播与 Liquid Glass 界面。需要 iOS 26.1+。",
+        "tint": "00a1d6", "category": "entertainment",
+        "icon": "https://raw.githubusercontent.com/Rone89/cilicili/main/bili/Assets.xcassets/AppIcon.appiconset/cilicili-classic.png",
+        "screenshots": [
+            "https://raw.githubusercontent.com/Rone89/cilicili/main/assets/screenshots/home.png",
+            "https://raw.githubusercontent.com/Rone89/cilicili/main/assets/screenshots/dynamic.png",
+            "https://raw.githubusercontent.com/Rone89/cilicili/main/assets/screenshots/search.png",
+            "https://raw.githubusercontent.com/Rone89/cilicili/main/assets/screenshots/mine.png",
+        ],
+        "asset_pattern": r"\.ipa$", "asset_template": "bili-release-unsigned.ipa",
+    },
+    {
+        "slug": "lilite", "repo": "liuliuya2333/LiLite", "name": "轻哩 LiLite",
+        "developer": "liuliuya2333", "subtitle": "第三方 B 站客户端",
+        "description": "面向 iPhone/iPad 的第三方 B 站客户端，SwiftUI 原生界面，mpv/AVPlayer 双播放内核，支持弹幕、直播、离线缓存与主题商店。",
+        "tint": "ff7aa2", "category": "entertainment",
+        "icon": "https://raw.githubusercontent.com/liuliuya2333/LiLite/main/Resources/Brand/icon.png",
+        "screenshots": [],
+        "asset_pattern": r"^LiLite-.*\.ipa$", "asset_template": "LiLite-{v}-unsigned.ipa",
+    },
+    {
+        "slug": "reloc", "repo": "Reukix/Reloc", "name": "Reloc",
+        "developer": "Reukix", "subtitle": "本机虚拟外设定位模拟",
+        "description": "iPhone/iPad 本机虚拟外设定位模拟工具：创建虚拟外设注入模拟坐标，支持定格定位、轨迹模拟、虚拟摇杆与快捷指令，无需电脑、配对文件或实体外设。项目已停更。",
+        "tint": "34c759", "category": "navigation",
+        "icon": "https://raw.githubusercontent.com/Reukix/Reloc/main/docs/icon.png",
+        "screenshots": [],
+        "asset_pattern": r"^Reloc.*\.ipa$", "asset_template": "Reloc.ipa",
+    },
+]
+
+
+def http(url, method="GET", headers=None):
+    h = {"User-Agent": "ios-altstore-source-updater", "Accept": "application/vnd.github+json"}
+    if TOKEN and "api.github.com" in url:
+        h["Authorization"] = f"Bearer {TOKEN}"
+    if headers:
+        h.update(headers)
+    return urllib.request.urlopen(urllib.request.Request(url, method=method, headers=h), timeout=120)
+
+
+def latest_release(cfg):
+    """Return dict(tag, name, body, published_at, html_url, asset{name,url,size,updated_at})."""
+    repo = cfg["repo"]
+    try:
+        with http(f"https://api.github.com/repos/{repo}/releases/latest") as r:
+            rel = json.load(r)
+        ipas = [a for a in rel.get("assets", []) if a["name"].lower().endswith(".ipa")]
+        pat = re.compile(cfg["asset_pattern"])
+        chosen = next((a for a in ipas if pat.search(a["name"])), None)
+        if chosen is None and ipas:
+            chosen = max(ipas, key=lambda a: a["size"])
+        if chosen is None:
+            raise RuntimeError(f"{repo} latest release {rel.get('tag_name')} has no IPA asset")
+        return {
+            "tag": rel["tag_name"], "body": rel.get("body") or "",
+            "published_at": rel.get("published_at") or chosen["updated_at"],
+            "html_url": rel["html_url"],
+            "asset": {"name": chosen["name"], "url": chosen["browser_download_url"],
+                      "size": chosen["size"], "updated_at": chosen["updated_at"]},
+        }
+    except urllib.error.HTTPError as e:
+        if e.code not in (403, 429):
+            raise
+        print(f"::warning::{repo}: GitHub API {e.code}, falling back to redirect+template", file=sys.stderr)
+    # Fallback without API: resolve /releases/latest redirect for the tag,
+    # build the asset URL from the known naming template, HEAD for size/date.
+    req = urllib.request.Request(f"https://github.com/{repo}/releases/latest",
+                                 headers={"User-Agent": "ios-altstore-source-updater"})
+    opener = urllib.request.build_opener(NoRedirect())
+    try:
+        opener.open(req, timeout=30)
+        raise RuntimeError(f"{repo}: unexpected non-redirect from releases/latest")
+    except urllib.error.HTTPError as e:
+        loc = e.headers.get("Location", "")
+    m = re.search(r"/releases/tag/(.+)$", loc)
+    if not m:
+        raise RuntimeError(f"{repo}: cannot resolve latest tag from {loc!r}")
+    tag = urllib.request.unquote(m.group(1))
+    version = tag[1:] if tag.startswith("v") else tag
+    asset_name = cfg["asset_template"].format(v=version)
+    url = f"https://github.com/{repo}/releases/download/{tag}/{asset_name}"
+    with http(url, method="HEAD") as r:
+        size = int(r.headers["Content-Length"])
+        updated = parsedate_to_datetime(r.headers["Last-Modified"]).astimezone(timezone.utc)
+    return {
+        "tag": tag, "body": "",
+        "published_at": updated.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "html_url": f"https://github.com/{repo}/releases/tag/{tag}",
+        "asset": {"name": asset_name, "url": url, "size": size,
+                  "updated_at": updated.strftime("%Y-%m-%dT%H:%M:%SZ")},
+    }
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def parse_ipa(data):
+    zf = zipfile.ZipFile(io.BytesIO(data))
+    names = zf.namelist()
+    app_dirs = sorted({n.split("/")[1] for n in names
+                       if n.startswith("Payload/") and n.count("/") >= 2 and n.split("/")[1].endswith(".app")})
+    if not app_dirs:
+        raise RuntimeError("no Payload/*.app in IPA")
+    app = app_dirs[0]
+    info = plistlib.loads(zf.read(f"Payload/{app}/Info.plist"))
+    privacy = {k: v for k, v in sorted(info.items())
+               if k.startswith("NS") and k.endswith("UsageDescription") and isinstance(v, str)}
+    entitlements = extract_entitlements(zf, app, info)
+    return zf, app, info, privacy, entitlements
+
+
+def extract_entitlements(zf, app, info):
+    exe_name = info.get("CFBundleExecutable")
+    if not exe_name:
+        return []
+    try:
+        exe = zf.read(f"Payload/{app}/{exe_name}")
+    except KeyError:
+        return []
+    keys = set()
+    for m in re.finditer(rb"<\?xml.*?</plist>", exe, re.S):
+        try:
+            pl = plistlib.loads(m.group(0))
+        except Exception:
+            continue
+        if isinstance(pl, dict) and any(k in pl for k in
+                ("application-identifier", "keychain-access-groups", "com.apple.security.application-groups")):
+            keys.update(pl.keys())
+    return sorted(keys)
+
+
+def extract_icon(zf, app, slug):
+    """Save the largest loose AppIcon PNG from the .app into icons/<slug>.png."""
+    best, best_area = None, 0
+    for n in zf.namelist():
+        if not (n.startswith(f"Payload/{app}/") and n.lower().endswith(".png")):
+            continue
+        base = n.rsplit("/", 1)[-1].lower()
+        if "icon" not in base:
+            continue
+        data = zf.read(n)
+        if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n":
+            continue
+        w, h = struct.unpack(">II", data[16:24])
+        if w == h and w * h > best_area:
+            best, best_area = data, w * h
+    if best is None:
+        return None
+    out = ROOT / "icons" / f"{slug}.png"
+    out.parent.mkdir(exist_ok=True)
+    if not out.exists() or out.read_bytes() != best:
+        out.write_bytes(best)
+    return f"https://raw.githubusercontent.com/sheyliu/ios-altstore-source/main/icons/{slug}.png"
+
+
+def build_entry(cfg):
+    rel = latest_release(cfg)
+    asset = rel["asset"]
+    with http(asset["url"]) as r:
+        data = r.read()
+    if len(data) != asset["size"]:
+        raise RuntimeError(f"{cfg['repo']}: size mismatch {len(data)} != {asset['size']}")
+    sha = hashlib.sha256(data).hexdigest()
+    zf, app, info, privacy, entitlements = parse_ipa(data)
+    version = str(info.get("CFBundleShortVersionString") or rel["tag"].lstrip("v"))
+    build = str(info.get("CFBundleVersion") or version)
+    min_os = str(info.get("MinimumOSVersion") or "16.0")
+    bundle = info.get("CFBundleIdentifier")
+    if not bundle:
+        raise RuntimeError(f"{cfg['repo']}: no bundle id in IPA")
+    date = asset["updated_at"]
+    notes = rel["body"].strip()
+    if len(notes) > 1500:
+        notes = notes[:1500].rstrip() + "…"
+    if not notes:
+        notes = f"{cfg['name']} {version}（上游 {rel['tag']}）。"
+    icon = cfg["icon"] or extract_icon(zf, app, cfg["slug"])
+    entry = {
+        "name": cfg["name"],
+        "bundleIdentifier": bundle,
+        "developerName": cfg["developer"],
+        "subtitle": cfg["subtitle"],
+        "localizedDescription": cfg["description"] + f"\n\n上游仓库：https://github.com/{cfg['repo']}",
+        "iconURL": icon,
+        "tintColor": cfg["tint"],
+        "category": cfg["category"],
+        "screenshots": cfg["screenshots"],
+        "versions": [{
+            "version": version,
+            "buildVersion": build,
+            "date": date,
+            "localizedDescription": notes,
+            "downloadURL": asset["url"],
+            "size": asset["size"],
+            "sha256": sha,
+            "minOSVersion": min_os,
+        }],
+        "appPermissions": {"entitlements": entitlements, "privacy": privacy},
+        # Legacy fields for older AltStore versions.
+        "version": version,
+        "versionDate": date,
+        "versionDescription": notes,
+        "downloadURL": asset["url"],
+        "size": asset["size"],
+    }
+    news = {
+        "title": f"{cfg['name']} {version}",
+        "identifier": f"{cfg['slug']}-{version}",
+        "caption": cfg["subtitle"],
+        "date": date,
+        "tintColor": cfg["tint"],
+        "appID": bundle,
+        "url": rel["html_url"],
+        "notify": False,
+    }
+    print(f"{cfg['name']}: {version} (build {build}, iOS {min_os}+, {asset['size']} bytes)")
+    return entry, news
+
+
+def main():
+    apps_path = ROOT / "apps.json"
+    previous = {}
+    if apps_path.exists():
+        try:
+            old = json.loads(apps_path.read_text())
+            previous = {a["bundleIdentifier"]: a for a in old.get("apps", [])}
+        except Exception:
+            previous = {}
+    entries, news, rows = [], [], []
+    for cfg in APPS:
+        try:
+            entry, item = build_entry(cfg)
+        except Exception as e:
+            print(f"::warning::{cfg['name']} ({cfg['repo']}): {e}", file=sys.stderr)
+            # Keep the previous entry if we can identify it by name.
+            kept = next((a for a in previous.values() if a.get("name") == cfg["name"]), None)
+            if kept is None:
+                rows.append((cfg, None))
+                continue
+            entry, item = kept, None
+            print(f"{cfg['name']}: kept previous entry", file=sys.stderr)
+        entries.append(entry)
+        if item:
+            news.append(item)
+        rows.append((cfg, entry))
+    news.sort(key=lambda n: n["date"], reverse=True)
+    source = {
+        "name": "Shey 的 AltStore 源",
+        "identifier": "io.github.sheyliu.ios-altstore-source",
+        "subtitle": "常用开源 iOS 软件合集，每周自动同步上游更新",
+        "description": "收录 Facet、GestaltX、WCLab、BattLab、Orca、Eros-FE、BiliSail、BiliFast、cilicili、轻哩 LiLite 等开源 iOS 软件。IPA 均直接链接各上游 GitHub Release，未作修改；每周一自动同步最新版。",
+        "iconURL": "https://raw.githubusercontent.com/sheyliu/ios-altstore-source/main/icons/source.png",
+        "tintColor": "0a84ff",
+        "website": "https://github.com/sheyliu/ios-altstore-source",
+        "sourceURL": SOURCE_URL,
+        "apps": entries,
+        "news": news[:10],
+    }
+    apps_path.write_text(json.dumps(source, ensure_ascii=False, indent=2) + "\n")
+    write_readme(rows)
+    print(f"Wrote apps.json with {len(entries)} apps")
+
+
+def write_readme(rows):
+    lines = [
+        "# Shey 的 AltStore / SideStore 源",
+        "",
+        "把下面链接添加到 AltStore / SideStore 的「源」里即可：",
+        "",
+        "```text",
+        SOURCE_URL,
+        "```",
+        "",
+        f"[添加到 AltStore](altstore://source?url={SOURCE_URL}) · [添加到 SideStore](sidestore://source?url={SOURCE_URL})",
+        "",
+        "IPA 均直接链接各上游 GitHub Release，未作修改。GitHub Actions 每周一 10:00（Asia/Singapore）自动同步上游最新版，也可在 Actions 页手动触发。",
+        "",
+        "| 软件 | 版本 | 最低 iOS | 上游仓库 |",
+        "|---|---|---|---|",
+    ]
+    for cfg, entry in rows:
+        if entry:
+            v = entry["versions"][0]
+            lines.append(f"| {cfg['name']} | {v['version']} | {v['minOSVersion']} | [{cfg['repo']}](https://github.com/{cfg['repo']}) |")
+        else:
+            lines.append(f"| {cfg['name']} | 上游暂无 IPA，未收录 | - | [{cfg['repo']}](https://github.com/{cfg['repo']}) |")
+    lines += ["", "本源为非官方整理，各软件版权归其原作者所有。", ""]
+    (ROOT / "README.md").write_text("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()

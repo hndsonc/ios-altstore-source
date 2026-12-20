@@ -1,0 +1,490 @@
+{
+  "name": "Shey 的 AltStore 源",
+  "identifier": "io.github.sheyliu.ios-altstore-source",
+  "subtitle": "常用开源 iOS 软件合集，每周自动同步上游更新",
+  "description": "收录 Facet、GestaltX、WCLab、BattLab、Orca、Eros-FE、BiliSail、BiliFast、cilicili、轻哩 LiLite 等开源 iOS 软件。IPA 均直接链接各上游 GitHub Release，未作修改；每周一自动同步最新版。",
+  "iconURL": "https://raw.githubusercontent.com/sheyliu/ios-altstore-source/main/icons/source.png",
+  "tintColor": "0a84ff",
+  "website": "https://github.com/sheyliu/ios-altstore-source",
+  "sourceURL": "https://raw.githubusercontent.com/sheyliu/ios-altstore-source/main/apps.json",
+  "apps": [
+    {
+      "name": "Facet",
+      "bundleIdentifier": "com.huami.facet",
+      "developerName": "huami1314",
+      "subtitle": "iOS 系统自定义工具",
+      "localizedDescription": "iOS 系统自定义工具：Wallet 卡面、自定义 App 图标与角标、状态栏覆盖、相机开关、系统 tweaks、通话录音提示音、控制中心小部件。部分功能需要较高系统版本（控制中心小部件需 iOS 18+）。\n\n上游仓库：https://github.com/huami1314/Facet",
+      "iconURL": "https://raw.githubusercontent.com/huami1314/Facet/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "tintColor": "7c5cff",
+      "category": "utilities",
+      "screenshots": [
+        "https://raw.githubusercontent.com/huami1314/Facet/main/docs/facet-tools.png",
+        "https://raw.githubusercontent.com/huami1314/Facet/main/docs/app-card-list.png",
+        "https://raw.githubusercontent.com/huami1314/Facet/main/docs/statusbar-page.png",
+        "https://raw.githubusercontent.com/huami1314/Facet/main/docs/facet-about.png"
+      ],
+      "versions": [
+        {
+          "version": "0.2.5",
+          "buildVersion": "1",
+          "date": "2026-12-16T08:44:10Z",
+          "localizedDescription": "Facet 0.2.5（上游 v0.2.5）。",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.5/Facet_0.2.5.ipa",
+          "size": 1621341,
+          "sha256": "c16697ec012288ae296ffea6f661157a5c0ff274eb9c72f4e66cd51a9eea7b6f",
+          "minOSVersion": "16.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSPhotoLibraryUsageDescription": "Choose an image to use as your Wallet card artwork."
+        }
+      },
+      "version": "0.2.5",
+      "versionDate": "2026-12-16T08:44:10Z",
+      "versionDescription": "Facet 0.2.5（上游 v0.2.5）。",
+      "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.5/Facet_0.2.5.ipa",
+      "size": 1621341
+    },
+    {
+      "name": "GestaltX",
+      "bundleIdentifier": "com.huami.gestultx",
+      "developerName": "huami1314",
+      "subtitle": "MobileGestalt 编辑器",
+      "localizedDescription": "MobileGestalt 编辑器：改地区码尝试启用 Apple Intelligence、灵动岛/AOD 等设备能力预设、字段编辑、备份恢复。注意：本机 MobileGestalt 功能仅支持 iOS/iPadOS 27.0–27.3 beta 1，签名时需保留 App Group 与分享扩展。\n\n上游仓库：https://github.com/huami1314/GestaltX",
+      "iconURL": "https://raw.githubusercontent.com/huami1314/GestaltX/main/GestaltX/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "tintColor": "0a84ff",
+      "category": "utilities",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.1.1",
+          "buildVersion": "11140102",
+          "date": "2026-11-13T16:46:07Z",
+          "localizedDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/main/CHANGELOG_ZH-CN.md)\n\nBuild `11140102`.\n\n### Added\n\n- App Audio Library: replace notification sounds with custom audio. Apps not shown in the list can use the capture guide to obtain their notification-sound paths.\n- Pairing & Device Connection: used to obtain required paths.\n\n### Changed\n\n- Case-insensitive cache UUID comparison (#131)\n- Reject trailing text in date fields (#132)\n- Share-inbox fallback (#133)\n- Validate backup metadata filenames (#134)\n- Reduce cache descriptor string-scan allocations (#135)\n- Reuse one preview snapshot for field search (#136)\n- Preserve field edits over layout presets (#137)\n- Preserve existing plist keys when editing fields (#138)\n- Reduce allocations in exact plist comparisons (#139)\n- Traverse document differences once (#140)\n- Fix Face ID failing after enabling Apple Intelligence (#128)\n- Add missing localization for #128 (#146)\n- Pairing paths are migrated when a reinstall moves the app data container.\n\n### Fixed\n\n- Fix pairing failure in side-loaded release builds.\n- Add the missing Face ID recovery localization strings.\n- Fix audio file selection in side-loaded builds.\n- Refresh captured sounds immediately and cache the app audio list.\n- Show LocalDevVPN guidance and stop capture when the tunnel does not connect.",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa",
+          "size": 6774794,
+          "sha256": "0621b070cafacb2f1f83fad459697d02263e513b04d77b462da333c5b0a4e708",
+          "minOSVersion": "26.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "GestaltX pairs with this device over the local network to read which app plays each notification sound. Capture only runs when you start it.",
+          "NSPhotoLibraryAddUsageDescription": "Save launch images to your photo library."
+        }
+      },
+      "version": "1.1.1",
+      "versionDate": "2026-11-13T16:46:07Z",
+      "versionDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/main/CHANGELOG_ZH-CN.md)\n\nBuild `11140102`.\n\n### Added\n\n- App Audio Library: replace notification sounds with custom audio. Apps not shown in the list can use the capture guide to obtain their notification-sound paths.\n- Pairing & Device Connection: used to obtain required paths.\n\n### Changed\n\n- Case-insensitive cache UUID comparison (#131)\n- Reject trailing text in date fields (#132)\n- Share-inbox fallback (#133)\n- Validate backup metadata filenames (#134)\n- Reduce cache descriptor string-scan allocations (#135)\n- Reuse one preview snapshot for field search (#136)\n- Preserve field edits over layout presets (#137)\n- Preserve existing plist keys when editing fields (#138)\n- Reduce allocations in exact plist comparisons (#139)\n- Traverse document differences once (#140)\n- Fix Face ID failing after enabling Apple Intelligence (#128)\n- Add missing localization for #128 (#146)\n- Pairing paths are migrated when a reinstall moves the app data container.\n\n### Fixed\n\n- Fix pairing failure in side-loaded release builds.\n- Add the missing Face ID recovery localization strings.\n- Fix audio file selection in side-loaded builds.\n- Refresh captured sounds immediately and cache the app audio list.\n- Show LocalDevVPN guidance and stop capture when the tunnel does not connect.",
+      "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa",
+      "size": 6774794
+    },
+    {
+      "name": "WCLab",
+      "bundleIdentifier": "com.huami.wclab",
+      "developerName": "huami1314",
+      "subtitle": "微信实验室开关工具",
+      "localizedDescription": "在 iPhone 上开关微信灰度实验（如液态玻璃），不注入、不重签微信、不越狱，只改微信本地实验缓存。\n\n上游仓库：https://github.com/huami1314/WCLab",
+      "iconURL": "https://raw.githubusercontent.com/huami1314/WCLab/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "tintColor": "07c160",
+      "category": "utilities",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "2.0.5",
+          "buildVersion": "12161641",
+          "date": "2026-12-16T08:43:19Z",
+          "localizedDescription": "WCLab 2.0.5（上游 v2.0.5）。",
+          "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
+          "size": 1152643,
+          "sha256": "ae1d382f9bdc17d9e963eceb92f25a81b8b1e06cac899828ff07e2ae27fe8c4d",
+          "minOSVersion": "16.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "version": "2.0.5",
+      "versionDate": "2026-12-16T08:43:19Z",
+      "versionDescription": "WCLab 2.0.5（上游 v2.0.5）。",
+      "downloadURL": "https://github.com/huami1314/WCLab/releases/download/v2.0.5/WCLab_2.0.5.ipa",
+      "size": 1152643
+    },
+    {
+      "name": "BattLab",
+      "bundleIdentifier": "com.huami.battlab",
+      "developerName": "huami1314",
+      "subtitle": "电池底层遥测体检",
+      "localizedDescription": "手机端电池底层遥测体检：只读分析系统 Analytics 日志，显示真实容量保持率、循环次数、内阻、电芯真伪等。\n\n上游仓库：https://github.com/huami1314/BattLab",
+      "iconURL": "https://raw.githubusercontent.com/huami1314/BattLab/main/Sources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "tintColor": "30d158",
+      "category": "utilities",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "0.1.2",
+          "buildVersion": "3",
+          "date": "2026-12-16T08:41:42Z",
+          "localizedDescription": "BattLab 0.1.2（上游 v0.1.2）。",
+          "downloadURL": "https://github.com/huami1314/BattLab/releases/download/v0.1.2/BattLab_0.1.2.ipa",
+          "size": 269082,
+          "sha256": "cddee2876d40a5f727d708b9cd42a0e19362e26cd66160d4dbcab312c01cca4c",
+          "minOSVersion": "16.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "version": "0.1.2",
+      "versionDate": "2026-12-16T08:41:42Z",
+      "versionDescription": "BattLab 0.1.2（上游 v0.1.2）。",
+      "downloadURL": "https://github.com/huami1314/BattLab/releases/download/v0.1.2/BattLab_0.1.2.ipa",
+      "size": 269082
+    },
+    {
+      "name": "Orca",
+      "bundleIdentifier": "com.thm.orcaios",
+      "developerName": "huami1314",
+      "subtitle": "Orca AI Agent 远程客户端",
+      "localizedDescription": "远程查看与操作 Orca 的 AI agent 聊天、终端与工作区，支持实时活动、画中画与推送通知。需要 iOS 26+。\n\n上游仓库：https://github.com/huami1314/orca-ios",
+      "iconURL": "https://raw.githubusercontent.com/huami1314/orca-ios/main/docs/images/icon.png",
+      "tintColor": "64d2ff",
+      "category": "productivity",
+      "screenshots": [
+        "https://raw.githubusercontent.com/huami1314/orca-ios/main/docs/images/preview.png"
+      ],
+      "versions": [
+        {
+          "version": "0.1.10",
+          "buildVersion": "11",
+          "date": "2026-12-08T17:12:31Z",
+          "localizedDescription": "Orca 0.1.10（上游 v0.1.10）。",
+          "downloadURL": "https://github.com/huami1314/orca-ios/releases/download/v0.1.10/Orca-iOS-v0.1.10-unsigned.ipa",
+          "size": 15354937,
+          "sha256": "87219a03f3fccacebdcbbe7e331421c6cec58e696637446c3061a284655044b4",
+          "minOSVersion": "26.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSCameraUsageDescription": "Allow Orca to use the camera for QR code scanning.",
+          "NSLocalNetworkUsageDescription": "Orca connects to the desktop app on your LAN.",
+          "NSMicrophoneUsageDescription": "Allow Orca to use your microphone for voice dictation, transcribed on this phone or on your paired computer.",
+          "NSPhotoLibraryAddUsageDescription": "Allow Orca to save images from your sessions to Photos.",
+          "NSPhotoLibraryUsageDescription": "Allow Orca to attach photos from your library to a terminal session on your paired desktop.",
+          "NSSpeechRecognitionUsageDescription": "Orca turns what you say into text on this phone."
+        }
+      },
+      "version": "0.1.10",
+      "versionDate": "2026-12-08T17:12:31Z",
+      "versionDescription": "Orca 0.1.10（上游 v0.1.10）。",
+      "downloadURL": "https://github.com/huami1314/orca-ios/releases/download/v0.1.10/Orca-iOS-v0.1.10-unsigned.ipa",
+      "size": 15354937
+    },
+    {
+      "name": "Eros-FE",
+      "bundleIdentifier": "cn.honjow.fehv",
+      "developerName": "erosTeam",
+      "subtitle": "非官方 E-Hentai 客户端",
+      "localizedDescription": "Flutter 编写的非官方 E-Hentai 客户端，可浏览、搜索、阅读和下载画廊。\n\n上游仓库：https://github.com/erosTeam/eros_fe",
+      "iconURL": "https://raw.githubusercontent.com/erosTeam/eros_fe/master/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "tintColor": "e88ca0",
+      "category": "entertainment",
+      "screenshots": [
+        "https://raw.githubusercontent.com/erosTeam/eros_fe/master/screenshot/home.png",
+        "https://raw.githubusercontent.com/erosTeam/eros_fe/master/screenshot/gallery1.png",
+        "https://raw.githubusercontent.com/erosTeam/eros_fe/master/screenshot/search1.png",
+        "https://raw.githubusercontent.com/erosTeam/eros_fe/master/screenshot/read1.png"
+      ],
+      "versions": [
+        {
+          "version": "1.9.2",
+          "buildVersion": "566",
+          "date": "2026-06-11T12:48:52Z",
+          "localizedDescription": "### ✨ 功能\n\n- 适配 font_awesome_flutter 11 的图标 API 变更\n- 更新依赖并稳定 GitHub Actions 发布构建\n\n### 🐞 Bug 修复\n\n- 修复 Android 16 外部存储路径访问异常\n- 修复版本更新检查的 GitHub API 地址\n\n---\n\n### ✨ Features\n\n- Support font_awesome_flutter 11 icon API changes\n- Update dependencies and stabilize GitHub Actions release builds\n\n### 🐞 Bug Fixes\n\n- Fix external storage path access exceptions on Android 16\n- Fix the GitHub API URL used by the update checker\n\n---",
+          "downloadURL": "https://github.com/erosTeam/eros_fe/releases/download/v1.9.2%2B566/Eros-FE_1.9.2%2B566.ipa",
+          "size": 24741532,
+          "sha256": "5fcbe9ef39e578116932edec18c1dd8715e91a7e7441cc35167ca5b295e31f39",
+          "minOSVersion": "15.6"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSFaceIDUsageDescription": "Unlock app with Face ID",
+          "NSPhotoLibraryAddUsageDescription": "Save image to photo library",
+          "NSPhotoLibraryUsageDescription": "Load image from photo library"
+        }
+      },
+      "version": "1.9.2",
+      "versionDate": "2026-06-11T12:48:52Z",
+      "versionDescription": "### ✨ 功能\n\n- 适配 font_awesome_flutter 11 的图标 API 变更\n- 更新依赖并稳定 GitHub Actions 发布构建\n\n### 🐞 Bug 修复\n\n- 修复 Android 16 外部存储路径访问异常\n- 修复版本更新检查的 GitHub API 地址\n\n---\n\n### ✨ Features\n\n- Support font_awesome_flutter 11 icon API changes\n- Update dependencies and stabilize GitHub Actions release builds\n\n### 🐞 Bug Fixes\n\n- Fix external storage path access exceptions on Android 16\n- Fix the GitHub API URL used by the update checker\n\n---",
+      "downloadURL": "https://github.com/erosTeam/eros_fe/releases/download/v1.9.2%2B566/Eros-FE_1.9.2%2B566.ipa",
+      "size": 24741532
+    },
+    {
+      "name": "BiliSail · 哔帆",
+      "bundleIdentifier": "dev.bilisail.bilisail",
+      "developerName": "CKopoer",
+      "subtitle": "第三方哔哩哔哩客户端",
+      "localizedDescription": "专注观看体验的跨平台哔哩哔哩第三方客户端，支持弹幕、离线下载和多标签浏览。\n\n上游仓库：https://github.com/CKopoer/BiliSail",
+      "iconURL": "https://raw.githubusercontent.com/CKopoer/BiliSail/master/assets/branding/app_icon.png",
+      "tintColor": "00aeec",
+      "category": "entertainment",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.3.3",
+          "buildVersion": "9",
+          "date": "2026-12-18T17:33:24Z",
+          "localizedDescription": "> **⚠️ 重要提醒**\r\n>\r\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\r\n>\r\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐流 → 推荐来源」选择 **App 推荐**。\r\n\r\n**BiliSail 1.3.3+9 · 批量下载、楼中楼排序与多标签播放 ⛵**\r\n\r\n本次汇总自 1.3.3+7 以来的更新。批量下载时，其他分集可自动匹配可用画质和编码。iOS 支持自选下载目录，楼中楼回复可按「最新」或「最热」查看。多标签模式下，播放页现在铺满标签栏下方的空间。\r\n\r\n**📥 下载与离线播放**\r\n\r\n- **批量下载画质与编码** 批量下载投稿、分 P 或剧集时，除了当前选定画质的那一项，其余各项会自动匹配不高于所选画质的最高可用档位，同档优先使用所选编码。例如选了 4K HEVC，另一集只有 4K AV1 和 1080P HEVC 时，会下载 4K AV1。单项下载和当前分集仍按所选画质与编码下载，已有任务沿用原设置。\r\n- **iOS 自定义下载目录** 在「下载 → 下载设置 → 自定义下载目录」中，可通过系统「文件」选取文件夹。更改只对新任务生效。若授权失效，重新选择原文件夹并保存，再刷新列表或重试下载即可。\r\n- **iOS 相册导入提示** 授权后，兼容的合并视频会自动另存到「照片」。如果权限不足、格式不兼容或导入失败，可在「已完成」中查看提示，原文件仍可离线播放。需要保存到相册时，建议选择 H.264 视频和 AAC 音频，合并为 MP4。\r\n\r\n**💬 评论与收藏**\r\n\r\n- **楼中楼排序** 打开评论详情时默认显示最新回复，也可切换到「最热」。切换只刷新当前楼的回复，保留主评论区的排序和阅读位置，也会保留正在回复的对象和草稿。\r\n- **默认收藏夹** 视频还未收藏时，「收藏到」弹窗会预选默认收藏夹，点击「保存」才会提交。已收藏的视频只勾选实际所在的收藏夹。\r\n\r\n**🎬 播放与弹幕**\r\n\r\n- **在线点播** 播放器会根据码率分段加载视频和音频，两条轨道各自从上次读到的位置继续加载，以减少部分线路返回 403 导致的播放失败。直播和本地播放保持原有方式。[反馈 #244](https://github.com/CKopoer/BiliSail/issues/244)\r\n- **Android 小窗弹幕** 修复全屏播放切到系统小窗后，状态栏黑底可能遮住画面顶部和首行弹幕的问题。[反馈 #240](https://github.com/CKopoer/BiliSail/issues/240)\r\n\r\n**🧭 多标签与桌面操作**\r\n\r\n- **多标签播放布局** 打开视频、影视、直播或离线播放等标签时，播放页会隐藏侧栏和页面顶栏，去掉外边距，标题只在标签栏显示。切回首页等浏览标签时，立即恢复原来的侧栏状态和页面尺寸，避免页面短暂缩放。\r\n- **触控板翻页** 在精选和上下滑模式中，双指纵向滑动达到翻页距离就会切换视频，无需等到松手。每次手势最多切换一条，中断惯性滚动时也会停在选中的视频上。\r\n- **macOS 应用图标** 恢复默认哔帆图标的原有大小，备用的粉红小电视 Dock 图标…",
+          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.3%2B9/BiliSail-1.3.3%2B9-ios-arm64-unsigned.ipa",
+          "size": 48960715,
+          "sha256": "6b95c864458eca713139eb1bf2880a68d47043d2ab8d4f9966188c1ebb0690e7",
+          "minOSVersion": "15.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSPhotoLibraryAddUsageDescription": "用于将播放器截图及下载完成的合并视频保存到系统相册。",
+          "NSPhotoLibraryUsageDescription": "用于选择你要发送到评论或私信的图片。"
+        }
+      },
+      "version": "1.3.3",
+      "versionDate": "2026-12-18T17:33:24Z",
+      "versionDescription": "> **⚠️ 重要提醒**\r\n>\r\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\r\n>\r\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐流 → 推荐来源」选择 **App 推荐**。\r\n\r\n**BiliSail 1.3.3+9 · 批量下载、楼中楼排序与多标签播放 ⛵**\r\n\r\n本次汇总自 1.3.3+7 以来的更新。批量下载时，其他分集可自动匹配可用画质和编码。iOS 支持自选下载目录，楼中楼回复可按「最新」或「最热」查看。多标签模式下，播放页现在铺满标签栏下方的空间。\r\n\r\n**📥 下载与离线播放**\r\n\r\n- **批量下载画质与编码** 批量下载投稿、分 P 或剧集时，除了当前选定画质的那一项，其余各项会自动匹配不高于所选画质的最高可用档位，同档优先使用所选编码。例如选了 4K HEVC，另一集只有 4K AV1 和 1080P HEVC 时，会下载 4K AV1。单项下载和当前分集仍按所选画质与编码下载，已有任务沿用原设置。\r\n- **iOS 自定义下载目录** 在「下载 → 下载设置 → 自定义下载目录」中，可通过系统「文件」选取文件夹。更改只对新任务生效。若授权失效，重新选择原文件夹并保存，再刷新列表或重试下载即可。\r\n- **iOS 相册导入提示** 授权后，兼容的合并视频会自动另存到「照片」。如果权限不足、格式不兼容或导入失败，可在「已完成」中查看提示，原文件仍可离线播放。需要保存到相册时，建议选择 H.264 视频和 AAC 音频，合并为 MP4。\r\n\r\n**💬 评论与收藏**\r\n\r\n- **楼中楼排序** 打开评论详情时默认显示最新回复，也可切换到「最热」。切换只刷新当前楼的回复，保留主评论区的排序和阅读位置，也会保留正在回复的对象和草稿。\r\n- **默认收藏夹** 视频还未收藏时，「收藏到」弹窗会预选默认收藏夹，点击「保存」才会提交。已收藏的视频只勾选实际所在的收藏夹。\r\n\r\n**🎬 播放与弹幕**\r\n\r\n- **在线点播** 播放器会根据码率分段加载视频和音频，两条轨道各自从上次读到的位置继续加载，以减少部分线路返回 403 导致的播放失败。直播和本地播放保持原有方式。[反馈 #244](https://github.com/CKopoer/BiliSail/issues/244)\r\n- **Android 小窗弹幕** 修复全屏播放切到系统小窗后，状态栏黑底可能遮住画面顶部和首行弹幕的问题。[反馈 #240](https://github.com/CKopoer/BiliSail/issues/240)\r\n\r\n**🧭 多标签与桌面操作**\r\n\r\n- **多标签播放布局** 打开视频、影视、直播或离线播放等标签时，播放页会隐藏侧栏和页面顶栏，去掉外边距，标题只在标签栏显示。切回首页等浏览标签时，立即恢复原来的侧栏状态和页面尺寸，避免页面短暂缩放。\r\n- **触控板翻页** 在精选和上下滑模式中，双指纵向滑动达到翻页距离就会切换视频，无需等到松手。每次手势最多切换一条，中断惯性滚动时也会停在选中的视频上。\r\n- **macOS 应用图标** 恢复默认哔帆图标的原有大小，备用的粉红小电视 Dock 图标…",
+      "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.3%2B9/BiliSail-1.3.3%2B9-ios-arm64-unsigned.ipa",
+      "size": 48960715
+    },
+    {
+      "name": "BiliFast",
+      "bundleIdentifier": "com.kaichuan.bilifast",
+      "developerName": "KaiC5504",
+      "subtitle": "主打播放更快的 B 站客户端",
+      "localizedDescription": "界面仿官方、内置 BTR 多 CDN 并行下载引擎的第三方 B 站 iOS 客户端，主打播放更快。需要 iOS 26+。\n\n上游仓库：https://github.com/KaiC5504/BiliFast",
+      "iconURL": "https://raw.githubusercontent.com/KaiC5504/BiliFast/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "tintColor": "fb7299",
+      "category": "entertainment",
+      "screenshots": [
+        "https://raw.githubusercontent.com/KaiC5504/BiliFast/main/docs/screenshots/home.png",
+        "https://raw.githubusercontent.com/KaiC5504/BiliFast/main/docs/screenshots/video.png"
+      ],
+      "versions": [
+        {
+          "version": "1.6.1",
+          "buildVersion": "1",
+          "date": "2026-12-07T09:18:12Z",
+          "localizedDescription": "BiliFast 1.6.1（上游 v1.6.1-1）。",
+          "downloadURL": "https://github.com/KaiC5504/BiliFast/releases/download/v1.6.1-1/BiliFast-1.6.1-1.ipa",
+          "size": 19772825,
+          "sha256": "8df99d35b25278e0eff5fca5c792d26a1a096684673984b07cef73ae8f2e45fc",
+          "minOSVersion": "26.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSCameraUsageDescription": "用于拍照添加到评论。",
+          "NSLocalNetworkUsageDescription": "用于把调试日志发送到你电脑上的日志服务器。",
+          "NSPhotoLibraryAddUsageDescription": "用于把视频截图保存到相册。",
+          "NSPhotoLibraryUsageDescription": "用于在评论里添加图片。"
+        }
+      },
+      "version": "1.6.1",
+      "versionDate": "2026-12-07T09:18:12Z",
+      "versionDescription": "BiliFast 1.6.1（上游 v1.6.1-1）。",
+      "downloadURL": "https://github.com/KaiC5504/BiliFast/releases/download/v1.6.1-1/BiliFast-1.6.1-1.ipa",
+      "size": 19772825
+    },
+    {
+      "name": "cilicili",
+      "bundleIdentifier": "com.rayc.cilicili",
+      "developerName": "Rone89",
+      "subtitle": "原生 SwiftUI B 站客户端",
+      "localizedDescription": "原生 SwiftUI 第三方 B 站 iOS/iPadOS 客户端，支持浏览、动态、HLS 播放、弹幕、直播与 Liquid Glass 界面。需要 iOS 26.1+。\n\n上游仓库：https://github.com/Rone89/cilicili",
+      "iconURL": "https://raw.githubusercontent.com/Rone89/cilicili/main/bili/Assets.xcassets/AppIcon.appiconset/cilicili-classic.png",
+      "tintColor": "00a1d6",
+      "category": "entertainment",
+      "screenshots": [
+        "https://raw.githubusercontent.com/Rone89/cilicili/main/assets/screenshots/home.png",
+        "https://raw.githubusercontent.com/Rone89/cilicili/main/assets/screenshots/dynamic.png",
+        "https://raw.githubusercontent.com/Rone89/cilicili/main/assets/screenshots/search.png",
+        "https://raw.githubusercontent.com/Rone89/cilicili/main/assets/screenshots/mine.png"
+      ],
+      "versions": [
+        {
+          "version": "2.2.3",
+          "buildVersion": "1040",
+          "date": "2026-12-18T13:23:51Z",
+          "localizedDescription": "## v2.2.3 更新说明（Build 1040）\n\n本版本在 `v2.2.2`（Build `1023`）基础上聚焦 **点播与直播全链路加载提速**、**合集/分P/番剧选集 Apple HIG 升级与观看记录番剧链路修复**、**个人空间「投稿」分类查看** 以及 **每日必看性能与体验精修**，累计合入 Build `1024`–`1040` 共 17 个迭代构建。\n\n---\n\n### 一、点播与直播全链路加载提速\n\n- **直播间首帧加速（核心提速三件套 + fMP4 本地预取代理）**：\n  - 新增 `LiveHLSLocalPrefetchProxy` 本地回环 fMP4 预取代理与多节点熔断追踪（`LiveHLSNodeHealthTracker`）。\n  - 探活（`LiveStreamCandidateFastProber`）与本地预取代理共享持久化 `URLSession` 连接池（`URLSessionLiveHLSFetcher.shared`），消除重复 DNS + TCP + TLS 冷握手。\n  - 探活胜出后**零丢弃复用 `.m3u8` 播放列表**，并在点击进入直播间的过渡动画期提前并发预取 `EXT-X-MAP`（`init.mp4`）与末尾 3 个 `.m4s` 分片；`AVPlayer` 首帧请求直接从内存 `<1ms` 秒回。\n  - 直播取流 `fetchLiveStreamInfo` 升级为 `web` -> `android` 错峰对冲策略，保留 HEVC 线路并降低弱网并发竞争。\n- **点播代理与多阶段调度升级**：\n  - 新增代理层中途假死断点续传、全周期 Deadline 对冲、三级优先级调度队列与按需多节点分块并行下载，明显改善拖动与弱网起播体验。\n\n---\n\n### 二、选集体验升级与观看记录番剧链路修复\n\n- **合集 / 分P / 番剧选集 Apple HIG 重构**：\n  - 详情页选集入口卡升级为双行卡片：首行展示真实合集名与 WCAG 达标进度徽章，次行支持「上一集 / 下一集」快捷切换。\n  - 选集弹窗新增多章节横向切换胶囊、顶部单行无标题 Liquid Glass 搜索栏（与关闭、`定位当前`、`正/倒序` 同行排布）、单色「定位当前」按钮以及封面底部 3pt 本机已看进度条。\n- **观看记录打开番剧完整修复**：\n  - 通过 `/x/web-interface/view` 返回的 `redirect_url`（`/bangumi/play/ep...`）自动还原 PGC 身份，并避免将普通合集顶层 `season_id` 误判为番剧；详情升级为 PGC 后即时取消无效推荐加载并切换为番剧分集区。\n  - 番剧进度上报升级为 `type=4` 并附带 `epid` / `sid`；同时引入老观看记录标签/官方账号预判与本机 `bvid -> PGC` 持久缓存，实现从观看记录打开已看番剧 **0ms 首帧即展示紧凑「分集」占位卡片**，消除普通投稿相关推荐闪烁与「暂无相关推荐」。\n\n---\n\n### 三、个人空间与每日必看优化\n\n- **个人空间「投稿」分类查看与底栏修复**：\n  - 支持在 UP 主空间「投稿」Tab 下按 **视频 / 充电专属 / 图文 / 合集 / 系列** 分类筛选浏览，支持充电专属角标叠加、独立分页排序与直达原生图文阅读页。\n  - 修复个人空间底部工具栏分段切换器溢出折叠为更多按钮的问题。\n- **每日必看性能根治与双页重构…",
+          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.2.3/bili-release-unsigned.ipa",
+          "size": 25320689,
+          "sha256": "482b62ebe6569c1cba7b6ac7633729d641bce306ae8a77e8f9dbd914ea6cff86",
+          "minOSVersion": "26.1"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "用于发现并连接同一局域网内的 DLNA 与隔空播放投屏设备。",
+          "NSPhotoLibraryAddUsageDescription": "用于将动态图片保存到系统照片图库。"
+        }
+      },
+      "version": "2.2.3",
+      "versionDate": "2026-12-18T13:23:51Z",
+      "versionDescription": "## v2.2.3 更新说明（Build 1040）\n\n本版本在 `v2.2.2`（Build `1023`）基础上聚焦 **点播与直播全链路加载提速**、**合集/分P/番剧选集 Apple HIG 升级与观看记录番剧链路修复**、**个人空间「投稿」分类查看** 以及 **每日必看性能与体验精修**，累计合入 Build `1024`–`1040` 共 17 个迭代构建。\n\n---\n\n### 一、点播与直播全链路加载提速\n\n- **直播间首帧加速（核心提速三件套 + fMP4 本地预取代理）**：\n  - 新增 `LiveHLSLocalPrefetchProxy` 本地回环 fMP4 预取代理与多节点熔断追踪（`LiveHLSNodeHealthTracker`）。\n  - 探活（`LiveStreamCandidateFastProber`）与本地预取代理共享持久化 `URLSession` 连接池（`URLSessionLiveHLSFetcher.shared`），消除重复 DNS + TCP + TLS 冷握手。\n  - 探活胜出后**零丢弃复用 `.m3u8` 播放列表**，并在点击进入直播间的过渡动画期提前并发预取 `EXT-X-MAP`（`init.mp4`）与末尾 3 个 `.m4s` 分片；`AVPlayer` 首帧请求直接从内存 `<1ms` 秒回。\n  - 直播取流 `fetchLiveStreamInfo` 升级为 `web` -> `android` 错峰对冲策略，保留 HEVC 线路并降低弱网并发竞争。\n- **点播代理与多阶段调度升级**：\n  - 新增代理层中途假死断点续传、全周期 Deadline 对冲、三级优先级调度队列与按需多节点分块并行下载，明显改善拖动与弱网起播体验。\n\n---\n\n### 二、选集体验升级与观看记录番剧链路修复\n\n- **合集 / 分P / 番剧选集 Apple HIG 重构**：\n  - 详情页选集入口卡升级为双行卡片：首行展示真实合集名与 WCAG 达标进度徽章，次行支持「上一集 / 下一集」快捷切换。\n  - 选集弹窗新增多章节横向切换胶囊、顶部单行无标题 Liquid Glass 搜索栏（与关闭、`定位当前`、`正/倒序` 同行排布）、单色「定位当前」按钮以及封面底部 3pt 本机已看进度条。\n- **观看记录打开番剧完整修复**：\n  - 通过 `/x/web-interface/view` 返回的 `redirect_url`（`/bangumi/play/ep...`）自动还原 PGC 身份，并避免将普通合集顶层 `season_id` 误判为番剧；详情升级为 PGC 后即时取消无效推荐加载并切换为番剧分集区。\n  - 番剧进度上报升级为 `type=4` 并附带 `epid` / `sid`；同时引入老观看记录标签/官方账号预判与本机 `bvid -> PGC` 持久缓存，实现从观看记录打开已看番剧 **0ms 首帧即展示紧凑「分集」占位卡片**，消除普通投稿相关推荐闪烁与「暂无相关推荐」。\n\n---\n\n### 三、个人空间与每日必看优化\n\n- **个人空间「投稿」分类查看与底栏修复**：\n  - 支持在 UP 主空间「投稿」Tab 下按 **视频 / 充电专属 / 图文 / 合集 / 系列** 分类筛选浏览，支持充电专属角标叠加、独立分页排序与直达原生图文阅读页。\n  - 修复个人空间底部工具栏分段切换器溢出折叠为更多按钮的问题。\n- **每日必看性能根治与双页重构…",
+      "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.2.3/bili-release-unsigned.ipa",
+      "size": 25320689
+    },
+    {
+      "name": "轻哩 LiLite",
+      "bundleIdentifier": "com.liuliuya.PiliNative",
+      "developerName": "liuliuya2333",
+      "subtitle": "第三方 B 站客户端",
+      "localizedDescription": "面向 iPhone/iPad 的第三方 B 站客户端，SwiftUI 原生界面，mpv/AVPlayer 双播放内核，支持弹幕、直播、离线缓存与主题商店。\n\n上游仓库：https://github.com/liuliuya2333/LiLite",
+      "iconURL": "https://raw.githubusercontent.com/liuliuya2333/LiLite/main/Resources/Brand/icon.png",
+      "tintColor": "ff7aa2",
+      "category": "entertainment",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.0.80",
+          "buildVersion": "105",
+          "date": "2026-12-16T09:35:28Z",
+          "localizedDescription": "### 新功能\n\n- 首页 ASMR 频道（默认不显示，在 设置 › 外观与布局 › 导航布局 › 首页频道 里添加）：\n  - 顶上是「全部收听」「随机」「定时关闭」和频道内搜索（搜 UP 主、触发音）；定时关闭开着时按钮上显示剩余时间。\n  - 按触发音分类：推荐、助眠、耳语、敲击、口腔音、采耳、按摩、翻书、心跳、情景、白噪音；可按综合、最多播放、最新发布、最多收藏排序，按时长筛选。\n  - 自动去掉和 ASMR 无关的视频（游戏实况、翻唱、测评之类），充电专属（只能试听）的不显示。\n  - 点一下视频，就以听视频的方式从这一条开始连着听当前列表，锁屏也不停；正在听的那条封面角上显示「收听中」。长按或 ⋮ 菜单里可以「看视频」「加入待播」。\n  - iPad 和 iPhone Duo 展开时按首页推荐那样的卡片排列。\n\n### 改进\n\n- 听视频起播更快：从头播时音频的索引和开头一次取回；在 Wi-Fi 下会预先取好前后各一个，切过去基本不用等（走流量、低数据模式不预取）。手机 Wi-Fi 实测点下到出声：视频页切听视频约 0.6–0.9 秒，自动连播到下一 P 约 0.5 秒。\n- 视频页播放器下面那排按钮换成官方的图标：字幕是「CC」框（开着字幕时是实心的），全屏是四角框，播放/暂停也换成官方那套。\n- iPhone Duo 展开竖着拿时，视频页（含番剧）收起状态栏，画面和弹幕顶到屏幕最上面，不再空着一条黑带。\n\n### 修复\n\n- 下拉刷新拉得远一点时，列表会上下抽一下（各个列表页都有）；刷新很快就回来时，收回刷新图标那一下也会跳。\n- 1.0.79 起在 App 里看视频时灵动岛一直显示正在播放：撤回了「前台播放也登记到控制中心和锁屏」，改回 1.0.78 的样子（开着后台播放离开 App 后才出现）。1.0.79 说明里关于杜比全景声空间音频（GitHub #55）的那条推测也随之作废。\n- 系统内核播放时，视频需要转码的情况下偶发的闪退。这是偶发问题，本机没能再次复现，是按崩溃日志做的修复。\n- 听视频页点「下一首」时，偶尔整个页面会收起来。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+          "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.80/LiLite-1.0.80-unsigned.ipa",
+          "size": 40195621,
+          "sha256": "0ae28fb5d6458609dd706dce1f5f94cb17aa45be7c43dd407ad3ff0ff92296af",
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSCameraUsageDescription": "用于扫描二维码，以及在对话中拍照添加附件",
+          "NSFaceIDUsageDescription": "验证身份以导入或导出登录账号",
+          "NSLocalNetworkUsageDescription": "发现并连接同一网络上的投屏设备",
+          "NSMicrophoneUsageDescription": "在你开启助手听写时，用麦克风接收你的语音。",
+          "NSPhotoLibraryAddUsageDescription": "保存你选择的图片、实况照片或视频到相册",
+          "NSSpeechRecognitionUsageDescription": "把你说的话转成助手消息（设备无法本地识别时，语音会交由 Apple 的语音识别服务处理）；在本机识别视频里的语音，生成 AI 字幕。"
+        }
+      },
+      "version": "1.0.80",
+      "versionDate": "2026-12-16T09:35:28Z",
+      "versionDescription": "### 新功能\n\n- 首页 ASMR 频道（默认不显示，在 设置 › 外观与布局 › 导航布局 › 首页频道 里添加）：\n  - 顶上是「全部收听」「随机」「定时关闭」和频道内搜索（搜 UP 主、触发音）；定时关闭开着时按钮上显示剩余时间。\n  - 按触发音分类：推荐、助眠、耳语、敲击、口腔音、采耳、按摩、翻书、心跳、情景、白噪音；可按综合、最多播放、最新发布、最多收藏排序，按时长筛选。\n  - 自动去掉和 ASMR 无关的视频（游戏实况、翻唱、测评之类），充电专属（只能试听）的不显示。\n  - 点一下视频，就以听视频的方式从这一条开始连着听当前列表，锁屏也不停；正在听的那条封面角上显示「收听中」。长按或 ⋮ 菜单里可以「看视频」「加入待播」。\n  - iPad 和 iPhone Duo 展开时按首页推荐那样的卡片排列。\n\n### 改进\n\n- 听视频起播更快：从头播时音频的索引和开头一次取回；在 Wi-Fi 下会预先取好前后各一个，切过去基本不用等（走流量、低数据模式不预取）。手机 Wi-Fi 实测点下到出声：视频页切听视频约 0.6–0.9 秒，自动连播到下一 P 约 0.5 秒。\n- 视频页播放器下面那排按钮换成官方的图标：字幕是「CC」框（开着字幕时是实心的），全屏是四角框，播放/暂停也换成官方那套。\n- iPhone Duo 展开竖着拿时，视频页（含番剧）收起状态栏，画面和弹幕顶到屏幕最上面，不再空着一条黑带。\n\n### 修复\n\n- 下拉刷新拉得远一点时，列表会上下抽一下（各个列表页都有）；刷新很快就回来时，收回刷新图标那一下也会跳。\n- 1.0.79 起在 App 里看视频时灵动岛一直显示正在播放：撤回了「前台播放也登记到控制中心和锁屏」，改回 1.0.78 的样子（开着后台播放离开 App 后才出现）。1.0.79 说明里关于杜比全景声空间音频（GitHub #55）的那条推测也随之作废。\n- 系统内核播放时，视频需要转码的情况下偶发的闪退。这是偶发问题，本机没能再次复现，是按崩溃日志做的修复。\n- 听视频页点「下一首」时，偶尔整个页面会收起来。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
+      "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.80/LiLite-1.0.80-unsigned.ipa",
+      "size": 40195621
+    }
+  ],
+  "news": [
+    {
+      "title": "BiliSail · 哔帆 1.3.3",
+      "identifier": "bilisail-1.3.3",
+      "caption": "第三方哔哩哔哩客户端",
+      "date": "2026-12-18T17:33:24Z",
+      "tintColor": "00aeec",
+      "appID": "dev.bilisail.bilisail",
+      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.3%2B9",
+      "notify": false
+    },
+    {
+      "title": "cilicili 2.2.3",
+      "identifier": "cilicili-2.2.3",
+      "caption": "原生 SwiftUI B 站客户端",
+      "date": "2026-12-18T13:23:51Z",
+      "tintColor": "00a1d6",
+      "appID": "com.rayc.cilicili",
+      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.2.3",
+      "notify": false
+    },
+    {
+      "title": "轻哩 LiLite 1.0.80",
+      "identifier": "lilite-1.0.80",
+      "caption": "第三方 B 站客户端",
+      "date": "2026-12-16T09:35:28Z",
+      "tintColor": "ff7aa2",
+      "appID": "com.liuliuya.PiliNative",
+      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.80",
+      "notify": false
+    },
+    {
+      "title": "Facet 0.2.5",
+      "identifier": "facet-0.2.5",
+      "caption": "iOS 系统自定义工具",
+      "date": "2026-12-16T08:44:10Z",
+      "tintColor": "7c5cff",
+      "appID": "com.huami.facet",
+      "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.5",
+      "notify": false
+    },
+    {
+      "title": "WCLab 2.0.5",
+      "identifier": "wclab-2.0.5",
+      "caption": "微信实验室开关工具",
+      "date": "2026-12-16T08:43:19Z",
+      "tintColor": "07c160",
+      "appID": "com.huami.wclab",
+      "url": "https://github.com/huami1314/WCLab/releases/tag/v2.0.5",
+      "notify": false
+    },
+    {
+      "title": "BattLab 0.1.2",
+      "identifier": "battlab-0.1.2",
+      "caption": "电池底层遥测体检",
+      "date": "2026-12-16T08:41:42Z",
+      "tintColor": "30d158",
+      "appID": "com.huami.battlab",
+      "url": "https://github.com/huami1314/BattLab/releases/tag/v0.1.2",
+      "notify": false
+    },
+    {
+      "title": "Orca 0.1.10",
+      "identifier": "orca-0.1.10",
+      "caption": "Orca AI Agent 远程客户端",
+      "date": "2026-12-08T17:12:31Z",
+      "tintColor": "64d2ff",
+      "appID": "com.thm.orcaios",
+      "url": "https://github.com/huami1314/orca-ios/releases/tag/v0.1.10",
+      "notify": false
+    },
+    {
+      "title": "BiliFast 1.6.1",
+      "identifier": "bilifast-1.6.1",
+      "caption": "主打播放更快的 B 站客户端",
+      "date": "2026-12-07T09:18:12Z",
+      "tintColor": "fb7299",
+      "appID": "com.kaichuan.bilifast",
+      "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.6.1-1",
+      "notify": false
+    },
+    {
+      "title": "GestaltX 1.1.1",
+      "identifier": "gestaltx-1.1.1",
+      "caption": "MobileGestalt 编辑器",
+      "date": "2026-11-13T16:46:07Z",
+      "tintColor": "0a84ff",
+      "appID": "com.huami.gestultx",
+      "url": "https://github.com/huami1314/GestaltX/releases/tag/v1.1.1",
+      "notify": false
+    },
+    {
+      "title": "Eros-FE 1.9.2",
+      "identifier": "eros-fe-1.9.2",
+      "caption": "非官方 E-Hentai 客户端",
+      "date": "2026-06-11T12:48:52Z",
+      "tintColor": "e88ca0",
+      "appID": "cn.honjow.fehv",
+      "url": "https://github.com/erosTeam/eros_fe/releases/tag/v1.9.2%2B566",
+      "notify": false
+    }
+  ]
+}
