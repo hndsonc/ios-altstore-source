@@ -1,12 +1,18 @@
 # HandSonic Source
 
-把下面链接添加到 AltStore / SideStore 的「源」里即可：
+<div align="center">
+  <a href="https://intradeus.github.io/http-protocol-redirector?r=altstore://source?url=https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/apps.json"><img src="badges/add_to_altstore.png" alt="Add to AltStore" height="40"></a>
+  &nbsp;
+  <a href="https://intradeus.github.io/http-protocol-redirector?r=sidestore://source?url=https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/apps.json"><img src="badges/add_to_sidestore.png" alt="Add to SideStore" height="40"></a>
+  &nbsp;
+  <a href="https://intradeus.github.io/http-protocol-redirector?r=livecontainer://source?url=https%3A%2F%2Fraw.githubusercontent.com%2Fhndsonc%2Fios-altstore-source%2Fmain%2Fapps.json"><img src="badges/add_to_livecontainer.png" alt="Add to LiveContainer" height="40"></a>
+</div>
+
+或把下面链接手动添加到 AltStore / SideStore / LiveContainer 的「源」里：
 
 ```text
 https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/apps.json
 ```
-
-[添加到 AltStore](altstore://source?url=https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/apps.json) · [添加到 SideStore](sidestore://source?url=https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/apps.json)
 
 IPA 均直接链接各上游 GitHub Release，未作修改。GitHub Actions 每周一 10:00（Asia/Singapore）自动同步上游最新版，也可在 Actions 页手动触发。
 
