@@ -1,5 +1,5 @@
 {
-  "name": "HandSonic's Repo",
+  "name": "HandSonic Source",
   "identifier": "io.github.sheyliu.ios-altstore-source",
   "subtitle": "常用开源 iOS 软件合集，每周自动同步上游更新",
   "description": "收录 Facet、GestaltX、WCLab、BattLab、Orca、Eros-FE、BiliSail、BiliFast、cilicili、轻哩 LiLite 等开源 iOS 软件。IPA 均直接链接各上游 GitHub Release，未作修改；每周一自动同步最新版。",
@@ -512,6 +512,41 @@
       "versionDescription": "by @itzzace0\n\nWhat's new:\n• Updated to YouTube 21.50.4\n• Pause and resume downloads\n• Added YTKACE Compact tab bar (about the size of YouTube's)\n• Added Portrait Fullscreen\n• Added Still Frame Thumbnails\n• Shorts speed up to 5x, plus a Shorts speed button\n• Added Low Contrast\n• Added update alerts\n• Added app icon picker\n• Added 120 Hz\n• Added Quick Setup on first launch\n• Added Fullscreen When Unfolded and Avoid Camera Hole for the iPhone Duo\n• Casting finds TVs on sideloaded installs\n\nFixed:\n• Hide Voice Search not hiding the mic\n• Hold Search to Open Link doing nothing\n• OLED action sheets not going black\n• Renaming the Library tab not sticking\n• Feed posts removing the whole section instead of just the post\n• Custom tabs vanishing on the Shorts tab bar\n• Disable HDR in LiveContainer\n• Crash on video start with Classic Quality Menu\n• Direct download audio quality and untitled playlist downloads\n• Downloads stopping at the length of the playing video\n• Play Shorts Once not working on its own\n• TV stream playback\n\nYouTube 21.50.4 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.2.2_YouTube_21.50.4.ipa` for iOS 17 and newer\n• `YTKACE_1.2.2_YouTube_iOS16_21.33.6.ipa` for iOS 16",
       "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.2.2/YTKACE_1.2.2_YouTube_21.50.4.ipa",
       "size": 146182910
+    },
+    {
+      "name": "Open Screen Sharing",
+      "bundleIdentifier": "io.nekohasekai.screensharing",
+      "developerName": "nekohasekai",
+      "subtitle": "开源远程桌面客户端",
+      "localizedDescription": "开源远程桌面客户端：连接局域网内的 Mac 屏幕共享，也支持 RDP 协议远程 Windows 等设备，支持语音传输。\n\n上游仓库：https://github.com/nekohasekai/open-screen-sharing",
+      "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/open-screen-sharing.png",
+      "tintColor": "5e5ce6",
+      "category": "utilities",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.1.0",
+          "buildVersion": "105",
+          "date": "2026-12-13T13:21:45Z",
+          "localizedDescription": "* Introducing Open Screen Sharing for Windows\n* Improve iPhone Duo support\n* Add an on-screen trackpad in portrait mode on iPhone and iPad\n* Allow customizing shortcut and modifier key mappings between Mac and PC\n* Redesign the full-screen toolbar on macOS\n* Add an option to follow device orientation on Android phones\n* Fixes and improvements",
+          "downloadURL": "https://github.com/nekohasekai/open-screen-sharing/releases/download/v1.1.0/OpenScreenSharing.ipa",
+          "size": 12223656,
+          "sha256": "fd3560f04380727fb50d64e0e0c2e68779b978cc73345aecbd3f951f1e4c53a6",
+          "minOSVersion": "15.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Screen Sharing finds and connects to Macs on your local network.",
+          "NSMicrophoneUsageDescription": "Screen Sharing sends your voice to the computer you’re connected to."
+        }
+      },
+      "version": "1.1.0",
+      "versionDate": "2026-12-13T13:21:45Z",
+      "versionDescription": "* Introducing Open Screen Sharing for Windows\n* Improve iPhone Duo support\n* Add an on-screen trackpad in portrait mode on iPhone and iPad\n* Allow customizing shortcut and modifier key mappings between Mac and PC\n* Redesign the full-screen toolbar on macOS\n* Add an option to follow device orientation on Android phones\n* Fixes and improvements",
+      "downloadURL": "https://github.com/nekohasekai/open-screen-sharing/releases/download/v1.1.0/OpenScreenSharing.ipa",
+      "size": 12223656
     }
   ],
   "news": [
@@ -596,6 +631,16 @@
       "notify": false
     },
     {
+      "title": "Open Screen Sharing 1.1.0",
+      "identifier": "open-screen-sharing-1.1.0",
+      "caption": "开源远程桌面客户端",
+      "date": "2026-12-13T13:21:45Z",
+      "tintColor": "5e5ce6",
+      "appID": "io.nekohasekai.screensharing",
+      "url": "https://github.com/nekohasekai/open-screen-sharing/releases/tag/v1.1.0",
+      "notify": false
+    },
+    {
       "title": "iReloc 1.1.0",
       "identifier": "ireloc-1.1.0",
       "caption": "虚拟外设 GPS 定位模拟",
@@ -603,16 +648,6 @@
       "tintColor": "30b0c7",
       "appID": "com.ireloc.ios",
       "url": "https://github.com/copymuse/iReloc/releases/tag/1.1.0",
-      "notify": false
-    },
-    {
-      "title": "Orca 0.1.10",
-      "identifier": "orca-0.1.10",
-      "caption": "Orca AI Agent 远程客户端",
-      "date": "2026-12-08T17:12:31Z",
-      "tintColor": "64d2ff",
-      "appID": "com.thm.orcaios",
-      "url": "https://github.com/huami1314/orca-ios/releases/tag/v0.1.10",
       "notify": false
     }
   ]

@@ -1,4 +1,4 @@
-# HandSonic's Repo
+# HandSonic Source
 
 把下面链接添加到 AltStore / SideStore 的「源」里即可：
 
@@ -25,5 +25,6 @@ IPA 均直接链接各上游 GitHub Release，未作修改。GitHub Actions 每�
 | Reloc | 1.0.7 | 16.0 | [hndsonc/Reloc](https://github.com/hndsonc/Reloc) |
 | iReloc | 1.1.0 | 16.0 | [copymuse/iReloc](https://github.com/copymuse/iReloc) |
 | YouTube (YTKACE) | 21.50.4 | 17.0 | [itzzace/ytkace](https://github.com/itzzace/ytkace) |
+| Open Screen Sharing | 1.1.0 | 15.0 | [nekohasekai/open-screen-sharing](https://github.com/nekohasekai/open-screen-sharing) |
 
 本源为非官方整理，各软件版权归其原作者所有。
