@@ -501,16 +501,33 @@ def main():
 
 
 def write_readme(rows):
+    # GitHub strips custom-scheme hrefs (altstore://, sidestore://,
+    # livecontainer://) from rendered READMEs, so route through an https
+    # protocol redirector, same approach as NeoFreeBird/app.
+    redirector = "https://intradeus.github.io/http-protocol-redirector?r="
+    encoded = urllib.request.quote(SOURCE_URL, safe="")
+    buttons = (
+        '<div align="center">\n'
+        f'  <a href="{redirector}altstore://source?url={SOURCE_URL}">'
+        '<img src="badges/add_to_altstore.png" alt="Add to AltStore" height="40"></a>\n'
+        '  &nbsp;\n'
+        f'  <a href="{redirector}sidestore://source?url={SOURCE_URL}">'
+        '<img src="badges/add_to_sidestore.png" alt="Add to SideStore" height="40"></a>\n'
+        '  &nbsp;\n'
+        f'  <a href="{redirector}livecontainer://source?url={encoded}">'
+        '<img src="badges/add_to_livecontainer.png" alt="Add to LiveContainer" height="40"></a>\n'
+        '</div>'
+    )
     lines = [
         "# HandSonic Source",
         "",
-        "把下面链接添加到 AltStore / SideStore 的「源」里即可：",
+        buttons,
+        "",
+        "或把下面链接手动添加到 AltStore / SideStore / LiveContainer 的「源」里：",
         "",
         "```text",
         SOURCE_URL,
         "```",
-        "",
-        f"[添加到 AltStore](altstore://source?url={SOURCE_URL}) · [添加到 SideStore](sidestore://source?url={SOURCE_URL})",
         "",
         "IPA 均直接链接各上游 GitHub Release，未作修改。GitHub Actions 每周一 10:00（Asia/Singapore）自动同步上游最新版，也可在 Actions 页手动触发。",
         "",
