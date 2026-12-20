@@ -1,12 +1,12 @@
 {
-  "name": "Shey 的 AltStore 源",
+  "name": "HandSonic's Repo",
   "identifier": "io.github.sheyliu.ios-altstore-source",
   "subtitle": "常用开源 iOS 软件合集，每周自动同步上游更新",
   "description": "收录 Facet、GestaltX、WCLab、BattLab、Orca、Eros-FE、BiliSail、BiliFast、cilicili、轻哩 LiLite 等开源 iOS 软件。IPA 均直接链接各上游 GitHub Release，未作修改；每周一自动同步最新版。",
-  "iconURL": "https://raw.githubusercontent.com/sheyliu/ios-altstore-source/main/icons/source.png",
+  "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/source.png",
   "tintColor": "0a84ff",
-  "website": "https://github.com/sheyliu/ios-altstore-source",
-  "sourceURL": "https://raw.githubusercontent.com/sheyliu/ios-altstore-source/main/apps.json",
+  "website": "https://github.com/hndsonc/ios-altstore-source",
+  "sourceURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/apps.json",
   "apps": [
     {
       "name": "Facet",
@@ -14,7 +14,7 @@
       "developerName": "huami1314",
       "subtitle": "iOS 系统自定义工具",
       "localizedDescription": "iOS 系统自定义工具：Wallet 卡面、自定义 App 图标与角标、状态栏覆盖、相机开关、系统 tweaks、通话录音提示音、控制中心小部件。部分功能需要较高系统版本（控制中心小部件需 iOS 18+）。\n\n上游仓库：https://github.com/huami1314/Facet",
-      "iconURL": "https://raw.githubusercontent.com/huami1314/Facet/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/facet.png",
       "tintColor": "7c5cff",
       "category": "utilities",
       "screenshots": [
@@ -53,7 +53,7 @@
       "developerName": "huami1314",
       "subtitle": "MobileGestalt 编辑器",
       "localizedDescription": "MobileGestalt 编辑器：改地区码尝试启用 Apple Intelligence、灵动岛/AOD 等设备能力预设、字段编辑、备份恢复。注意：本机 MobileGestalt 功能仅支持 iOS/iPadOS 27.0–27.3 beta 1，签名时需保留 App Group 与分享扩展。\n\n上游仓库：https://github.com/huami1314/GestaltX",
-      "iconURL": "https://raw.githubusercontent.com/huami1314/GestaltX/main/GestaltX/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/gestaltx.png",
       "tintColor": "0a84ff",
       "category": "utilities",
       "screenshots": [],
@@ -90,7 +90,7 @@
       "developerName": "huami1314",
       "subtitle": "微信实验室开关工具",
       "localizedDescription": "在 iPhone 上开关微信灰度实验（如液态玻璃），不注入、不重签微信、不越狱，只改微信本地实验缓存。\n\n上游仓库：https://github.com/huami1314/WCLab",
-      "iconURL": "https://raw.githubusercontent.com/huami1314/WCLab/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/wclab.png",
       "tintColor": "07c160",
       "category": "utilities",
       "screenshots": [],
@@ -122,7 +122,7 @@
       "developerName": "huami1314",
       "subtitle": "电池底层遥测体检",
       "localizedDescription": "手机端电池底层遥测体检：只读分析系统 Analytics 日志，显示真实容量保持率、循环次数、内阻、电芯真伪等。\n\n上游仓库：https://github.com/huami1314/BattLab",
-      "iconURL": "https://raw.githubusercontent.com/huami1314/BattLab/main/Sources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/battlab.png",
       "tintColor": "30d158",
       "category": "utilities",
       "screenshots": [],
@@ -154,7 +154,7 @@
       "developerName": "huami1314",
       "subtitle": "Orca AI Agent 远程客户端",
       "localizedDescription": "远程查看与操作 Orca 的 AI agent 聊天、终端与工作区，支持实时活动、画中画与推送通知。需要 iOS 26+。\n\n上游仓库：https://github.com/huami1314/orca-ios",
-      "iconURL": "https://raw.githubusercontent.com/huami1314/orca-ios/main/docs/images/icon.png",
+      "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/orca.png",
       "tintColor": "64d2ff",
       "category": "productivity",
       "screenshots": [
@@ -195,7 +195,7 @@
       "developerName": "erosTeam",
       "subtitle": "非官方 E-Hentai 客户端",
       "localizedDescription": "Flutter 编写的非官方 E-Hentai 客户端，可浏览、搜索、阅读和下载画廊。\n\n上游仓库：https://github.com/erosTeam/eros_fe",
-      "iconURL": "https://raw.githubusercontent.com/erosTeam/eros_fe/master/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/eros-fe.png",
       "tintColor": "e88ca0",
       "category": "entertainment",
       "screenshots": [
@@ -236,7 +236,7 @@
       "developerName": "CKopoer",
       "subtitle": "第三方哔哩哔哩客户端",
       "localizedDescription": "专注观看体验的跨平台哔哩哔哩第三方客户端，支持弹幕、离线下载和多标签浏览。\n\n上游仓库：https://github.com/CKopoer/BiliSail",
-      "iconURL": "https://raw.githubusercontent.com/CKopoer/BiliSail/master/assets/branding/app_icon.png",
+      "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/bilisail.png",
       "tintColor": "00aeec",
       "category": "entertainment",
       "screenshots": [],
@@ -271,7 +271,7 @@
       "developerName": "KaiC5504",
       "subtitle": "主打播放更快的 B 站客户端",
       "localizedDescription": "界面仿官方、内置 BTR 多 CDN 并行下载引擎的第三方 B 站 iOS 客户端，主打播放更快。需要 iOS 26+。\n\n上游仓库：https://github.com/KaiC5504/BiliFast",
-      "iconURL": "https://raw.githubusercontent.com/KaiC5504/BiliFast/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/bilifast.png",
       "tintColor": "fb7299",
       "category": "entertainment",
       "screenshots": [
@@ -311,7 +311,7 @@
       "developerName": "Rone89",
       "subtitle": "原生 SwiftUI B 站客户端",
       "localizedDescription": "原生 SwiftUI 第三方 B 站 iOS/iPadOS 客户端，支持浏览、动态、HLS 播放、弹幕、直播与 Liquid Glass 界面。需要 iOS 26.1+。\n\n上游仓库：https://github.com/Rone89/cilicili",
-      "iconURL": "https://raw.githubusercontent.com/Rone89/cilicili/main/bili/Assets.xcassets/AppIcon.appiconset/cilicili-classic.png",
+      "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/cilicili.png",
       "tintColor": "00a1d6",
       "category": "entertainment",
       "screenshots": [
@@ -351,7 +351,7 @@
       "developerName": "liuliuya2333",
       "subtitle": "第三方 B 站客户端",
       "localizedDescription": "面向 iPhone/iPad 的第三方 B 站客户端，SwiftUI 原生界面，mpv/AVPlayer 双播放内核，支持弹幕、直播、离线缓存与主题商店。\n\n上游仓库：https://github.com/liuliuya2333/LiLite",
-      "iconURL": "https://raw.githubusercontent.com/liuliuya2333/LiLite/main/Resources/Brand/icon.png",
+      "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/lilite.png",
       "tintColor": "ff7aa2",
       "category": "entertainment",
       "screenshots": [],
@@ -383,9 +383,148 @@
       "versionDescription": "### 新功能\n\n- 首页 ASMR 频道（默认不显示，在 设置 › 外观与布局 › 导航布局 › 首页频道 里添加）：\n  - 顶上是「全部收听」「随机」「定时关闭」和频道内搜索（搜 UP 主、触发音）；定时关闭开着时按钮上显示剩余时间。\n  - 按触发音分类：推荐、助眠、耳语、敲击、口腔音、采耳、按摩、翻书、心跳、情景、白噪音；可按综合、最多播放、最新发布、最多收藏排序，按时长筛选。\n  - 自动去掉和 ASMR 无关的视频（游戏实况、翻唱、测评之类），充电专属（只能试听）的不显示。\n  - 点一下视频，就以听视频的方式从这一条开始连着听当前列表，锁屏也不停；正在听的那条封面角上显示「收听中」。长按或 ⋮ 菜单里可以「看视频」「加入待播」。\n  - iPad 和 iPhone Duo 展开时按首页推荐那样的卡片排列。\n\n### 改进\n\n- 听视频起播更快：从头播时音频的索引和开头一次取回；在 Wi-Fi 下会预先取好前后各一个，切过去基本不用等（走流量、低数据模式不预取）。手机 Wi-Fi 实测点下到出声：视频页切听视频约 0.6–0.9 秒，自动连播到下一 P 约 0.5 秒。\n- 视频页播放器下面那排按钮换成官方的图标：字幕是「CC」框（开着字幕时是实心的），全屏是四角框，播放/暂停也换成官方那套。\n- iPhone Duo 展开竖着拿时，视频页（含番剧）收起状态栏，画面和弹幕顶到屏幕最上面，不再空着一条黑带。\n\n### 修复\n\n- 下拉刷新拉得远一点时，列表会上下抽一下（各个列表页都有）；刷新很快就回来时，收回刷新图标那一下也会跳。\n- 1.0.79 起在 App 里看视频时灵动岛一直显示正在播放：撤回了「前台播放也登记到控制中心和锁屏」，改回 1.0.78 的样子（开着后台播放离开 App 后才出现）。1.0.79 说明里关于杜比全景声空间音频（GitHub #55）的那条推测也随之作废。\n- 系统内核播放时，视频需要转码的情况下偶发的闪退。这是偶发问题，本机没能再次复现，是按崩溃日志做的修复。\n- 听视频页点「下一首」时，偶尔整个页面会收起来。\n\n附件为未签名 IPA，需要自行签名安装。`LiLite-source.json` 可在 AltStore Classic 和 SideStore 中订阅更新。",
       "downloadURL": "https://github.com/liuliuya2333/LiLite/releases/download/v1.0.80/LiLite-1.0.80-unsigned.ipa",
       "size": 40195621
+    },
+    {
+      "name": "Reloc",
+      "bundleIdentifier": "dev.reloc.ios",
+      "developerName": "Reukix",
+      "subtitle": "本机虚拟外设定位模拟",
+      "localizedDescription": "iPhone/iPad 本机虚拟外设定位模拟工具：创建虚拟外设注入模拟坐标，支持定格定位、轨迹模拟、虚拟摇杆与快捷指令，无需电脑、配对文件或实体外设。项目已停更；此 IPA 由 fork 仓库 Actions 从上游源码构建并注入 MFi 凭据。\n\n上游仓库：https://github.com/hndsonc/Reloc",
+      "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/reloc.png",
+      "tintColor": "34c759",
+      "category": "navigation",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.0.7",
+          "buildVersion": "8",
+          "date": "2026-12-20T05:58:44Z",
+          "localizedDescription": "Unsigned IPA built by GitHub Actions from Reukix/Reloc@0c96a84209c8ab3b3b62ea28e77676d5539c9dd0.\n\nNote: MFi credential files (certificate.p7b / identity.pk8) are not in the upstream source. Unless they are provided via repository secrets, this build installs but accessory authentication (core location injection) will likely not work. Sign with AltStore/SideStore before installing.",
+          "downloadURL": "https://github.com/hndsonc/Reloc/releases/download/build-0c96a84/Reloc.ipa",
+          "size": 4750160,
+          "sha256": "6a48241b7fdc9d04994f2afdc6acc56f17b3dc8a119f026d226eb25a7f02a650",
+          "minOSVersion": "16.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "Used during location injection to keep Reloc active in the background and prevent system suspension from dropping the simulated location.",
+          "NSLocationWhenInUseUsageDescription": "Used during location injection to keep Reloc running in the background and trigger system Location Services subscription."
+        }
+      },
+      "version": "1.0.7",
+      "versionDate": "2026-12-20T05:58:44Z",
+      "versionDescription": "Unsigned IPA built by GitHub Actions from Reukix/Reloc@0c96a84209c8ab3b3b62ea28e77676d5539c9dd0.\n\nNote: MFi credential files (certificate.p7b / identity.pk8) are not in the upstream source. Unless they are provided via repository secrets, this build installs but accessory authentication (core location injection) will likely not work. Sign with AltStore/SideStore before installing.",
+      "downloadURL": "https://github.com/hndsonc/Reloc/releases/download/build-0c96a84/Reloc.ipa",
+      "size": 4750160
+    },
+    {
+      "name": "iReloc",
+      "bundleIdentifier": "com.ireloc.ios",
+      "developerName": "copymuse",
+      "subtitle": "虚拟外设 GPS 定位模拟",
+      "localizedDescription": "iOS 外设级定位模拟工具（虚拟外设 GPS）：通过虚拟外设向系统注入模拟坐标，支持轨迹模拟与防回弹等功能。IPA 直接链接上游 Release。\n\n上游仓库：https://github.com/copymuse/iReloc",
+      "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/ireloc.png",
+      "tintColor": "30b0c7",
+      "category": "navigation",
+      "screenshots": [
+        "https://raw.githubusercontent.com/copymuse/iReloc/main/docs/home.jpg"
+      ],
+      "versions": [
+        {
+          "version": "1.1.0",
+          "buildVersion": "10",
+          "date": "2026-12-10T12:30:22Z",
+          "localizedDescription": "- **Anti-Reselling & Disclaimer**: Added clear anti-reselling notices and legal disclaimers.\r\n- **Fixed Plaintext MFi-v3 Credential Exposure in IPA**: Removed plaintext `MFi/` files from the `.ipa` bundle and switched to encrypted embedded credential protection.\r\n- **Comprehensive AI-Assisted UI & UX Polish**: Refined the UI and interaction experience across all screens with AI assistance for a cleaner interface and smoother, friendlier interactions.\r\n- **Anti-Snapback & Background Keep-Alive Enhancements**: Eliminated void-fix gaps during live updates and soft reconnects, added high-authority distant NMEA output, smooth micro-drift, `CLBackgroundActivitySession` authorization guards, and expanded `gs-loc` anti-snapback rules.\r\n- **Copy & Localization Refinements**: Polished user-facing copy across all 6 languages into clear, plain guidance and added Settings navigation hints to the PiP refresh overlay.",
+          "downloadURL": "https://github.com/copymuse/iReloc/releases/download/1.1.0/iReloc-v1.1.0.ipa",
+          "size": 6845016,
+          "sha256": "4e2f6de6094b714fdfedfa8fe96e727113119e69827262a8657aa75ea6bff8b3",
+          "minOSVersion": "16.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "Used during location injection to keep iReloc active in the background and prevent system suspension from dropping the simulated location.",
+          "NSLocationWhenInUseUsageDescription": "Used during location injection to keep iReloc running in the background and trigger system Location Services subscription."
+        }
+      },
+      "version": "1.1.0",
+      "versionDate": "2026-12-10T12:30:22Z",
+      "versionDescription": "- **Anti-Reselling & Disclaimer**: Added clear anti-reselling notices and legal disclaimers.\r\n- **Fixed Plaintext MFi-v3 Credential Exposure in IPA**: Removed plaintext `MFi/` files from the `.ipa` bundle and switched to encrypted embedded credential protection.\r\n- **Comprehensive AI-Assisted UI & UX Polish**: Refined the UI and interaction experience across all screens with AI assistance for a cleaner interface and smoother, friendlier interactions.\r\n- **Anti-Snapback & Background Keep-Alive Enhancements**: Eliminated void-fix gaps during live updates and soft reconnects, added high-authority distant NMEA output, smooth micro-drift, `CLBackgroundActivitySession` authorization guards, and expanded `gs-loc` anti-snapback rules.\r\n- **Copy & Localization Refinements**: Polished user-facing copy across all 6 languages into clear, plain guidance and added Settings navigation hints to the PiP refresh overlay.",
+      "downloadURL": "https://github.com/copymuse/iReloc/releases/download/1.1.0/iReloc-v1.1.0.ipa",
+      "size": 6845016
+    },
+    {
+      "name": "YouTube (YTKACE)",
+      "bundleIdentifier": "com.google.ios.youtube",
+      "developerName": "itzzace",
+      "subtitle": "YTKACE 增强版 YouTube",
+      "localizedDescription": "YTKACE 增强版 YouTube：去广告、下载、后台播放、SponsorBlock、Liquid Glass 界面等。包含两个版本：新版 YouTube（iOS 17+）与 iOS 16 专用版，AltStore 会按系统版本自动选择。\n\n上游仓库：https://github.com/itzzace/ytkace",
+      "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/ytkace.png",
+      "tintColor": "bf0013",
+      "category": "entertainment",
+      "screenshots": [
+        "https://raw.githubusercontent.com/itzzace/ytkace/main/screenshots/framed/settings.png",
+        "https://raw.githubusercontent.com/itzzace/ytkace/main/screenshots/framed/video-download-menu.png",
+        "https://raw.githubusercontent.com/itzzace/ytkace/main/screenshots/framed/audio-player.png",
+        "https://raw.githubusercontent.com/itzzace/ytkace/main/screenshots/framed/glass-menu.png"
+      ],
+      "versions": [
+        {
+          "version": "21.50.4",
+          "buildVersion": "21.50.4",
+          "date": "2026-12-13T21:15:42Z",
+          "localizedDescription": "by @itzzace0\n\nWhat's new:\n• Updated to YouTube 21.50.4\n• Pause and resume downloads\n• Added YTKACE Compact tab bar (about the size of YouTube's)\n• Added Portrait Fullscreen\n• Added Still Frame Thumbnails\n• Shorts speed up to 5x, plus a Shorts speed button\n• Added Low Contrast\n• Added update alerts\n• Added app icon picker\n• Added 120 Hz\n• Added Quick Setup on first launch\n• Added Fullscreen When Unfolded and Avoid Camera Hole for the iPhone Duo\n• Casting finds TVs on sideloaded installs\n\nFixed:\n• Hide Voice Search not hiding the mic\n• Hold Search to Open Link doing nothing\n• OLED action sheets not going black\n• Renaming the Library tab not sticking\n• Feed posts removing the whole section instead of just the post\n• Custom tabs vanishing on the Shorts tab bar\n• Disable HDR in LiveContainer\n• Crash on video start with Classic Quality Menu\n• Direct download audio quality and untitled playlist downloads\n• Downloads stopping at the length of the playing video\n• Play Shorts Once not working on its own\n• TV stream playback\n\nYouTube 21.50.4 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.2.2_YouTube_21.50.4.ipa` for iOS 17 and newer\n• `YTKACE_1.2.2_YouTube_iOS16_21.33.6.ipa` for iOS 16",
+          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.2.2/YTKACE_1.2.2_YouTube_21.50.4.ipa",
+          "size": 146182910,
+          "sha256": "6f12f3fe82c502b6b31543a9ab62ecf1de3fdb6d5a92f224a0d9b4ba3631345b",
+          "minOSVersion": "17.0"
+        },
+        {
+          "version": "21.33.6",
+          "buildVersion": "21.33.6",
+          "date": "2026-12-13T21:15:40Z",
+          "localizedDescription": "by @itzzace0\n\nWhat's new:\n• Updated to YouTube 21.50.4\n• Pause and resume downloads\n• Added YTKACE Compact tab bar (about the size of YouTube's)\n• Added Portrait Fullscreen\n• Added Still Frame Thumbnails\n• Shorts speed up to 5x, plus a Shorts speed button\n• Added Low Contrast\n• Added update alerts\n• Added app icon picker\n• Added 120 Hz\n• Added Quick Setup on first launch\n• Added Fullscreen When Unfolded and Avoid Camera Hole for the iPhone Duo\n• Casting finds TVs on sideloaded installs\n\nFixed:\n• Hide Voice Search not hiding the mic\n• Hold Search to Open Link doing nothing\n• OLED action sheets not going black\n• Renaming the Library tab not sticking\n• Feed posts removing the whole section instead of just the post\n• Custom tabs vanishing on the Shorts tab bar\n• Disable HDR in LiveContainer\n• Crash on video start with Classic Quality Menu\n• Direct download audio quality and untitled playlist downloads\n• Downloads stopping at the length of the playing video\n• Play Shorts Once not working on its own\n• TV stream playback\n\nYouTube 21.50.4 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.2.2_YouTube_21.50.4.ipa` for iOS 17 and newer\n• `YTKACE_1.2.2_YouTube_iOS16_21.33.6.ipa` for iOS 16",
+          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.2.2/YTKACE_1.2.2_YouTube_iOS16_21.33.6.ipa",
+          "size": 134948183,
+          "sha256": "a086b18527c2cfaed4bbb5a9aaf5b9436372e5009050618157f3bf84b5977ef5",
+          "minOSVersion": "16.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSAppleMusicUsageDescription": "This lets you add your own audio files to your videos.",
+          "NSBluetoothPeripheralUsageDescription": "YouTube needs bluetooth access to scan for nearby Cast devices.",
+          "NSCameraUsageDescription": "This lets you create videos using the app.",
+          "NSContactsUsageDescription": "Your contacts will be sent to YouTube servers to help you find friends to share videos with.",
+          "NSLocalNetworkUsageDescription": "Access to your network allows YouTube to discover and connect to devices such as your TV.",
+          "NSLocationWhenInUseUsageDescription": "This enables local content discovery, improved recommendations, and enhanced search results.",
+          "NSMicrophoneUsageDescription": "This lets you include audio with your videos and search using your voice.",
+          "NSPhotoLibraryUsageDescription": "This lets you upload media you've already created.",
+          "NSUserTrackingUsageDescription": "To personalize ads and provide ad measurement, YouTube will link activity from this app with activity from non-Google apps and websites."
+        }
+      },
+      "version": "21.50.4",
+      "versionDate": "2026-12-13T21:15:42Z",
+      "versionDescription": "by @itzzace0\n\nWhat's new:\n• Updated to YouTube 21.50.4\n• Pause and resume downloads\n• Added YTKACE Compact tab bar (about the size of YouTube's)\n• Added Portrait Fullscreen\n• Added Still Frame Thumbnails\n• Shorts speed up to 5x, plus a Shorts speed button\n• Added Low Contrast\n• Added update alerts\n• Added app icon picker\n• Added 120 Hz\n• Added Quick Setup on first launch\n• Added Fullscreen When Unfolded and Avoid Camera Hole for the iPhone Duo\n• Casting finds TVs on sideloaded installs\n\nFixed:\n• Hide Voice Search not hiding the mic\n• Hold Search to Open Link doing nothing\n• OLED action sheets not going black\n• Renaming the Library tab not sticking\n• Feed posts removing the whole section instead of just the post\n• Custom tabs vanishing on the Shorts tab bar\n• Disable HDR in LiveContainer\n• Crash on video start with Classic Quality Menu\n• Direct download audio quality and untitled playlist downloads\n• Downloads stopping at the length of the playing video\n• Play Shorts Once not working on its own\n• TV stream playback\n\nYouTube 21.50.4 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.2.2_YouTube_21.50.4.ipa` for iOS 17 and newer\n• `YTKACE_1.2.2_YouTube_iOS16_21.33.6.ipa` for iOS 16",
+      "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.2.2/YTKACE_1.2.2_YouTube_21.50.4.ipa",
+      "size": 146182910
     }
   ],
   "news": [
+    {
+      "title": "Reloc 1.0.7",
+      "identifier": "reloc-1.0.7",
+      "caption": "本机虚拟外设定位模拟",
+      "date": "2026-12-20T05:58:44Z",
+      "tintColor": "34c759",
+      "appID": "dev.reloc.ios",
+      "url": "https://github.com/hndsonc/Reloc/releases/tag/build-0c96a84",
+      "notify": false
+    },
     {
       "title": "BiliSail · 哔帆 1.3.3",
       "identifier": "bilisail-1.3.3",
@@ -447,6 +586,26 @@
       "notify": false
     },
     {
+      "title": "YouTube (YTKACE) 21.50.4",
+      "identifier": "ytkace-21.50.4",
+      "caption": "YTKACE 增强版 YouTube",
+      "date": "2026-12-13T21:15:42Z",
+      "tintColor": "bf0013",
+      "appID": "com.google.ios.youtube",
+      "url": "https://github.com/itzzace/ytkace/releases/tag/v1.2.2",
+      "notify": false
+    },
+    {
+      "title": "iReloc 1.1.0",
+      "identifier": "ireloc-1.1.0",
+      "caption": "虚拟外设 GPS 定位模拟",
+      "date": "2026-12-10T12:30:22Z",
+      "tintColor": "30b0c7",
+      "appID": "com.ireloc.ios",
+      "url": "https://github.com/copymuse/iReloc/releases/tag/1.1.0",
+      "notify": false
+    },
+    {
       "title": "Orca 0.1.10",
       "identifier": "orca-0.1.10",
       "caption": "Orca AI Agent 远程客户端",
@@ -454,36 +613,6 @@
       "tintColor": "64d2ff",
       "appID": "com.thm.orcaios",
       "url": "https://github.com/huami1314/orca-ios/releases/tag/v0.1.10",
-      "notify": false
-    },
-    {
-      "title": "BiliFast 1.6.1",
-      "identifier": "bilifast-1.6.1",
-      "caption": "主打播放更快的 B 站客户端",
-      "date": "2026-12-07T09:18:12Z",
-      "tintColor": "fb7299",
-      "appID": "com.kaichuan.bilifast",
-      "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.6.1-1",
-      "notify": false
-    },
-    {
-      "title": "GestaltX 1.1.1",
-      "identifier": "gestaltx-1.1.1",
-      "caption": "MobileGestalt 编辑器",
-      "date": "2026-11-13T16:46:07Z",
-      "tintColor": "0a84ff",
-      "appID": "com.huami.gestultx",
-      "url": "https://github.com/huami1314/GestaltX/releases/tag/v1.1.1",
-      "notify": false
-    },
-    {
-      "title": "Eros-FE 1.9.2",
-      "identifier": "eros-fe-1.9.2",
-      "caption": "非官方 E-Hentai 客户端",
-      "date": "2026-06-11T12:48:52Z",
-      "tintColor": "e88ca0",
-      "appID": "cn.honjow.fehv",
-      "url": "https://github.com/erosTeam/eros_fe/releases/tag/v1.9.2%2B566",
       "notify": false
     }
   ]
