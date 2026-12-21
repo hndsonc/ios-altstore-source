@@ -180,16 +180,6 @@ APPS = [
             {"pattern": r"^YTKACE_.*_YouTube_iOS16_[\d.]+\.ipa$"},
         ],
     },
-    {
-        "slug": "open-screen-sharing", "repo": "nekohasekai/open-screen-sharing",
-        "name": "Open Screen Sharing",
-        "developer": "nekohasekai", "subtitle": "开源远程桌面客户端",
-        "description": "开源远程桌面客户端：连接局域网内的 Mac 屏幕共享，也支持 RDP 协议远程 Windows 等设备，支持语音传输。",
-        "tint": "5e5ce6", "category": "utilities",
-        "icon": "https://github.com/nekohasekai/open-screen-sharing/releases/latest/download/icon.png",
-        "screenshots": [],
-        "asset_pattern": r"^OpenScreenSharing\.ipa$", "asset_template": "OpenScreenSharing.ipa",
-    },
 ]
 
 
