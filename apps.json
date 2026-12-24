@@ -59,13 +59,13 @@
       "screenshots": [],
       "versions": [
         {
-          "version": "1.1.1",
-          "buildVersion": "11140102",
-          "date": "2026-11-13T16:46:07Z",
-          "localizedDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/main/CHANGELOG_ZH-CN.md)\n\nBuild `11140102`.\n\n### Added\n\n- App Audio Library: replace notification sounds with custom audio. Apps not shown in the list can use the capture guide to obtain their notification-sound paths.\n- Pairing & Device Connection: used to obtain required paths.\n\n### Changed\n\n- Case-insensitive cache UUID comparison (#131)\n- Reject trailing text in date fields (#132)\n- Share-inbox fallback (#133)\n- Validate backup metadata filenames (#134)\n- Reduce cache descriptor string-scan allocations (#135)\n- Reuse one preview snapshot for field search (#136)\n- Preserve field edits over layout presets (#137)\n- Preserve existing plist keys when editing fields (#138)\n- Reduce allocations in exact plist comparisons (#139)\n- Traverse document differences once (#140)\n- Fix Face ID failing after enabling Apple Intelligence (#128)\n- Add missing localization for #128 (#146)\n- Pairing paths are migrated when a reinstall moves the app data container.\n\n### Fixed\n\n- Fix pairing failure in side-loaded release builds.\n- Add the missing Face ID recovery localization strings.\n- Fix audio file selection in side-loaded builds.\n- Refresh captured sounds immediately and cache the app audio list.\n- Show LocalDevVPN guidance and stop capture when the tunnel does not connect.",
-          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa",
-          "size": 6774794,
-          "sha256": "0621b070cafacb2f1f83fad459697d02263e513b04d77b462da333c5b0a4e708",
+          "version": "1.2.4",
+          "buildVersion": "12230121",
+          "date": "2026-12-22T17:32:00Z",
+          "localizedDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.4/CHANGELOG_ZH-CN.md)\n\nBuild `12230121`.\n\n### Fixed\n\n- Fixed MobileGestalt token acquisition failing on iOS 27.3.1 after the App Group container path switches to another UUID.\n- Improved LiveContainer handling: safely supports an additional empty App Group on iOS 27.3+ while active and protected containers remain blocked.\n- Removed the ineffective legacy fallback after iOS 27.3+ race failures.",
+          "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.2.4/GestaltX_1.2.4.ipa",
+          "size": 7142403,
+          "sha256": "2caf0bba9ecd9a8ae87b4b58f1f985398efcf00108b3e419da47bf7068d5128a",
           "minOSVersion": "26.0"
         }
       ],
@@ -78,11 +78,11 @@
           "NSPhotoLibraryAddUsageDescription": "Save launch images to your photo library."
         }
       },
-      "version": "1.1.1",
-      "versionDate": "2026-11-13T16:46:07Z",
-      "versionDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/main/CHANGELOG_ZH-CN.md)\n\nBuild `11140102`.\n\n### Added\n\n- App Audio Library: replace notification sounds with custom audio. Apps not shown in the list can use the capture guide to obtain their notification-sound paths.\n- Pairing & Device Connection: used to obtain required paths.\n\n### Changed\n\n- Case-insensitive cache UUID comparison (#131)\n- Reject trailing text in date fields (#132)\n- Share-inbox fallback (#133)\n- Validate backup metadata filenames (#134)\n- Reduce cache descriptor string-scan allocations (#135)\n- Reuse one preview snapshot for field search (#136)\n- Preserve field edits over layout presets (#137)\n- Preserve existing plist keys when editing fields (#138)\n- Reduce allocations in exact plist comparisons (#139)\n- Traverse document differences once (#140)\n- Fix Face ID failing after enabling Apple Intelligence (#128)\n- Add missing localization for #128 (#146)\n- Pairing paths are migrated when a reinstall moves the app data container.\n\n### Fixed\n\n- Fix pairing failure in side-loaded release builds.\n- Add the missing Face ID recovery localization strings.\n- Fix audio file selection in side-loaded builds.\n- Refresh captured sounds immediately and cache the app audio list.\n- Show LocalDevVPN guidance and stop capture when the tunnel does not connect.",
-      "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.1.1/GestaltX_1.1.1.ipa",
-      "size": 6774794
+      "version": "1.2.4",
+      "versionDate": "2026-12-22T17:32:00Z",
+      "versionDescription": "English | [简体中文](https://github.com/huamidev/GestaltX/blob/v1.2.4/CHANGELOG_ZH-CN.md)\n\nBuild `12230121`.\n\n### Fixed\n\n- Fixed MobileGestalt token acquisition failing on iOS 27.3.1 after the App Group container path switches to another UUID.\n- Improved LiveContainer handling: safely supports an additional empty App Group on iOS 27.3+ while active and protected containers remain blocked.\n- Removed the ineffective legacy fallback after iOS 27.3+ race failures.",
+      "downloadURL": "https://github.com/huami1314/GestaltX/releases/download/v1.2.4/GestaltX_1.2.4.ipa",
+      "size": 7142403
     },
     {
       "name": "WCLab",
@@ -243,12 +243,12 @@
       "versions": [
         {
           "version": "1.3.4",
-          "buildVersion": "0",
-          "date": "2026-12-20T03:10:54Z",
-          "localizedDescription": "> **⚠️ 重要提醒**\r\n>\r\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观与显示 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\r\n>\r\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐与过滤 → 推荐来源」选择 **App 推荐**。\r\n\r\n**BiliSail 1.3.4+0 · 设置改版、游客推荐与移动端播放 ⛵**\r\n\r\n本次汇总自 1.3.3+9 以来的更新。设置页新增分类目录，首页、热门、精选和直播可独立启用游客推荐。Android 和 iOS 支持通话中手动静音续播，并可选择与其他应用同时播放。\r\n\r\n**⚙️ 设置与宽屏布局**\r\n\r\n- **设置页改版** 设置按「界面与浏览」「视频与直播」「系统与工具」分组。宽屏并排显示目录和详情，窄屏点开分类后可返回目录。画质与声音、播放界面与手势各有独立入口，原有偏好继续生效。\r\n- **宽屏标签对齐** 首页、动态、直播、搜索结果等页面的分类标签默认靠左，可在「设置 → 导航与布局 → 宽屏顶部标签栏布局」切换为「居中」。「我的」页面将历史记录、稍后再看、收藏和下载标签放在个人资料下方，紧接对应内容。\r\n\r\n**🧭 推荐、直播与消息**\r\n\r\n- **游客推荐** 在「设置 → 推荐与过滤 → 使用游客身份获取推荐」中，可分别切换「首页推荐」「综合热门」「精选与上下滑」和「直播推荐」。四项默认关闭，切换后对应列表从首批重新加载。已登录账号仍可正常互动，综合热门的开关只作用于主列表。\r\n- **直播分区** 宽屏展开直播推荐的分区后，可直接从分组列表选择子分区。展开前后，首行标签与右侧按钮保持对齐。\r\n- **消息未读提醒** 切回已打开的消息页时，会同步头像入口查到的新未读角标。私信列表可更新新会话及未读状态，同时保留已加载的会话和草稿，避免重复发送旧聊天的已读回执。\r\n\r\n**🎬 播放与小窗**\r\n\r\n- **通话中继续观看** Android 和 iOS 上，通话暂停视频或直播后，可以在播放器或支持的媒体控件上手动继续。音频仍被占用时，可静音观看，通话结束后在播放器里点「恢复声音」。直播若暂停较久或已经断流，会先确认房间仍在播，再按原画质和线路偏好重连。[反馈 #250](https://github.com/CKopoer/BiliSail/issues/250)\r\n- **与其他应用同时播放** Android 和 iOS 可在「设置 → 播放与进度」开启「允许与其他应用同时播放」，默认关闭。能否同时出声取决于系统和其他应用，来电时仍会暂停。\r\n- **桌面迷你窗** 沿用普通播放器的「点击」或「动态」控件交互设置，进入和还原迷你窗时保留控件的显示状态。鼠标悬停在控件上时，控件保持可见。\r\n- **iOS 全屏状态栏** 修复进入全屏、旋转或回到前台时，系统时间、电量和信号可能盖住播放器顶部控件的问题。\r\n\r\n完整更新范围：[v1.3.3+9 → v1.3.4+0](https://github.com/CKopoer/BiliSail/compare/v1.3.3%2B9...03442fa662f846993c4dfa1b5a350dc88ea411e5)\r\n\r\n国内下载：[夸克网盘](http…",
-          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.4%2B0/BiliSail-1.3.4%2B0-ios-arm64-unsigned.ipa",
-          "size": 49005560,
-          "sha256": "ebde44d51772a8abc0674902071aed127794dc835bc661dbc3b755a96c19db70",
+          "buildVersion": "1",
+          "date": "2026-12-22T13:50:42Z",
+          "localizedDescription": "> **⚠️ 重要提醒**\n>\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观与显示 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\n>\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐与过滤 → 推荐来源」选择 **App 推荐**。\n\n**BiliSail 1.3.4+1 · 一键三连、推荐反馈与播放手势 ⛵**\n\n本次汇总自 1.3.4+0 以来的更新。普通视频和精选新增一键三连与「不感兴趣」，播放器支持自定义双击动作。精选预加载、桌面标签切换和消息未读提醒也有改进。\n\n**✨ 视频互动与推荐**\n\n- **一键三连** 在普通视频和精选中，长按点赞按钮或点赞快捷键（默认 `Q`），等进度环走完即可提交点赞、投币和收藏。提前松开可以取消，也可在「更多 → 一键三连」中确认操作。若只完成其中几项，会提示尚未完成的项目。\n- **不感兴趣** 在普通视频、精选和上下滑播放中，可从「更多 → 不感兴趣」选择反馈原因。精选和上下滑会在反馈成功后移除当前视频，优先播放下一条。普通视频详情会继续播放，可在同一菜单中撤销本次反馈。\n- **楼中楼排序** 从评论区打开回复详情时默认按「最热」显示，可在详情内切换到「最新」。主评论区保留自己的排序。\n\n**🎬 播放与手势**\n\n- **双击画面可自定义** 在「设置 → 播放界面与手势 → 画面控件」或「播放器设置 → 播放」中，可选择「播放／暂停」或「切换全屏」。Windows、macOS 和 Linux 默认切换全屏，Android 和 iOS 默认播放／暂停。鼠标、触屏和触控笔共用该设置。双击设为播放／暂停时，单击画面负责显示或隐藏控件。\n- **精选预加载换线** 相邻视频因网络错误打不开首选线路时，有可用备线便尝试一次。备线预加载成功且播放设置仍匹配时，滑到该视频可直接接续已经准备好的画面。\n- **精选菜单与移动端全屏** 打开精选互动栏的「更多」菜单时，已显示的播放控件会保持可见。移动端全屏倍速提示会避开刘海和系统状态栏，显示控件时排在顶部控件下方。\n\n**💬 消息与桌面标签**\n\n- **助手会话与未读提醒** 私信列表现在显示创作助手、社区中心等助手会话，并支持查看消息。仅使用 Web 登录凭据时，私信列表和助手菜单也会按消息类型显示未读红点或数字。\n- **桌面标签切换** 开启鼠标双击关闭标签后，第一次点击就能切到该页，双击仍可关闭标签。\n\n完整更新范围：[v1.3.4+0 → v1.3.4+1](https://github.com/CKopoer/BiliSail/compare/v1.3.4%2B0...623a830c6431ffec4f0975f117ee402a044cc69a)\n\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\n\n**📦 构建与安装说明**\n\n- 源码提交：623a830c6431ffec4f0975f117ee402a044cc69a\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/…",
+          "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.4%2B1/BiliSail-1.3.4%2B1-ios-arm64-unsigned.ipa",
+          "size": 49021933,
+          "sha256": "de19fd1a0967e3ed7aecb0604ef317b3b086ad15b593d61dab3a370c98629f4e",
           "minOSVersion": "15.0"
         }
       ],
@@ -260,10 +260,10 @@
         }
       },
       "version": "1.3.4",
-      "versionDate": "2026-12-20T03:10:54Z",
-      "versionDescription": "> **⚠️ 重要提醒**\r\n>\r\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观与显示 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\r\n>\r\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐与过滤 → 推荐来源」选择 **App 推荐**。\r\n\r\n**BiliSail 1.3.4+0 · 设置改版、游客推荐与移动端播放 ⛵**\r\n\r\n本次汇总自 1.3.3+9 以来的更新。设置页新增分类目录，首页、热门、精选和直播可独立启用游客推荐。Android 和 iOS 支持通话中手动静音续播，并可选择与其他应用同时播放。\r\n\r\n**⚙️ 设置与宽屏布局**\r\n\r\n- **设置页改版** 设置按「界面与浏览」「视频与直播」「系统与工具」分组。宽屏并排显示目录和详情，窄屏点开分类后可返回目录。画质与声音、播放界面与手势各有独立入口，原有偏好继续生效。\r\n- **宽屏标签对齐** 首页、动态、直播、搜索结果等页面的分类标签默认靠左，可在「设置 → 导航与布局 → 宽屏顶部标签栏布局」切换为「居中」。「我的」页面将历史记录、稍后再看、收藏和下载标签放在个人资料下方，紧接对应内容。\r\n\r\n**🧭 推荐、直播与消息**\r\n\r\n- **游客推荐** 在「设置 → 推荐与过滤 → 使用游客身份获取推荐」中，可分别切换「首页推荐」「综合热门」「精选与上下滑」和「直播推荐」。四项默认关闭，切换后对应列表从首批重新加载。已登录账号仍可正常互动，综合热门的开关只作用于主列表。\r\n- **直播分区** 宽屏展开直播推荐的分区后，可直接从分组列表选择子分区。展开前后，首行标签与右侧按钮保持对齐。\r\n- **消息未读提醒** 切回已打开的消息页时，会同步头像入口查到的新未读角标。私信列表可更新新会话及未读状态，同时保留已加载的会话和草稿，避免重复发送旧聊天的已读回执。\r\n\r\n**🎬 播放与小窗**\r\n\r\n- **通话中继续观看** Android 和 iOS 上，通话暂停视频或直播后，可以在播放器或支持的媒体控件上手动继续。音频仍被占用时，可静音观看，通话结束后在播放器里点「恢复声音」。直播若暂停较久或已经断流，会先确认房间仍在播，再按原画质和线路偏好重连。[反馈 #250](https://github.com/CKopoer/BiliSail/issues/250)\r\n- **与其他应用同时播放** Android 和 iOS 可在「设置 → 播放与进度」开启「允许与其他应用同时播放」，默认关闭。能否同时出声取决于系统和其他应用，来电时仍会暂停。\r\n- **桌面迷你窗** 沿用普通播放器的「点击」或「动态」控件交互设置，进入和还原迷你窗时保留控件的显示状态。鼠标悬停在控件上时，控件保持可见。\r\n- **iOS 全屏状态栏** 修复进入全屏、旋转或回到前台时，系统时间、电量和信号可能盖住播放器顶部控件的问题。\r\n\r\n完整更新范围：[v1.3.3+9 → v1.3.4+0](https://github.com/CKopoer/BiliSail/compare/v1.3.3%2B9...03442fa662f846993c4dfa1b5a350dc88ea411e5)\r\n\r\n国内下载：[夸克网盘](http…",
-      "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.4%2B0/BiliSail-1.3.4%2B0-ios-arm64-unsigned.ipa",
-      "size": 49005560
+      "versionDate": "2026-12-22T13:50:42Z",
+      "versionDescription": "> **⚠️ 重要提醒**\n>\n> **默认界面字体已从 HarmonyOS Sans 改为抖音美好体。** 从旧版升级时，原先保存为 HarmonyOS Sans 的界面字体会自动切换一次。想继续使用原字体，可在「设置 → 外观与显示 → 界面字体」选回 **HarmonyOS Sans**，后续启动和升级都会保留这项选择。\n>\n> **从 1.3.0 及更早版本升级后，需要重新登录哔哩哔哩账号才能正常使用 App 推荐。** 登录后，请前往「设置 → 推荐与过滤 → 推荐来源」选择 **App 推荐**。\n\n**BiliSail 1.3.4+1 · 一键三连、推荐反馈与播放手势 ⛵**\n\n本次汇总自 1.3.4+0 以来的更新。普通视频和精选新增一键三连与「不感兴趣」，播放器支持自定义双击动作。精选预加载、桌面标签切换和消息未读提醒也有改进。\n\n**✨ 视频互动与推荐**\n\n- **一键三连** 在普通视频和精选中，长按点赞按钮或点赞快捷键（默认 `Q`），等进度环走完即可提交点赞、投币和收藏。提前松开可以取消，也可在「更多 → 一键三连」中确认操作。若只完成其中几项，会提示尚未完成的项目。\n- **不感兴趣** 在普通视频、精选和上下滑播放中，可从「更多 → 不感兴趣」选择反馈原因。精选和上下滑会在反馈成功后移除当前视频，优先播放下一条。普通视频详情会继续播放，可在同一菜单中撤销本次反馈。\n- **楼中楼排序** 从评论区打开回复详情时默认按「最热」显示，可在详情内切换到「最新」。主评论区保留自己的排序。\n\n**🎬 播放与手势**\n\n- **双击画面可自定义** 在「设置 → 播放界面与手势 → 画面控件」或「播放器设置 → 播放」中，可选择「播放／暂停」或「切换全屏」。Windows、macOS 和 Linux 默认切换全屏，Android 和 iOS 默认播放／暂停。鼠标、触屏和触控笔共用该设置。双击设为播放／暂停时，单击画面负责显示或隐藏控件。\n- **精选预加载换线** 相邻视频因网络错误打不开首选线路时，有可用备线便尝试一次。备线预加载成功且播放设置仍匹配时，滑到该视频可直接接续已经准备好的画面。\n- **精选菜单与移动端全屏** 打开精选互动栏的「更多」菜单时，已显示的播放控件会保持可见。移动端全屏倍速提示会避开刘海和系统状态栏，显示控件时排在顶部控件下方。\n\n**💬 消息与桌面标签**\n\n- **助手会话与未读提醒** 私信列表现在显示创作助手、社区中心等助手会话，并支持查看消息。仅使用 Web 登录凭据时，私信列表和助手菜单也会按消息类型显示未读红点或数字。\n- **桌面标签切换** 开启鼠标双击关闭标签后，第一次点击就能切到该页，双击仍可关闭标签。\n\n完整更新范围：[v1.3.4+0 → v1.3.4+1](https://github.com/CKopoer/BiliSail/compare/v1.3.4%2B0...623a830c6431ffec4f0975f117ee402a044cc69a)\n\n国内下载：[夸克网盘](https://pan.quark.cn/s/ffceda8afc83)\n\n**📦 构建与安装说明**\n\n- 源码提交：623a830c6431ffec4f0975f117ee402a044cc69a\n- Flutter stable；各平台 SDK、签名信息及 mux 源码归档见 [Actions 构建记录](https://github.com/CKopoer/BiliSail/actions/…",
+      "downloadURL": "https://github.com/CKopoer/BiliSail/releases/download/v1.3.4%2B1/BiliSail-1.3.4%2B1-ios-arm64-unsigned.ipa",
+      "size": 49021933
     },
     {
       "name": "BiliFast",
@@ -322,13 +322,13 @@
       ],
       "versions": [
         {
-          "version": "2.2.3",
-          "buildVersion": "1040",
-          "date": "2026-12-18T13:23:51Z",
-          "localizedDescription": "## v2.2.3 更新说明（Build 1040）\n\n本版本在 `v2.2.2`（Build `1023`）基础上聚焦 **点播与直播全链路加载提速**、**合集/分P/番剧选集 Apple HIG 升级与观看记录番剧链路修复**、**个人空间「投稿」分类查看** 以及 **每日必看性能与体验精修**，累计合入 Build `1024`–`1040` 共 17 个迭代构建。\n\n---\n\n### 一、点播与直播全链路加载提速\n\n- **直播间首帧加速（核心提速三件套 + fMP4 本地预取代理）**：\n  - 新增 `LiveHLSLocalPrefetchProxy` 本地回环 fMP4 预取代理与多节点熔断追踪（`LiveHLSNodeHealthTracker`）。\n  - 探活（`LiveStreamCandidateFastProber`）与本地预取代理共享持久化 `URLSession` 连接池（`URLSessionLiveHLSFetcher.shared`），消除重复 DNS + TCP + TLS 冷握手。\n  - 探活胜出后**零丢弃复用 `.m3u8` 播放列表**，并在点击进入直播间的过渡动画期提前并发预取 `EXT-X-MAP`（`init.mp4`）与末尾 3 个 `.m4s` 分片；`AVPlayer` 首帧请求直接从内存 `<1ms` 秒回。\n  - 直播取流 `fetchLiveStreamInfo` 升级为 `web` -> `android` 错峰对冲策略，保留 HEVC 线路并降低弱网并发竞争。\n- **点播代理与多阶段调度升级**：\n  - 新增代理层中途假死断点续传、全周期 Deadline 对冲、三级优先级调度队列与按需多节点分块并行下载，明显改善拖动与弱网起播体验。\n\n---\n\n### 二、选集体验升级与观看记录番剧链路修复\n\n- **合集 / 分P / 番剧选集 Apple HIG 重构**：\n  - 详情页选集入口卡升级为双行卡片：首行展示真实合集名与 WCAG 达标进度徽章，次行支持「上一集 / 下一集」快捷切换。\n  - 选集弹窗新增多章节横向切换胶囊、顶部单行无标题 Liquid Glass 搜索栏（与关闭、`定位当前`、`正/倒序` 同行排布）、单色「定位当前」按钮以及封面底部 3pt 本机已看进度条。\n- **观看记录打开番剧完整修复**：\n  - 通过 `/x/web-interface/view` 返回的 `redirect_url`（`/bangumi/play/ep...`）自动还原 PGC 身份，并避免将普通合集顶层 `season_id` 误判为番剧；详情升级为 PGC 后即时取消无效推荐加载并切换为番剧分集区。\n  - 番剧进度上报升级为 `type=4` 并附带 `epid` / `sid`；同时引入老观看记录标签/官方账号预判与本机 `bvid -> PGC` 持久缓存，实现从观看记录打开已看番剧 **0ms 首帧即展示紧凑「分集」占位卡片**，消除普通投稿相关推荐闪烁与「暂无相关推荐」。\n\n---\n\n### 三、个人空间与每日必看优化\n\n- **个人空间「投稿」分类查看与底栏修复**：\n  - 支持在 UP 主空间「投稿」Tab 下按 **视频 / 充电专属 / 图文 / 合集 / 系列** 分类筛选浏览，支持充电专属角标叠加、独立分页排序与直达原生图文阅读页。\n  - 修复个人空间底部工具栏分段切换器溢出折叠为更多按钮的问题。\n- **每日必看性能根治与双页重构…",
-          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.2.3/bili-release-unsigned.ipa",
-          "size": 25320689,
-          "sha256": "482b62ebe6569c1cba7b6ac7633729d641bce306ae8a77e8f9dbd914ea6cff86",
+          "version": "2.2.4",
+          "buildVersion": "1127",
+          "date": "2026-12-22T12:01:27Z",
+          "localizedDescription": "## v2.2.4 更新说明（Build 1127）\n\n本版本在 `v2.2.3`（Build `1040`）基础上，全面聚焦 **蜂窝与弱网视频起播全链路极速优化**、**iPad 与折叠屏（iPhone Duo）大屏交互升级**、**动态页 UP 主动态中心重构** 以及 **iPad 网格列数三档自定义调节**，累计合入 Build `1041`–`1127` 共 87 个迭代构建。\n\n---\n\n### 一、视频与直播起播全链路极速优化\n\n- **预解码池与零 `await` 同步 HLS 建桥**：\n  - 新增 `VideoPlaybackStandbyPool` 单槽预解码池与 `HLSBridgeRoutePlanCache` 同步建桥缓存；支持按压即预解码、滑屏误触 `260ms` 自动回收，以及跨视频残留立即停播回收。\n  - `HLSBridgeRoutePlanCache` 缓存键去序化并支持命中时实时重绑优选 CDN 节点；DASH 流 `standbyIdentity` 改为不可变流身份，免疫 `upos`/`mcdn` 节点重排失配。\n  - 在正常蜂窝网络下放开极轻量 `.routePlanOnly`（仅 ~6–10 KB `init+sidx`，零媒体分片），激活蜂窝零 `await` 同步建桥；低数据/省电/高温模式维持零预热门控。\n  - 真机蜂窝网络实测（`n=24`）：`播放器 Prepare` P50 降至 **`6ms`**，`VideoPlaybackStandbyPool` 启动后 **`15/15` 100% 命中（0 失配、0 驱逐）**，`总首帧` P50 **`408ms`** / P90 **`720ms`**。\n- **路由预热、首片推测预取与智能对冲**：\n  - 路由打开瞬间预热并复用 `VideoDetailViewModel`，消除页面过渡与详情拉取之间的空隙；支持 `seg-0` 流式推测预取、共享单端口本地 HLS 代理自愈、T0–T4 优先级调度、WBI `-352` 自动刷新与正常蜂窝 `220ms` 延迟对冲。\n  - 新增直播 HLS-TS 本地代理、分片快速故障转移与按压预热。\n- **SWR 本地快照与诊断仪表盘**：\n  - 首页、动态、观看记录等页面引入感知零等待 SWR 磁盘快照与预加载准入控制；观看记录新增分类筛选、按日期分组与单条左滑删除。\n  - 新增「起播各阶段耗时（P50/P90）与预解码池/SWR 命中率」诊断汇总报告，按构建号自动隔离统计口径。\n\n---\n\n### 二、iPad 与折叠屏（iPhone Duo）大屏体验升级\n\n- **iPad 网格列数三档自定义调节**（响应 #92）：\n  - 在 **我的 → 设置 → 首页、动态与搜索** 中（紧邻「视频封面比例」，仅 iPad 显示）新增 **iPad 网格列数** 设置，提供 **宽松（竖 2 横 3）**、**标准（竖 3 横 4，默认）**、**紧凑（竖 4 横 5）** 三档；统一生效于首页、每日必看、直播、动态、搜索发现与 UP 主空间，窄分屏仍自动按宽度退化，且自动纳入设置备份与恢复。\n- **大屏顶栏与视频详情页 Apple HIG 精修**：\n  - 首页与动态页在 iPad 和 Duo 内屏统一采用原生居中 Liquid Glass 分段切换器与左上头像/右上隐藏页入口，支持底部 Tab 自由排序（允许将首页移出首位）并修复 `TabBar` 显隐与搜索 Tab 切换同…",
+          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.2.4/bili-release-unsigned.ipa",
+          "size": 26321235,
+          "sha256": "b1ec0f44052968781d659041951e242ebdf2eeca7156ee4f241a0b4a6428747e",
           "minOSVersion": "26.1"
         }
       ],
@@ -339,11 +339,11 @@
           "NSPhotoLibraryAddUsageDescription": "用于将动态图片保存到系统照片图库。"
         }
       },
-      "version": "2.2.3",
-      "versionDate": "2026-12-18T13:23:51Z",
-      "versionDescription": "## v2.2.3 更新说明（Build 1040）\n\n本版本在 `v2.2.2`（Build `1023`）基础上聚焦 **点播与直播全链路加载提速**、**合集/分P/番剧选集 Apple HIG 升级与观看记录番剧链路修复**、**个人空间「投稿」分类查看** 以及 **每日必看性能与体验精修**，累计合入 Build `1024`–`1040` 共 17 个迭代构建。\n\n---\n\n### 一、点播与直播全链路加载提速\n\n- **直播间首帧加速（核心提速三件套 + fMP4 本地预取代理）**：\n  - 新增 `LiveHLSLocalPrefetchProxy` 本地回环 fMP4 预取代理与多节点熔断追踪（`LiveHLSNodeHealthTracker`）。\n  - 探活（`LiveStreamCandidateFastProber`）与本地预取代理共享持久化 `URLSession` 连接池（`URLSessionLiveHLSFetcher.shared`），消除重复 DNS + TCP + TLS 冷握手。\n  - 探活胜出后**零丢弃复用 `.m3u8` 播放列表**，并在点击进入直播间的过渡动画期提前并发预取 `EXT-X-MAP`（`init.mp4`）与末尾 3 个 `.m4s` 分片；`AVPlayer` 首帧请求直接从内存 `<1ms` 秒回。\n  - 直播取流 `fetchLiveStreamInfo` 升级为 `web` -> `android` 错峰对冲策略，保留 HEVC 线路并降低弱网并发竞争。\n- **点播代理与多阶段调度升级**：\n  - 新增代理层中途假死断点续传、全周期 Deadline 对冲、三级优先级调度队列与按需多节点分块并行下载，明显改善拖动与弱网起播体验。\n\n---\n\n### 二、选集体验升级与观看记录番剧链路修复\n\n- **合集 / 分P / 番剧选集 Apple HIG 重构**：\n  - 详情页选集入口卡升级为双行卡片：首行展示真实合集名与 WCAG 达标进度徽章，次行支持「上一集 / 下一集」快捷切换。\n  - 选集弹窗新增多章节横向切换胶囊、顶部单行无标题 Liquid Glass 搜索栏（与关闭、`定位当前`、`正/倒序` 同行排布）、单色「定位当前」按钮以及封面底部 3pt 本机已看进度条。\n- **观看记录打开番剧完整修复**：\n  - 通过 `/x/web-interface/view` 返回的 `redirect_url`（`/bangumi/play/ep...`）自动还原 PGC 身份，并避免将普通合集顶层 `season_id` 误判为番剧；详情升级为 PGC 后即时取消无效推荐加载并切换为番剧分集区。\n  - 番剧进度上报升级为 `type=4` 并附带 `epid` / `sid`；同时引入老观看记录标签/官方账号预判与本机 `bvid -> PGC` 持久缓存，实现从观看记录打开已看番剧 **0ms 首帧即展示紧凑「分集」占位卡片**，消除普通投稿相关推荐闪烁与「暂无相关推荐」。\n\n---\n\n### 三、个人空间与每日必看优化\n\n- **个人空间「投稿」分类查看与底栏修复**：\n  - 支持在 UP 主空间「投稿」Tab 下按 **视频 / 充电专属 / 图文 / 合集 / 系列** 分类筛选浏览，支持充电专属角标叠加、独立分页排序与直达原生图文阅读页。\n  - 修复个人空间底部工具栏分段切换器溢出折叠为更多按钮的问题。\n- **每日必看性能根治与双页重构…",
-      "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.2.3/bili-release-unsigned.ipa",
-      "size": 25320689
+      "version": "2.2.4",
+      "versionDate": "2026-12-22T12:01:27Z",
+      "versionDescription": "## v2.2.4 更新说明（Build 1127）\n\n本版本在 `v2.2.3`（Build `1040`）基础上，全面聚焦 **蜂窝与弱网视频起播全链路极速优化**、**iPad 与折叠屏（iPhone Duo）大屏交互升级**、**动态页 UP 主动态中心重构** 以及 **iPad 网格列数三档自定义调节**，累计合入 Build `1041`–`1127` 共 87 个迭代构建。\n\n---\n\n### 一、视频与直播起播全链路极速优化\n\n- **预解码池与零 `await` 同步 HLS 建桥**：\n  - 新增 `VideoPlaybackStandbyPool` 单槽预解码池与 `HLSBridgeRoutePlanCache` 同步建桥缓存；支持按压即预解码、滑屏误触 `260ms` 自动回收，以及跨视频残留立即停播回收。\n  - `HLSBridgeRoutePlanCache` 缓存键去序化并支持命中时实时重绑优选 CDN 节点；DASH 流 `standbyIdentity` 改为不可变流身份，免疫 `upos`/`mcdn` 节点重排失配。\n  - 在正常蜂窝网络下放开极轻量 `.routePlanOnly`（仅 ~6–10 KB `init+sidx`，零媒体分片），激活蜂窝零 `await` 同步建桥；低数据/省电/高温模式维持零预热门控。\n  - 真机蜂窝网络实测（`n=24`）：`播放器 Prepare` P50 降至 **`6ms`**，`VideoPlaybackStandbyPool` 启动后 **`15/15` 100% 命中（0 失配、0 驱逐）**，`总首帧` P50 **`408ms`** / P90 **`720ms`**。\n- **路由预热、首片推测预取与智能对冲**：\n  - 路由打开瞬间预热并复用 `VideoDetailViewModel`，消除页面过渡与详情拉取之间的空隙；支持 `seg-0` 流式推测预取、共享单端口本地 HLS 代理自愈、T0–T4 优先级调度、WBI `-352` 自动刷新与正常蜂窝 `220ms` 延迟对冲。\n  - 新增直播 HLS-TS 本地代理、分片快速故障转移与按压预热。\n- **SWR 本地快照与诊断仪表盘**：\n  - 首页、动态、观看记录等页面引入感知零等待 SWR 磁盘快照与预加载准入控制；观看记录新增分类筛选、按日期分组与单条左滑删除。\n  - 新增「起播各阶段耗时（P50/P90）与预解码池/SWR 命中率」诊断汇总报告，按构建号自动隔离统计口径。\n\n---\n\n### 二、iPad 与折叠屏（iPhone Duo）大屏体验升级\n\n- **iPad 网格列数三档自定义调节**（响应 #92）：\n  - 在 **我的 → 设置 → 首页、动态与搜索** 中（紧邻「视频封面比例」，仅 iPad 显示）新增 **iPad 网格列数** 设置，提供 **宽松（竖 2 横 3）**、**标准（竖 3 横 4，默认）**、**紧凑（竖 4 横 5）** 三档；统一生效于首页、每日必看、直播、动态、搜索发现与 UP 主空间，窄分屏仍自动按宽度退化，且自动纳入设置备份与恢复。\n- **大屏顶栏与视频详情页 Apple HIG 精修**：\n  - 首页与动态页在 iPad 和 Duo 内屏统一采用原生居中 Liquid Glass 分段切换器与左上头像/右上隐藏页入口，支持底部 Tab 自由排序（允许将首页移出首位）并修复 `TabBar` 显隐与搜索 Tab 切换同…",
+      "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.2.4/bili-release-unsigned.ipa",
+      "size": 26321235
     },
     {
       "name": "轻哩 LiLite",
@@ -473,23 +473,23 @@
       ],
       "versions": [
         {
-          "version": "21.50.4",
-          "buildVersion": "21.50.4",
-          "date": "2026-12-13T21:15:42Z",
-          "localizedDescription": "by @itzzace0\n\nWhat's new:\n• Updated to YouTube 21.50.4\n• Pause and resume downloads\n• Added YTKACE Compact tab bar (about the size of YouTube's)\n• Added Portrait Fullscreen\n• Added Still Frame Thumbnails\n• Shorts speed up to 5x, plus a Shorts speed button\n• Added Low Contrast\n• Added update alerts\n• Added app icon picker\n• Added 120 Hz\n• Added Quick Setup on first launch\n• Added Fullscreen When Unfolded and Avoid Camera Hole for the iPhone Duo\n• Casting finds TVs on sideloaded installs\n\nFixed:\n• Hide Voice Search not hiding the mic\n• Hold Search to Open Link doing nothing\n• OLED action sheets not going black\n• Renaming the Library tab not sticking\n• Feed posts removing the whole section instead of just the post\n• Custom tabs vanishing on the Shorts tab bar\n• Disable HDR in LiveContainer\n• Crash on video start with Classic Quality Menu\n• Direct download audio quality and untitled playlist downloads\n• Downloads stopping at the length of the playing video\n• Play Shorts Once not working on its own\n• TV stream playback\n\nYouTube 21.50.4 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.2.2_YouTube_21.50.4.ipa` for iOS 17 and newer\n• `YTKACE_1.2.2_YouTube_iOS16_21.33.6.ipa` for iOS 16",
-          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.2.2/YTKACE_1.2.2_YouTube_21.50.4.ipa",
-          "size": 146182910,
-          "sha256": "6f12f3fe82c502b6b31543a9ab62ecf1de3fdb6d5a92f224a0d9b4ba3631345b",
+          "version": "21.51.1",
+          "buildVersion": "21.51.1",
+          "date": "2026-12-22T18:51:26Z",
+          "localizedDescription": "What's new:\n• PiP captions now use your caption style from iOS Settings > Accessibility > Subtitles & Captioning (color, font, size, background, drop shadow)\n\nFixed:\n• Crash opening menus with Glass Menus\n• Tab bar staying on screen in fullscreen and on the watch page\n• Tab bar sinking lower or jumping up the screen\n• Highlighted tab jumping to another tab on launch\n• Glass tab bar too wide on iPad\n• Added tabs showing white icons in light mode with Hide Tab Labels\n• Tab bar settings missing from settings search\n• Loop not turning off from YouTube's own Loop switch, and the ⋯ menu showing Loop as On after turning it off\n• Glass Menus: white box flashing before the menu, the Quality and More menus opening slowly, value text colors in light mode, Captions not grayed out when a video has none, and the Lock screen row's font\n• Glass Menus in Hebrew and Arabic: values cut off, text on the wrong side, chevrons pointing the wrong way, the fullscreen menu on iPhone laid out left to right, and icons on the wrong side when YouTube shows the app left to right\n• Channel page ⋯ menu hiding the search and ⋯ buttons when it closes\n• iPhone Duo: the overflow tabs menu, YouTube's side column, and the system Duo tab bar\n\nYouTube 21.51.1 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.3.1_YouTube_21.51.1.ipa` for iOS 17 and newer\n• `YTKACE_1.3.1_YouTube_iOS16_21.33.6.ipa` for iOS 16",
+          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.3.1/YTKACE_1.3.1_YouTube_21.51.1.ipa",
+          "size": 146940564,
+          "sha256": "a8a282cec9a94c4c74ee213891549af2dde6fc5a9217078923124715ac16cf06",
           "minOSVersion": "17.0"
         },
         {
           "version": "21.33.6",
           "buildVersion": "21.33.6",
-          "date": "2026-12-13T21:15:40Z",
-          "localizedDescription": "by @itzzace0\n\nWhat's new:\n• Updated to YouTube 21.50.4\n• Pause and resume downloads\n• Added YTKACE Compact tab bar (about the size of YouTube's)\n• Added Portrait Fullscreen\n• Added Still Frame Thumbnails\n• Shorts speed up to 5x, plus a Shorts speed button\n• Added Low Contrast\n• Added update alerts\n• Added app icon picker\n• Added 120 Hz\n• Added Quick Setup on first launch\n• Added Fullscreen When Unfolded and Avoid Camera Hole for the iPhone Duo\n• Casting finds TVs on sideloaded installs\n\nFixed:\n• Hide Voice Search not hiding the mic\n• Hold Search to Open Link doing nothing\n• OLED action sheets not going black\n• Renaming the Library tab not sticking\n• Feed posts removing the whole section instead of just the post\n• Custom tabs vanishing on the Shorts tab bar\n• Disable HDR in LiveContainer\n• Crash on video start with Classic Quality Menu\n• Direct download audio quality and untitled playlist downloads\n• Downloads stopping at the length of the playing video\n• Play Shorts Once not working on its own\n• TV stream playback\n\nYouTube 21.50.4 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.2.2_YouTube_21.50.4.ipa` for iOS 17 and newer\n• `YTKACE_1.2.2_YouTube_iOS16_21.33.6.ipa` for iOS 16",
-          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.2.2/YTKACE_1.2.2_YouTube_iOS16_21.33.6.ipa",
-          "size": 134948183,
-          "sha256": "a086b18527c2cfaed4bbb5a9aaf5b9436372e5009050618157f3bf84b5977ef5",
+          "date": "2026-12-22T18:51:09Z",
+          "localizedDescription": "What's new:\n• PiP captions now use your caption style from iOS Settings > Accessibility > Subtitles & Captioning (color, font, size, background, drop shadow)\n\nFixed:\n• Crash opening menus with Glass Menus\n• Tab bar staying on screen in fullscreen and on the watch page\n• Tab bar sinking lower or jumping up the screen\n• Highlighted tab jumping to another tab on launch\n• Glass tab bar too wide on iPad\n• Added tabs showing white icons in light mode with Hide Tab Labels\n• Tab bar settings missing from settings search\n• Loop not turning off from YouTube's own Loop switch, and the ⋯ menu showing Loop as On after turning it off\n• Glass Menus: white box flashing before the menu, the Quality and More menus opening slowly, value text colors in light mode, Captions not grayed out when a video has none, and the Lock screen row's font\n• Glass Menus in Hebrew and Arabic: values cut off, text on the wrong side, chevrons pointing the wrong way, the fullscreen menu on iPhone laid out left to right, and icons on the wrong side when YouTube shows the app left to right\n• Channel page ⋯ menu hiding the search and ⋯ buttons when it closes\n• iPhone Duo: the overflow tabs menu, YouTube's side column, and the system Duo tab bar\n\nYouTube 21.51.1 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.3.1_YouTube_21.51.1.ipa` for iOS 17 and newer\n• `YTKACE_1.3.1_YouTube_iOS16_21.33.6.ipa` for iOS 16",
+          "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.3.1/YTKACE_1.3.1_YouTube_iOS16_21.33.6.ipa",
+          "size": 135081611,
+          "sha256": "e0c2fb78119e30245aadb07bd378b376e3646440832b5e2b7c10ab6fca88bee9",
           "minOSVersion": "16.0"
         }
       ],
@@ -507,14 +507,100 @@
           "NSUserTrackingUsageDescription": "To personalize ads and provide ad measurement, YouTube will link activity from this app with activity from non-Google apps and websites."
         }
       },
-      "version": "21.50.4",
-      "versionDate": "2026-12-13T21:15:42Z",
-      "versionDescription": "by @itzzace0\n\nWhat's new:\n• Updated to YouTube 21.50.4\n• Pause and resume downloads\n• Added YTKACE Compact tab bar (about the size of YouTube's)\n• Added Portrait Fullscreen\n• Added Still Frame Thumbnails\n• Shorts speed up to 5x, plus a Shorts speed button\n• Added Low Contrast\n• Added update alerts\n• Added app icon picker\n• Added 120 Hz\n• Added Quick Setup on first launch\n• Added Fullscreen When Unfolded and Avoid Camera Hole for the iPhone Duo\n• Casting finds TVs on sideloaded installs\n\nFixed:\n• Hide Voice Search not hiding the mic\n• Hold Search to Open Link doing nothing\n• OLED action sheets not going black\n• Renaming the Library tab not sticking\n• Feed posts removing the whole section instead of just the post\n• Custom tabs vanishing on the Shorts tab bar\n• Disable HDR in LiveContainer\n• Crash on video start with Classic Quality Menu\n• Direct download audio quality and untitled playlist downloads\n• Downloads stopping at the length of the playing video\n• Play Shorts Once not working on its own\n• TV stream playback\n\nYouTube 21.50.4 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.2.2_YouTube_21.50.4.ipa` for iOS 17 and newer\n• `YTKACE_1.2.2_YouTube_iOS16_21.33.6.ipa` for iOS 16",
-      "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.2.2/YTKACE_1.2.2_YouTube_21.50.4.ipa",
-      "size": 146182910
+      "version": "21.51.1",
+      "versionDate": "2026-12-22T18:51:26Z",
+      "versionDescription": "What's new:\n• PiP captions now use your caption style from iOS Settings > Accessibility > Subtitles & Captioning (color, font, size, background, drop shadow)\n\nFixed:\n• Crash opening menus with Glass Menus\n• Tab bar staying on screen in fullscreen and on the watch page\n• Tab bar sinking lower or jumping up the screen\n• Highlighted tab jumping to another tab on launch\n• Glass tab bar too wide on iPad\n• Added tabs showing white icons in light mode with Hide Tab Labels\n• Tab bar settings missing from settings search\n• Loop not turning off from YouTube's own Loop switch, and the ⋯ menu showing Loop as On after turning it off\n• Glass Menus: white box flashing before the menu, the Quality and More menus opening slowly, value text colors in light mode, Captions not grayed out when a video has none, and the Lock screen row's font\n• Glass Menus in Hebrew and Arabic: values cut off, text on the wrong side, chevrons pointing the wrong way, the fullscreen menu on iPhone laid out left to right, and icons on the wrong side when YouTube shows the app left to right\n• Channel page ⋯ menu hiding the search and ⋯ buttons when it closes\n• iPhone Duo: the overflow tabs menu, YouTube's side column, and the system Duo tab bar\n\nYouTube 21.51.1 requires iOS 17, so there are two IPAs:\n• `YTKACE_1.3.1_YouTube_21.51.1.ipa` for iOS 17 and newer\n• `YTKACE_1.3.1_YouTube_iOS16_21.33.6.ipa` for iOS 16",
+      "downloadURL": "https://github.com/itzzace/ytkace/releases/download/v1.3.1/YTKACE_1.3.1_YouTube_21.51.1.ipa",
+      "size": 146940564
+    },
+    {
+      "name": "MitmCat",
+      "bundleIdentifier": "sb.moe.mitmcat",
+      "developerName": "missuo",
+      "subtitle": "免 CA 证书的 HTTPS 抓包工具",
+      "localizedDescription": "iOS 本机 HTTP/HTTPS MITM 抓包工具：通过 Network Extension 本地隧道内嵌 Go 代理拦截流量，利用 CVE-2026-114015 无需安装或信任 CA 证书即可解密 HTTPS（仅限未修复该漏洞的系统版本）。需要 iOS 16+。\n\n上游仓库：https://github.com/missuo/MitmCat",
+      "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/mitmcat.png",
+      "tintColor": "ff9f0a",
+      "category": "utilities",
+      "screenshots": [
+        "https://raw.githubusercontent.com/missuo/MitmCat/main/docs/screenshots/main.png",
+        "https://raw.githubusercontent.com/missuo/MitmCat/main/docs/screenshots/detail.png",
+        "https://raw.githubusercontent.com/missuo/MitmCat/main/docs/screenshots/history.png"
+      ],
+      "versions": [
+        {
+          "version": "1.1.0",
+          "buildVersion": "1",
+          "date": "2026-12-23T15:59:49Z",
+          "localizedDescription": "**Full Changelog**: https://github.com/missuo/MitmCat/compare/v1.0.0...v1.1.0",
+          "downloadURL": "https://github.com/missuo/MitmCat/releases/download/v1.1.0/MitmCat-sideload.ipa",
+          "size": 4448639,
+          "sha256": "1fbf27a0c4b5eb3829d58f33e26321e25b0d7d84bc5955b11b6f09dce9daa156",
+          "minOSVersion": "16.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "version": "1.1.0",
+      "versionDate": "2026-12-23T15:59:49Z",
+      "versionDescription": "**Full Changelog**: https://github.com/missuo/MitmCat/compare/v1.0.0...v1.1.0",
+      "downloadURL": "https://github.com/missuo/MitmCat/releases/download/v1.1.0/MitmCat-sideload.ipa",
+      "size": 4448639
     }
   ],
   "news": [
+    {
+      "title": "MitmCat 1.1.0",
+      "identifier": "mitmcat-1.1.0",
+      "caption": "免 CA 证书的 HTTPS 抓包工具",
+      "date": "2026-12-23T15:59:49Z",
+      "tintColor": "ff9f0a",
+      "appID": "sb.moe.mitmcat",
+      "url": "https://github.com/missuo/MitmCat/releases/tag/v1.1.0",
+      "notify": false
+    },
+    {
+      "title": "YouTube (YTKACE) 21.51.1",
+      "identifier": "ytkace-21.51.1",
+      "caption": "YTKACE 增强版 YouTube",
+      "date": "2026-12-22T18:51:26Z",
+      "tintColor": "bf0013",
+      "appID": "com.google.ios.youtube",
+      "url": "https://github.com/itzzace/ytkace/releases/tag/v1.3.1",
+      "notify": false
+    },
+    {
+      "title": "GestaltX 1.2.4",
+      "identifier": "gestaltx-1.2.4",
+      "caption": "MobileGestalt 编辑器",
+      "date": "2026-12-22T17:32:00Z",
+      "tintColor": "0a84ff",
+      "appID": "com.huami.gestultx",
+      "url": "https://github.com/huami1314/GestaltX/releases/tag/v1.2.4",
+      "notify": false
+    },
+    {
+      "title": "BiliSail · 哔帆 1.3.4",
+      "identifier": "bilisail-1.3.4",
+      "caption": "第三方哔哩哔哩客户端",
+      "date": "2026-12-22T13:50:42Z",
+      "tintColor": "00aeec",
+      "appID": "dev.bilisail.bilisail",
+      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.4%2B1",
+      "notify": false
+    },
+    {
+      "title": "cilicili 2.2.4",
+      "identifier": "cilicili-2.2.4",
+      "caption": "原生 SwiftUI B 站客户端",
+      "date": "2026-12-22T12:01:27Z",
+      "tintColor": "00a1d6",
+      "appID": "com.rayc.cilicili",
+      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.2.4",
+      "notify": false
+    },
     {
       "title": "Facet 0.2.6",
       "identifier": "facet-0.2.6",
@@ -546,26 +632,6 @@
       "notify": false
     },
     {
-      "title": "BiliSail · 哔帆 1.3.4",
-      "identifier": "bilisail-1.3.4",
-      "caption": "第三方哔哩哔哩客户端",
-      "date": "2026-12-20T03:10:54Z",
-      "tintColor": "00aeec",
-      "appID": "dev.bilisail.bilisail",
-      "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.4%2B0",
-      "notify": false
-    },
-    {
-      "title": "cilicili 2.2.3",
-      "identifier": "cilicili-2.2.3",
-      "caption": "原生 SwiftUI B 站客户端",
-      "date": "2026-12-18T13:23:51Z",
-      "tintColor": "00a1d6",
-      "appID": "com.rayc.cilicili",
-      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.2.3",
-      "notify": false
-    },
-    {
       "title": "轻哩 LiLite 1.0.80",
       "identifier": "lilite-1.0.80",
       "caption": "第三方 B 站客户端",
@@ -583,36 +649,6 @@
       "tintColor": "07c160",
       "appID": "com.huami.wclab",
       "url": "https://github.com/huami1314/WCLab/releases/tag/v2.0.5",
-      "notify": false
-    },
-    {
-      "title": "BattLab 0.1.2",
-      "identifier": "battlab-0.1.2",
-      "caption": "电池底层遥测体检",
-      "date": "2026-12-16T08:41:42Z",
-      "tintColor": "30d158",
-      "appID": "com.huami.battlab",
-      "url": "https://github.com/huami1314/BattLab/releases/tag/v0.1.2",
-      "notify": false
-    },
-    {
-      "title": "YouTube (YTKACE) 21.50.4",
-      "identifier": "ytkace-21.50.4",
-      "caption": "YTKACE 增强版 YouTube",
-      "date": "2026-12-13T21:15:42Z",
-      "tintColor": "bf0013",
-      "appID": "com.google.ios.youtube",
-      "url": "https://github.com/itzzace/ytkace/releases/tag/v1.2.2",
-      "notify": false
-    },
-    {
-      "title": "iReloc 1.1.0",
-      "identifier": "ireloc-1.1.0",
-      "caption": "虚拟外设 GPS 定位模拟",
-      "date": "2026-12-10T12:30:22Z",
-      "tintColor": "30b0c7",
-      "appID": "com.ireloc.ios",
-      "url": "https://github.com/copymuse/iReloc/releases/tag/1.1.0",
       "notify": false
     }
   ]
