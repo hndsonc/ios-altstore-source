@@ -180,6 +180,22 @@ APPS = [
             {"pattern": r"^YTKACE_.*_YouTube_iOS16_[\d.]+\.ipa$"},
         ],
     },
+    {
+        # Upstream ships sideload / unsigned / trollstore variants; the
+        # sideload IPA carries Network Extension entitlements for
+        # AltStore/SideStore signing.
+        "slug": "mitmcat", "repo": "missuo/MitmCat", "name": "MitmCat",
+        "developer": "missuo", "subtitle": "免 CA 证书的 HTTPS 抓包工具",
+        "description": "iOS 本机 HTTP/HTTPS MITM 抓包工具：通过 Network Extension 本地隧道内嵌 Go 代理拦截流量，利用 CVE-2026-114015 无需安装或信任 CA 证书即可解密 HTTPS（仅限未修复该漏洞的系统版本）。需要 iOS 16+。",
+        "tint": "ff9f0a", "category": "utilities",
+        "icon": "https://raw.githubusercontent.com/missuo/MitmCat/main/MitmCat/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+        "screenshots": [
+            "https://raw.githubusercontent.com/missuo/MitmCat/main/docs/screenshots/main.png",
+            "https://raw.githubusercontent.com/missuo/MitmCat/main/docs/screenshots/detail.png",
+            "https://raw.githubusercontent.com/missuo/MitmCat/main/docs/screenshots/history.png",
+        ],
+        "asset_pattern": r"^MitmCat-sideload\.ipa$", "asset_template": "MitmCat-sideload.ipa",
+    },
 ]
 
 
