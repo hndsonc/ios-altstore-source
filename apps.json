@@ -568,26 +568,25 @@
         {
           "version": "2.3.5",
           "buildVersion": "41",
-          "date": "2026-12-26T12:34:43Z",
+          "date": "2026-12-26T13:22:27Z",
           "localizedDescription": "Fork build of the last public upstream release v2.3.5 with TestFlightKit + AppleAuth wired back in and a fix for TestFlight sign-in being rejected with GrandSlam -29004 (environment mismatch): the login now retries with a fresh device identity. Unsigned IPA; sign before installing.",
           "downloadURL": "https://github.com/hndsonc/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
-          "size": 50395705,
-          "sha256": "f0caa72e8164a5ec4e5cf651d6bdb6baf52e260ecb66b28bab1bab2c50703320",
+          "size": 53694110,
+          "sha256": "fb588c5a8885685fe72b4e041c8f359ea7bcaa4b7d4a0b9df0431967431204fc",
           "minOSVersion": "16.0"
         }
       ],
       "appPermissions": {
         "entitlements": [],
         "privacy": {
-          "NSFaceIDUsageDescription": "使用面容 ID 解锁 iPadn。",
           "NSLocalNetworkUsageDescription": "通过本机回环地址加载签名资源和提供安装包文件，并查找本机的安装服务。"
         }
       },
       "version": "2.3.5",
-      "versionDate": "2026-12-26T12:34:43Z",
+      "versionDate": "2026-12-26T13:22:27Z",
       "versionDescription": "Fork build of the last public upstream release v2.3.5 with TestFlightKit + AppleAuth wired back in and a fix for TestFlight sign-in being rejected with GrandSlam -29004 (environment mismatch): the login now retries with a fresh device identity. Unsigned IPA; sign before installing.",
       "downloadURL": "https://github.com/hndsonc/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
-      "size": 50395705
+      "size": 53694110
     },
     {
       "name": "3uFPSync-iOS",
@@ -663,7 +662,7 @@
       "title": "iPadn 2.3.5",
       "identifier": "ipadn-2.3.5",
       "caption": "下载已购与历史版本应用",
-      "date": "2026-12-26T12:34:43Z",
+      "date": "2026-12-26T13:22:27Z",
       "tintColor": "3a6ea5",
       "appID": "app.local.iPadn",
       "url": "https://github.com/hndsonc/ipadn/releases/tag/v2.3.5",
