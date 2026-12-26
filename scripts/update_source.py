@@ -230,6 +230,20 @@ APPS = [
         "asset_pattern": r"^FPSync-[\d.]+-unsigned\.zip$", "asset_template": "FPSync-{v}-unsigned.zip",
         "unwrap_zip": True, "host_tag_prefix": "3ufpsync-v",
     },
+    {
+        # Release tag tracks the macOS version; the iOS asset carries its
+        # own version (tag v1.2.8 -> IPA-Decrypt-iOS-1.1.6-unsigned.ipa),
+        # so the pattern match is authoritative and the template is only
+        # a rate-limit fallback guess.
+        "slug": "ipadecrypt", "repo": "Re13orn/IPA-Decrypt", "name": "IPA Decrypt",
+        "developer": "Re13orn", "subtitle": "下载并解密 App Store 与 TestFlight IPA",
+        "description": "在 iPhone 上下载并解密 App Store 与 TestFlight 的 IPA，支持历史版本与 FairPlay 凭据复用。需要登录 Apple ID。需要 iOS 16+。",
+        "tint": "bf5af2", "category": "utilities",
+        "icon": "https://raw.githubusercontent.com/Re13orn/IPA-Decrypt/main/apps/ios/App/Assets.xcassets/AppIcon.appiconset/Icon.png",
+        "screenshots": [],
+        "asset_pattern": r"^IPA-Decrypt-iOS-[\d.]+-unsigned\.ipa$",
+        "asset_template": "IPA-Decrypt-iOS-{v}-unsigned.ipa",
+    },
 ]
 
 
