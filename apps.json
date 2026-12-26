@@ -588,9 +588,53 @@
       "versionDescription": "## iPadn 2.3.5\r\n\r\n**目录 / Contents**：[简体中文](#-核心修复与优化) · [TestFlight 说明与免责](#-testflight-实验性说明与免责声明) · [English](#english) · [TestFlight Notice](#testflight-experimental-notice--disclaimer)\r\n\r\n本次为 **v2.3.5** 稳定性修复与体验升级版：根治 **iOS 16.0–16.2 强链接符号闪退**、**iOS 27.2 beta 2 历史版本加载闪退** 与 **iPadOS 全屏/专业模式导航栏异常**；**TestFlight 现支持切换下载 Apple TV 等多平台测试包**并统一展示单色客户端标识，同时修复大型/多变体游戏误报「产物校验失败，已清理」及详情页顶部虚化异常；在「设置 › 外观与图标」开放**自定义全部 177 个 Apple 商店地区**（支持搜索筛选、勾选、拖拽排序与国旗展示）；并修复 FairPlay 高熵插件误拒、登录 `5020`/2FA 提示、未购免费应用首次获取旧版报错与「应用包」批量导入打断问题。安装包均未签名，请使用自用签名工具签名后安装。\r\n\r\n### 🔧 核心修复与优化\r\n\r\n- **修复 iOS 16/27 闪退与 iPadOS 专业模式导航异常**\r\n  - 移除强链接 iOS 17+/18+ 的 `UnevenRoundedRectangle` 与全部 `.onGeometryChange` 调用，改用向后兼容路径与几何读取实现，根治 iOS 16.0 / 16.0.2 / 16.2 打开界面或卡片时因动态符号缺失导致的闪退。\r\n  - 修复 iOS 27.2 beta 2 在应用详情页加载历史版本时偶发崩溃的问题（修正版本行布局优先级与骨架屏几何回调防抖阈值）。\r\n  - 修复 iPadOS 全屏及开启「专业模式」后导航栏切换错乱、标题丢失与工具栏按钮跨标签泄露的问题，改为按当前活动标签隔离独立导航栈。\r\n- **TestFlight 支持 Apple TV 多平台下载、校验修复与顶部优化**\r\n  - TestFlight 详情页新增多平台切换（如 `iOS` / `Apple TV`），支持直接下载 Apple TV（tvOS）测试包，并与同一应用的 iOS 测试包独立索引、互不覆盖。\r\n  - 在「下载」「应用包」「存储空间」「包体详情」「解密详情」等全应用页面为 Apple TV 等非 iPhone 包并列展示单色客户端图标（紧邻单色 TestFlight 图标）；点击 TestFlight 任务与安装包详情均可查看来源、客户端与对应最低系统版本（如 `tvOS`）；Apple TV 测试包下载后与常规商店包一致不显示「安装」按钮且不触发自动安装。\r\n  - 修复 TestFlight 下载大型/多变体游戏（如多架构或超大二进制包）误报「产物校验失败，已清理」的问题：改用流式读取 Mach-O 头部前缀并兼容 FAT 32/64 位架构 `cryptid` 校验，修正替换 SINF 计数与完整变体（`packages.full`）筛选逻辑。\r\n  - 修复进入 TestFlight 应用详情页时顶部状态栏与封面衔接处出现浅色虚化断层的显示异常，改用不透明模糊与导航栏原生外观平滑衔接。\r\n- **设置开放自定义 177 个商店地区（支持搜索筛选与排序）**\r\n  - 在「设置 › 外观与图标 ›…",
       "downloadURL": "https://github.com/mengangs/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
       "size": 50052300
+    },
+    {
+      "name": "3uFPSync-iOS",
+      "bundleIdentifier": "com.sociart.fpsync",
+      "developerName": "soci-art",
+      "subtitle": "安装 3u 加密 IPA 与设备授权同步",
+      "localizedDescription": "无线配对、内置回环隧道与 3u FairPlay 授权同步，可在本机安装 3uTools 下载的加密 IPA，并一键安装 LocalDevVPN。内置回环需要签名带 Network Extension 与 VPN 权限（免费 Apple ID 一般批不下来），没有时可改用外部回环。需要 iOS 17+。\n\n上游仓库：https://github.com/soci-art/3uFPSync-iOS",
+      "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/3ufpsync.png",
+      "tintColor": "30d158",
+      "category": "utilities",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.0.7",
+          "buildVersion": "1",
+          "date": "2026-12-25T14:33:55Z",
+          "localizedDescription": "# 3uFPSync-iOS 1.0.7\r\n\r\n> [!WARNING]\r\n> 考虑到隐私保护，本版撤除 aid 授权路线，仅保留 3u / c1f2 路线。\r\n\r\n## 本次更新\r\n\r\n### 1. 免 VPN 直连配对\r\n- 新增 classic lockdown / composite 配对文件的直连安装流程\r\n- 优先使用设备本机 `lockdownd`，不需要 LocalDevVPN\r\n- 直连失败且配对文件包含 RPPairing 时，自动回退远程配对 / 内置回环\r\n- 主页新增“免 VPN”状态检测：\r\n  - `免 VPN · 未配对`\r\n  - `免 VPN · 需要复合配对`\r\n  - `免 VPN · 等待 Wi-Fi/热点`\r\n  - `免 VPN · 就绪`\r\n- 直连就绪时，内置回环说明会提示通常无需开启内置回环\r\n\r\n### 2. 隐私与授权路线\r\n- 考虑到隐私保护，本版撤除 aid 授权路线\r\n- 不再提供 aid 授权入口或 aid 授权流程\r\n- 仅保留 3u / c1f2 安装与授权路径\r\n- 已有 3u/c1f2 授权设备仍按原有逻辑自动检测并跳过在线认证\r\n\r\n## 免 VPN 使用方法\r\n\r\n### 前提条件\r\n- 设备已安装本版本 App（IPA 需自行签名；或安装已签名版本），并在“设置 → 通用 → VPN与设备管理”中信任对应的开发者证书\r\n- 配对文件必须是以下一种：\r\n  - classic lockdown 配对文件\r\n  - composite 配对文件（推荐，SideKite composite 即可）\r\n- 纯 RPPairing 文件不支持免 VPN 直连，只能走远程配对 / 内置回环\r\n- 手机需要连接 Wi-Fi，或开启个人热点\r\n- 纯蜂窝数据下 iOS 会关闭相关端口，免 VPN 直连不可用\r\n\r\n### 可用的 PC 配对工具\r\n\r\n本版本可使用以下 PC 工具生成配对文件；不同工具的输出类型不同，请注意区分：\r\n\r\n- 只有同时包含 classic lockdown 和 RPPairing 的 **composite** 文件，才能使用免 VPN 直连，并在失败后自动回退到回环\r\n- 只有 classic lockdown 的文件也可使用免 VPN 直连，但失败后不能自动回退\r\n- 纯 RPPairing 文件不能使用免 VPN 直连\r\n\r\n- **SideKite Pair**：支持 Windows / macOS，生成 composite 配对文件，可直接用于免 VPN 直连，直连失败可回退回环\r\n- **iLoader（v2.1.0 及以上）**：支持 Windows / macOS / Linux；会合并 classic lockdown 与 RPPairing，生成 composite 配对文件。配对完成后在 Pairing File / Manage Pairing File 中导出，再导入本 App\r\n- **jkcoxson/idevice_pair**：跨平台 GUI，支持 USB / Wi-Fi；生成时选择 **Lockdown** 模式，得到 classic lockdown 文件，可直接用于免 VPN 直连。它不包含 RPPairing，直连失败时无法回退回环；需要 RPPairing 时请另外生成并合并为 composite\r\n\r\n### 操作步骤\r\n1. 在电脑上用 SideKite Pair、iLoader 或 idevice_pair…",
+          "downloadURL": "https://github.com/hndsonc/ios-altstore-source/releases/download/3ufpsync-v1.0.7/FPSync-1.0.7-unsigned.ipa",
+          "size": 6890285,
+          "sha256": "d6f058de8a98764a8ccbd97909fca08e33ba6d7e0a499239b8227420bd3dcc2a",
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "用于无线配对、连接本机设备服务，并完成应用授权同步与安装。"
+        }
+      },
+      "version": "1.0.7",
+      "versionDate": "2026-12-25T14:33:55Z",
+      "versionDescription": "# 3uFPSync-iOS 1.0.7\r\n\r\n> [!WARNING]\r\n> 考虑到隐私保护，本版撤除 aid 授权路线，仅保留 3u / c1f2 路线。\r\n\r\n## 本次更新\r\n\r\n### 1. 免 VPN 直连配对\r\n- 新增 classic lockdown / composite 配对文件的直连安装流程\r\n- 优先使用设备本机 `lockdownd`，不需要 LocalDevVPN\r\n- 直连失败且配对文件包含 RPPairing 时，自动回退远程配对 / 内置回环\r\n- 主页新增“免 VPN”状态检测：\r\n  - `免 VPN · 未配对`\r\n  - `免 VPN · 需要复合配对`\r\n  - `免 VPN · 等待 Wi-Fi/热点`\r\n  - `免 VPN · 就绪`\r\n- 直连就绪时，内置回环说明会提示通常无需开启内置回环\r\n\r\n### 2. 隐私与授权路线\r\n- 考虑到隐私保护，本版撤除 aid 授权路线\r\n- 不再提供 aid 授权入口或 aid 授权流程\r\n- 仅保留 3u / c1f2 安装与授权路径\r\n- 已有 3u/c1f2 授权设备仍按原有逻辑自动检测并跳过在线认证\r\n\r\n## 免 VPN 使用方法\r\n\r\n### 前提条件\r\n- 设备已安装本版本 App（IPA 需自行签名；或安装已签名版本），并在“设置 → 通用 → VPN与设备管理”中信任对应的开发者证书\r\n- 配对文件必须是以下一种：\r\n  - classic lockdown 配对文件\r\n  - composite 配对文件（推荐，SideKite composite 即可）\r\n- 纯 RPPairing 文件不支持免 VPN 直连，只能走远程配对 / 内置回环\r\n- 手机需要连接 Wi-Fi，或开启个人热点\r\n- 纯蜂窝数据下 iOS 会关闭相关端口，免 VPN 直连不可用\r\n\r\n### 可用的 PC 配对工具\r\n\r\n本版本可使用以下 PC 工具生成配对文件；不同工具的输出类型不同，请注意区分：\r\n\r\n- 只有同时包含 classic lockdown 和 RPPairing 的 **composite** 文件，才能使用免 VPN 直连，并在失败后自动回退到回环\r\n- 只有 classic lockdown 的文件也可使用免 VPN 直连，但失败后不能自动回退\r\n- 纯 RPPairing 文件不能使用免 VPN 直连\r\n\r\n- **SideKite Pair**：支持 Windows / macOS，生成 composite 配对文件，可直接用于免 VPN 直连，直连失败可回退回环\r\n- **iLoader（v2.1.0 及以上）**：支持 Windows / macOS / Linux；会合并 classic lockdown 与 RPPairing，生成 composite 配对文件。配对完成后在 Pairing File / Manage Pairing File 中导出，再导入本 App\r\n- **jkcoxson/idevice_pair**：跨平台 GUI，支持 USB / Wi-Fi；生成时选择 **Lockdown** 模式，得到 classic lockdown 文件，可直接用于免 VPN 直连。它不包含 RPPairing，直连失败时无法回退回环；需要 RPPairing 时请另外生成并合并为 composite\r\n\r\n### 操作步骤\r\n1. 在电脑上用 SideKite Pair、iLoader 或 idevice_pair…",
+      "downloadURL": "https://github.com/hndsonc/ios-altstore-source/releases/download/3ufpsync-v1.0.7/FPSync-1.0.7-unsigned.ipa",
+      "size": 6890285
     }
   ],
   "news": [
+    {
+      "title": "3uFPSync-iOS 1.0.7",
+      "identifier": "3ufpsync-1.0.7",
+      "caption": "安装 3u 加密 IPA 与设备授权同步",
+      "date": "2026-12-25T14:33:55Z",
+      "tintColor": "30d158",
+      "appID": "com.sociart.fpsync",
+      "url": "https://github.com/soci-art/3uFPSync-iOS/releases/tag/v1.0.7",
+      "notify": false
+    },
     {
       "title": "BiliSail · 哔帆 1.3.4",
       "identifier": "bilisail-1.3.4",
@@ -679,16 +723,6 @@
       "tintColor": "34c759",
       "appID": "dev.reloc.ios",
       "url": "https://github.com/hndsonc/Reloc/releases/tag/build-0c96a84",
-      "notify": false
-    },
-    {
-      "title": "轻哩 LiLite 1.0.80",
-      "identifier": "lilite-1.0.80",
-      "caption": "第三方 B 站客户端",
-      "date": "2026-12-16T09:35:28Z",
-      "tintColor": "ff7aa2",
-      "appID": "com.liuliuya.PiliNative",
-      "url": "https://github.com/liuliuya2333/LiLite/releases/tag/v1.0.80",
       "notify": false
     }
   ]

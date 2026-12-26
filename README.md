@@ -33,5 +33,6 @@ IPA 均直接链接各上游 GitHub Release，未作修改。GitHub Actions 每�
 | YouTube (YTKACE) | 21.51.1 | 17.0 | [itzzace/ytkace](https://github.com/itzzace/ytkace) |
 | MitmCat | 1.1.1 | 16.0 | [missuo/MitmCat](https://github.com/missuo/MitmCat) |
 | iPadn | 2.3.5 | 16.0 | [mengangs/ipadn](https://github.com/mengangs/ipadn) |
+| 3uFPSync-iOS | 1.0.7 | 17.0 | [soci-art/3uFPSync-iOS](https://github.com/soci-art/3uFPSync-iOS) |
 
 本源为非官方整理，各软件版权归其原作者所有。
