@@ -568,11 +568,11 @@
         {
           "version": "2.3.5",
           "buildVersion": "41",
-          "date": "2026-12-26T11:46:09Z",
+          "date": "2026-12-26T11:58:50Z",
           "localizedDescription": "Fork build of the last public upstream release v2.3.5 with TestFlightKit + AppleAuth wired back in and a fix for TestFlight sign-in being rejected with GrandSlam -29004 (environment mismatch): the login now retries with a fresh device identity. Unsigned IPA; sign before installing.",
           "downloadURL": "https://github.com/hndsonc/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
-          "size": 50393736,
-          "sha256": "206f0d78f14e7c8bd7ad4d0df70946418f52cc45bd91052c054b857a0f0a32b3",
+          "size": 50393555,
+          "sha256": "9fbcdbd6f536717f70b49a6ac8fc8161c600ff3266e6fdb510706a343aa1330a",
           "minOSVersion": "16.0"
         }
       ],
@@ -584,10 +584,10 @@
         }
       },
       "version": "2.3.5",
-      "versionDate": "2026-12-26T11:46:09Z",
+      "versionDate": "2026-12-26T11:58:50Z",
       "versionDescription": "Fork build of the last public upstream release v2.3.5 with TestFlightKit + AppleAuth wired back in and a fix for TestFlight sign-in being rejected with GrandSlam -29004 (environment mismatch): the login now retries with a fresh device identity. Unsigned IPA; sign before installing.",
       "downloadURL": "https://github.com/hndsonc/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
-      "size": 50393736
+      "size": 50393555
     },
     {
       "name": "3uFPSync-iOS",
@@ -663,7 +663,7 @@
       "title": "iPadn 2.3.5",
       "identifier": "ipadn-2.3.5",
       "caption": "下载已购与历史版本应用",
-      "date": "2026-12-26T11:46:09Z",
+      "date": "2026-12-26T11:58:50Z",
       "tintColor": "3a6ea5",
       "appID": "app.local.iPadn",
       "url": "https://github.com/hndsonc/ipadn/releases/tag/v2.3.5",
