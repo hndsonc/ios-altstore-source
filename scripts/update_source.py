@@ -213,16 +213,32 @@ APPS = [
         ],
         "asset_pattern": r"^iPadn-[\d.]+-unsigned\.ipa$", "asset_template": "iPadn-{v}-unsigned.ipa",
     },
+    {
+        # Upstream publishes the unsigned IPA wrapped in a .zip, which
+        # AltStore cannot install directly. The sync unwraps it and
+        # re-hosts the untouched IPA as a release asset in this repo.
+        # Built-in loopback needs Network Extension + VPN entitlements
+        # at signing time; without them an external loopback is needed.
+        "slug": "3ufpsync", "repo": "soci-art/3uFPSync-iOS", "name": "3uFPSync-iOS",
+        "developer": "soci-art", "subtitle": "安装 3u 加密 IPA 与设备授权同步",
+        "description": "无线配对、内置回环隧道与 3u FairPlay 授权同步，可在本机安装 3uTools 下载的加密 IPA，并一键安装 LocalDevVPN。内置回环需要签名带 Network Extension 与 VPN 权限（免费 Apple ID 一般批不下来），没有时可改用外部回环。需要 iOS 17+。",
+        "tint": "30d158", "category": "utilities",
+        "icon": "https://raw.githubusercontent.com/soci-art/3uFPSync-iOS/main/docs/icon.png",
+        "screenshots": [],
+        "asset_pattern": r"^FPSync-[\d.]+-unsigned\.zip$", "asset_template": "FPSync-{v}-unsigned.zip",
+        "unwrap_zip": True, "host_tag_prefix": "3ufpsync-v",
+    },
 ]
 
 
-def http(url, method="GET", headers=None):
+def http(url, method="GET", headers=None, data=None):
     h = {"User-Agent": "ios-altstore-source-updater", "Accept": "application/vnd.github+json"}
-    if TOKEN and "api.github.com" in url:
+    if TOKEN and ("api.github.com" in url or "uploads.github.com" in url):
         h["Authorization"] = f"Bearer {TOKEN}"
     if headers:
         h.update(headers)
-    return urllib.request.urlopen(urllib.request.Request(url, method=method, headers=h), timeout=120)
+    return urllib.request.urlopen(
+        urllib.request.Request(url, method=method, headers=h, data=data), timeout=120)
 
 
 def latest_release(cfg):
@@ -231,7 +247,8 @@ def latest_release(cfg):
     try:
         with http(f"https://api.github.com/repos/{repo}/releases/latest") as r:
             rel = json.load(r)
-        ipas = [a for a in rel.get("assets", []) if a["name"].lower().endswith(".ipa")]
+        exts = (".ipa", ".zip") if cfg.get("unwrap_zip") else (".ipa",)
+        ipas = [a for a in rel.get("assets", []) if a["name"].lower().endswith(exts)]
         specs = cfg.get("assets") or [{"pattern": cfg["asset_pattern"]}]
         chosen_list = []
         for spec in specs:
@@ -402,6 +419,46 @@ def extract_icon(zf, app, slug, info):
     return f"https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/{slug}.png"
 
 
+def ensure_hosted_release(cfg, version, ipa_name, data):
+    """Re-host an unwrapped IPA as a release asset in this repo.
+
+    For upstreams that only publish a .zip wrapping the IPA, which
+    AltStore cannot install. The IPA bytes are uploaded untouched.
+    Returns the public download URL. Without a token (local run) the
+    URL is returned as-is; the Actions run creates/uploads it.
+    """
+    tag = f"{cfg['host_tag_prefix']}{version}"
+    url = (f"https://github.com/hndsonc/ios-altstore-source/releases/download/"
+           f"{tag}/{ipa_name}")
+    if not TOKEN:
+        return url
+    api = "https://api.github.com/repos/hndsonc/ios-altstore-source"
+    try:
+        with http(f"{api}/releases/tags/{tag}") as r:
+            rel = json.load(r)
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        body = json.dumps({
+            "tag_name": tag,
+            "name": f"{cfg['name']} {version} (re-hosted IPA)",
+            "body": (f"Untouched IPA unwrapped from the upstream "
+                     f"{cfg['repo']} release zip, re-hosted so AltStore/"
+                     f"SideStore can install it directly."),
+        }).encode()
+        with http(f"{api}/releases", method="POST", data=body,
+                  headers={"Content-Type": "application/json"}) as r:
+            rel = json.load(r)
+    if any(a["name"] == ipa_name for a in rel.get("assets", [])):
+        return url
+    upload = rel["upload_url"].split("{")[0] + f"?name={ipa_name}"
+    with http(upload, method="POST", data=data,
+              headers={"Content-Type": "application/octet-stream"}) as r:
+        json.load(r)
+    print(f"{cfg['name']}: hosted {ipa_name} at {url}")
+    return url
+
+
 def build_entry(cfg):
     rel = latest_release(cfg)
     notes = rel["body"].strip()
@@ -414,9 +471,20 @@ def build_entry(cfg):
             data = r.read()
         if len(data) != asset["size"]:
             raise RuntimeError(f"{cfg['repo']}: size mismatch {len(data)} != {asset['size']}")
+        ipa_name = asset["name"]
+        if cfg.get("unwrap_zip"):
+            zf_in = zipfile.ZipFile(io.BytesIO(data))
+            inner = [n for n in zf_in.namelist() if n.lower().endswith(".ipa")]
+            if len(inner) != 1:
+                raise RuntimeError(f"{cfg['repo']}: expected 1 IPA in zip, got {inner}")
+            ipa_name = inner[0].rsplit("/", 1)[-1]
+            data = zf_in.read(inner[0])
         sha = hashlib.sha256(data).hexdigest()
         zf, app, info, priv, ent = parse_ipa(data)
         version = str(info.get("CFBundleShortVersionString") or rel["tag"].lstrip("v"))
+        download_url = asset["url"]
+        if cfg.get("host_tag_prefix"):
+            download_url = ensure_hosted_release(cfg, version, ipa_name, data)
         build = str(info.get("CFBundleVersion") or version)
         min_os = str(info.get("MinimumOSVersion") or "16.0")
         if bundle is None:
@@ -437,12 +505,12 @@ def build_entry(cfg):
             "buildVersion": build,
             "date": asset["updated_at"],
             "localizedDescription": notes or f"{cfg['name']} {version}（上游 {rel['tag']}）。",
-            "downloadURL": asset["url"],
-            "size": asset["size"],
+            "downloadURL": download_url,
+            "size": len(data),
             "sha256": sha,
             "minOSVersion": min_os,
         })
-        print(f"{cfg['name']}: {version} (build {build}, iOS {min_os}+, {asset['size']} bytes)")
+        print(f"{cfg['name']}: {version} (build {build}, iOS {min_os}+, {len(data)} bytes)")
     first = versions[0]
     version, date = first["version"], first["date"]
     notes = first["localizedDescription"]
@@ -463,8 +531,8 @@ def build_entry(cfg):
         "version": version,
         "versionDate": date,
         "versionDescription": notes,
-        "downloadURL": asset["url"],
-        "size": asset["size"],
+        "downloadURL": first["downloadURL"],
+        "size": first["size"],
     }
     news = {
         "title": f"{cfg['name']} {version}",
