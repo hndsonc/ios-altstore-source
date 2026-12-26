@@ -197,12 +197,14 @@ APPS = [
         "asset_pattern": r"^MitmCat-sideload\.ipa$", "asset_template": "MitmCat-sideload.ipa",
     },
     {
-        # Standard unsigned IPA (not the -lite variant). Upstream public
-        # repo is archived at v2.3.5; newer builds are sponsor-only via
-        # the author's Afdian/Telegram channels and are not redistributed.
-        "slug": "ipadn", "repo": "mengangs/ipadn", "name": "iPadn",
+        # Standard unsigned IPA (not the -lite variant), built from the
+        # hndsonc/ipadn fork: upstream public repo is archived at v2.3.5
+        # (newer author builds are sponsor-only and not redistributed);
+        # the fork wires TestFlightKit + AppleAuth back in and fixes the
+        # GrandSlam -29004 sign-in refusal with fresh-identity retries.
+        "slug": "ipadn", "repo": "hndsonc/ipadn", "name": "iPadn",
         "developer": "mengangs", "subtitle": "下载已购与历史版本应用",
-        "description": "在 iPhone 和 iPad 上搜索、下载、安装你拥有的 App，支持 iPhone、iPad、Apple TV 与 Mac 应用，包括历史版本与已下架应用。需要登录 Apple ID。公开仓库已归档于 v2.3.5，这是最后一个公开版本，后续版本通过作者爱发电/Telegram 渠道获取。需要 iOS 16+。",
+        "description": "在 iPhone 和 iPad 上搜索、下载、安装你拥有的 App，支持 iPhone、iPad、Apple TV 与 Mac 应用，包括历史版本与已下架应用。需要登录 Apple ID。本源为 hndsonc/ipadn fork 构建（基于最后一个公开版本 v2.3.5），修复了 TestFlight 登录 GrandSlam -29004 被拒的问题；作者后续版本通过爱发电/Telegram 渠道获取。需要 iOS 16+。",
         "tint": "3a6ea5", "category": "utilities",
         "icon": "https://raw.githubusercontent.com/mengangs/ipadn/main/docs/images/icon.png",
         "screenshots": [
