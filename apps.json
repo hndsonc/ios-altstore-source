@@ -162,13 +162,13 @@
       ],
       "versions": [
         {
-          "version": "0.2.0",
-          "buildVersion": "12",
-          "date": "2026-12-25T04:51:22Z",
-          "localizedDescription": "The app now does what Orca's own mobile client does, and it has layouts for iPhone Duo.\n\n### Added\n\n- iPhone Duo, unfolded: a page opens beside its list. Drag the line between them to any width, or put the list away to read on the whole screen. Both sides lay out again as the line moves.\n- iPhone Duo: drag a tab out of the strip to open two sessions side by side.\n- iPhone Duo, half open like a laptop: the lower half is kept for typing, the composer sits on the keyboard and the bars hide while you type.\n- A screen orientation lock of the app's own, in the session menu.\n- Chat: switch to another agent with the next message, move a conversation between a terminal and a chat, and hand a past session to another agent or resume it.\n- Chat: pick permissions, plan and goal modes, skills and Orca's commands from the composer. Requests, the queue and errors dock above it; queued messages fold into a pill and drag into order.\n- Chat: a menu on each message, rewinding files, and a sent message that stays at the top while its reply comes in. A very long message shows only its start.\n- Chat: answers draw pages, pictures, diagrams, callouts, folded sections and tables with pictures in their cells. Steps read as sentences and open in sheets, and a turn lists what it changed.\n- Chat: usage limits, sign-in, retries, turn outcomes and CI results in the transcript, and cards for bots, automations and connectors that can be answered in place.\n- Chat: Translate for selected text, on a full-screen…",
-          "downloadURL": "https://github.com/huami1314/orca-ios/releases/download/v0.2.0/Orca-iOS-v0.2.0-unsigned.ipa",
-          "size": 20685408,
-          "sha256": "0c01ef8d91a56a3ff61059136d3857453e794d580a27ae3620e615e7180da09f",
+          "version": "0.2.1",
+          "buildVersion": "13",
+          "date": "2026-12-26T16:23:00Z",
+          "localizedDescription": "### Added\n\n- A Usage widget for the Home Screen, small and medium: an agent's limits, how full they are and when they reset, with a button that has the computer read them again. It needs an app group from whoever signs the app.\n- A space in the empty field takes the suggested prompt, as a swipe does, and the suggestion says so.\n\n### Changed\n\n- Writing is always in the card, with the model beside the +. The one-line form used while the phone stood half open is gone.\n- Beside a list on an unfolded iPhone Duo, the composer rests level with the list's bar.\n\n### Fixed\n\n- The relay session was let go about half a minute after leaving the app, so coming back meant connecting again. It is kept, as before 0.2.0.\n- A chat whose model choices couldn't be read as it opened offered only the agent in its menu until a turn ended. They are read again.\n- A long chat could scroll up by itself a moment after it opened.\n- A message of only a file showed twice after it was sent.\n- A queued message showed no buttons and no sign of waiting until the computer had listed it. It shows as on its way.\n- The model chip could overlap the words in the composer on iPhone Duo.\n\n\n---\n\n## What's Changed\n* fix(composer): stop the model chip overlapping the text on iPhone Duo by @Ssiswent in https://github.com/huami1314/orca-ios/pull/9\n* fix(chat): stop a file-only message showing twice after it is sent by @Ssiswent in https://github.com/huami1314/orca-ios/pull/10\n* fix(chat): stop a long chat scrolling up by it…",
+          "downloadURL": "https://github.com/huami1314/orca-ios/releases/download/v0.2.1/Orca-iOS-v0.2.1-unsigned.ipa",
+          "size": 20966216,
+          "sha256": "28d6c14b1b4ad4575e42bf7e7920d313561b08a51f7a16478dbf58d31486979d",
           "minOSVersion": "26.0"
         }
       ],
@@ -183,11 +183,11 @@
           "NSSpeechRecognitionUsageDescription": "Orca turns what you say into text on this phone."
         }
       },
-      "version": "0.2.0",
-      "versionDate": "2026-12-25T04:51:22Z",
-      "versionDescription": "The app now does what Orca's own mobile client does, and it has layouts for iPhone Duo.\n\n### Added\n\n- iPhone Duo, unfolded: a page opens beside its list. Drag the line between them to any width, or put the list away to read on the whole screen. Both sides lay out again as the line moves.\n- iPhone Duo: drag a tab out of the strip to open two sessions side by side.\n- iPhone Duo, half open like a laptop: the lower half is kept for typing, the composer sits on the keyboard and the bars hide while you type.\n- A screen orientation lock of the app's own, in the session menu.\n- Chat: switch to another agent with the next message, move a conversation between a terminal and a chat, and hand a past session to another agent or resume it.\n- Chat: pick permissions, plan and goal modes, skills and Orca's commands from the composer. Requests, the queue and errors dock above it; queued messages fold into a pill and drag into order.\n- Chat: a menu on each message, rewinding files, and a sent message that stays at the top while its reply comes in. A very long message shows only its start.\n- Chat: answers draw pages, pictures, diagrams, callouts, folded sections and tables with pictures in their cells. Steps read as sentences and open in sheets, and a turn lists what it changed.\n- Chat: usage limits, sign-in, retries, turn outcomes and CI results in the transcript, and cards for bots, automations and connectors that can be answered in place.\n- Chat: Translate for selected text, on a full-screen…",
-      "downloadURL": "https://github.com/huami1314/orca-ios/releases/download/v0.2.0/Orca-iOS-v0.2.0-unsigned.ipa",
-      "size": 20685408
+      "version": "0.2.1",
+      "versionDate": "2026-12-26T16:23:00Z",
+      "versionDescription": "### Added\n\n- A Usage widget for the Home Screen, small and medium: an agent's limits, how full they are and when they reset, with a button that has the computer read them again. It needs an app group from whoever signs the app.\n- A space in the empty field takes the suggested prompt, as a swipe does, and the suggestion says so.\n\n### Changed\n\n- Writing is always in the card, with the model beside the +. The one-line form used while the phone stood half open is gone.\n- Beside a list on an unfolded iPhone Duo, the composer rests level with the list's bar.\n\n### Fixed\n\n- The relay session was let go about half a minute after leaving the app, so coming back meant connecting again. It is kept, as before 0.2.0.\n- A chat whose model choices couldn't be read as it opened offered only the agent in its menu until a turn ended. They are read again.\n- A long chat could scroll up by itself a moment after it opened.\n- A message of only a file showed twice after it was sent.\n- A queued message showed no buttons and no sign of waiting until the computer had listed it. It shows as on its way.\n- The model chip could overlap the words in the composer on iPhone Duo.\n\n\n---\n\n## What's Changed\n* fix(composer): stop the model chip overlapping the text on iPhone Duo by @Ssiswent in https://github.com/huami1314/orca-ios/pull/9\n* fix(chat): stop a file-only message showing twice after it is sent by @Ssiswent in https://github.com/huami1314/orca-ios/pull/10\n* fix(chat): stop a long chat scrolling up by it…",
+      "downloadURL": "https://github.com/huami1314/orca-ios/releases/download/v0.2.1/Orca-iOS-v0.2.1-unsigned.ipa",
+      "size": 20966216
     },
     {
       "name": "Eros-FE",
@@ -568,25 +568,26 @@
         {
           "version": "2.3.5",
           "buildVersion": "41",
-          "date": "2026-12-26T13:22:27Z",
+          "date": "2026-12-26T17:41:48Z",
           "localizedDescription": "Fork build of the last public upstream release v2.3.5 with TestFlightKit + AppleAuth wired back in and a fix for TestFlight sign-in being rejected with GrandSlam -29004 (environment mismatch): the login now retries with a fresh device identity. Unsigned IPA; sign before installing.",
           "downloadURL": "https://github.com/hndsonc/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
-          "size": 53694110,
-          "sha256": "fb588c5a8885685fe72b4e041c8f359ea7bcaa4b7d4a0b9df0431967431204fc",
+          "size": 50406084,
+          "sha256": "3e0f2c31731ffb3003305f05ab3fc2d06d5608135aab475cca5390b4e25940b7",
           "minOSVersion": "16.0"
         }
       ],
       "appPermissions": {
         "entitlements": [],
         "privacy": {
+          "NSFaceIDUsageDescription": "使用面容 ID 解锁 iPadn。",
           "NSLocalNetworkUsageDescription": "通过本机回环地址加载签名资源和提供安装包文件，并查找本机的安装服务。"
         }
       },
       "version": "2.3.5",
-      "versionDate": "2026-12-26T13:22:27Z",
+      "versionDate": "2026-12-26T17:41:48Z",
       "versionDescription": "Fork build of the last public upstream release v2.3.5 with TestFlightKit + AppleAuth wired back in and a fix for TestFlight sign-in being rejected with GrandSlam -29004 (environment mismatch): the login now retries with a fresh device identity. Unsigned IPA; sign before installing.",
       "downloadURL": "https://github.com/hndsonc/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
-      "size": 53694110
+      "size": 50406084
     },
     {
       "name": "3uFPSync-iOS",
@@ -662,10 +663,20 @@
       "title": "iPadn 2.3.5",
       "identifier": "ipadn-2.3.5",
       "caption": "下载已购与历史版本应用",
-      "date": "2026-12-26T13:22:27Z",
+      "date": "2026-12-26T17:41:48Z",
       "tintColor": "3a6ea5",
       "appID": "app.local.iPadn",
       "url": "https://github.com/hndsonc/ipadn/releases/tag/v2.3.5",
+      "notify": false
+    },
+    {
+      "title": "Orca 0.2.1",
+      "identifier": "orca-0.2.1",
+      "caption": "Orca AI Agent 远程客户端",
+      "date": "2026-12-26T16:23:00Z",
+      "tintColor": "64d2ff",
+      "appID": "com.thm.orcaios",
+      "url": "https://github.com/huami1314/orca-ios/releases/tag/v0.2.1",
       "notify": false
     },
     {
@@ -686,16 +697,6 @@
       "tintColor": "00aeec",
       "appID": "dev.bilisail.bilisail",
       "url": "https://github.com/CKopoer/BiliSail/releases/tag/v1.3.4%2B2",
-      "notify": false
-    },
-    {
-      "title": "Orca 0.2.0",
-      "identifier": "orca-0.2.0",
-      "caption": "Orca AI Agent 远程客户端",
-      "date": "2026-12-25T04:51:22Z",
-      "tintColor": "64d2ff",
-      "appID": "com.thm.orcaios",
-      "url": "https://github.com/huami1314/orca-ios/releases/tag/v0.2.0",
       "notify": false
     },
     {

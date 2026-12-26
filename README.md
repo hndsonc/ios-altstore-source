@@ -22,7 +22,7 @@ IPA 均直接链接各上游 GitHub Release，未作修改。GitHub Actions 每�
 | GestaltX | 1.2.4 | 26.0 | [huami1314/GestaltX](https://github.com/huami1314/GestaltX) |
 | WCLab | 2.0.5 | 16.0 | [huami1314/WCLab](https://github.com/huami1314/WCLab) |
 | BattLab | 0.1.2 | 16.0 | [huami1314/BattLab](https://github.com/huami1314/BattLab) |
-| Orca | 0.2.0 | 26.0 | [huami1314/orca-ios](https://github.com/huami1314/orca-ios) |
+| Orca | 0.2.1 | 26.0 | [huami1314/orca-ios](https://github.com/huami1314/orca-ios) |
 | Eros-FE | 1.9.2 | 15.6 | [erosTeam/eros_fe](https://github.com/erosTeam/eros_fe) |
 | BiliSail · 哔帆 | 1.3.4 | 15.0 | [CKopoer/BiliSail](https://github.com/CKopoer/BiliSail) |
 | BiliFast | 1.6.2 | 26.0 | [KaiC5504/BiliFast](https://github.com/KaiC5504/BiliFast) |
