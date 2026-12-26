@@ -34,5 +34,6 @@ IPA 均直接链接各上游 GitHub Release，未作修改。GitHub Actions 每�
 | MitmCat | 1.1.1 | 16.0 | [missuo/MitmCat](https://github.com/missuo/MitmCat) |
 | iPadn | 2.3.5 | 16.0 | [hndsonc/ipadn](https://github.com/hndsonc/ipadn) |
 | 3uFPSync-iOS | 1.0.7 | 17.0 | [soci-art/3uFPSync-iOS](https://github.com/soci-art/3uFPSync-iOS) |
+| IPA Decrypt | 1.1.6 | 16.0 | [Re13orn/IPA-Decrypt](https://github.com/Re13orn/IPA-Decrypt) |
 
 本源为非官方整理，各软件版权归其原作者所有。

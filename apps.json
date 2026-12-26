@@ -621,6 +621,40 @@
       "versionDescription": "# 3uFPSync-iOS 1.0.7\r\n\r\n> [!WARNING]\r\n> 考虑到隐私保护，本版撤除 aid 授权路线，仅保留 3u / c1f2 路线。\r\n\r\n## 本次更新\r\n\r\n### 1. 免 VPN 直连配对\r\n- 新增 classic lockdown / composite 配对文件的直连安装流程\r\n- 优先使用设备本机 `lockdownd`，不需要 LocalDevVPN\r\n- 直连失败且配对文件包含 RPPairing 时，自动回退远程配对 / 内置回环\r\n- 主页新增“免 VPN”状态检测：\r\n  - `免 VPN · 未配对`\r\n  - `免 VPN · 需要复合配对`\r\n  - `免 VPN · 等待 Wi-Fi/热点`\r\n  - `免 VPN · 就绪`\r\n- 直连就绪时，内置回环说明会提示通常无需开启内置回环\r\n\r\n### 2. 隐私与授权路线\r\n- 考虑到隐私保护，本版撤除 aid 授权路线\r\n- 不再提供 aid 授权入口或 aid 授权流程\r\n- 仅保留 3u / c1f2 安装与授权路径\r\n- 已有 3u/c1f2 授权设备仍按原有逻辑自动检测并跳过在线认证\r\n\r\n## 免 VPN 使用方法\r\n\r\n### 前提条件\r\n- 设备已安装本版本 App（IPA 需自行签名；或安装已签名版本），并在“设置 → 通用 → VPN与设备管理”中信任对应的开发者证书\r\n- 配对文件必须是以下一种：\r\n  - classic lockdown 配对文件\r\n  - composite 配对文件（推荐，SideKite composite 即可）\r\n- 纯 RPPairing 文件不支持免 VPN 直连，只能走远程配对 / 内置回环\r\n- 手机需要连接 Wi-Fi，或开启个人热点\r\n- 纯蜂窝数据下 iOS 会关闭相关端口，免 VPN 直连不可用\r\n\r\n### 可用的 PC 配对工具\r\n\r\n本版本可使用以下 PC 工具生成配对文件；不同工具的输出类型不同，请注意区分：\r\n\r\n- 只有同时包含 classic lockdown 和 RPPairing 的 **composite** 文件，才能使用免 VPN 直连，并在失败后自动回退到回环\r\n- 只有 classic lockdown 的文件也可使用免 VPN 直连，但失败后不能自动回退\r\n- 纯 RPPairing 文件不能使用免 VPN 直连\r\n\r\n- **SideKite Pair**：支持 Windows / macOS，生成 composite 配对文件，可直接用于免 VPN 直连，直连失败可回退回环\r\n- **iLoader（v2.1.0 及以上）**：支持 Windows / macOS / Linux；会合并 classic lockdown 与 RPPairing，生成 composite 配对文件。配对完成后在 Pairing File / Manage Pairing File 中导出，再导入本 App\r\n- **jkcoxson/idevice_pair**：跨平台 GUI，支持 USB / Wi-Fi；生成时选择 **Lockdown** 模式，得到 classic lockdown 文件，可直接用于免 VPN 直连。它不包含 RPPairing，直连失败时无法回退回环；需要 RPPairing 时请另外生成并合并为 composite\r\n\r\n### 操作步骤\r\n1. 在电脑上用 SideKite Pair、iLoader 或 idevice_pair…",
       "downloadURL": "https://github.com/hndsonc/ios-altstore-source/releases/download/3ufpsync-v1.0.7/FPSync-1.0.7-unsigned.ipa",
       "size": 6890285
+    },
+    {
+      "name": "IPA Decrypt",
+      "bundleIdentifier": "local.ipalab.app",
+      "developerName": "Re13orn",
+      "subtitle": "下载并解密 App Store 与 TestFlight IPA",
+      "localizedDescription": "在 iPhone 上下载并解密 App Store 与 TestFlight 的 IPA，支持历史版本与 FairPlay 凭据复用。需要登录 Apple ID。需要 iOS 16+。\n\n上游仓库：https://github.com/Re13orn/IPA-Decrypt",
+      "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/ipadecrypt.png",
+      "tintColor": "bf5af2",
+      "category": "utilities",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.1.6",
+          "buildVersion": "16",
+          "date": "2026-12-24T03:46:26Z",
+          "localizedDescription": "# IPA Decrypt · macOS 1.2.7 / iOS 1.1.6\n\nThis release makes Processing History easier to verify and improves App detail interactions on macOS and iOS.\n\n## macOS 1.2.7 (build 19)\n\n- Show the real App version and build number read from each IPA's `Info.plist` in Processing History. The values apply to App Store, TestFlight, historical-version and local-import records, persist across launches, backfill legacy records, and can be searched.\n- Show the saved original IPA's actual file size and full SHA-256 digest in each history record. The digest is computed in streaming chunks on a background task, stored with the record, and backfilled for older records without rereading entire packages on every refresh.\n- Promote sharing the App Store link to a standalone button in App details and make version selection an explicit bordered button.\n- Report a clear waiting message when version selection or download is requested while another task is active, instead of ignoring the action.\n- Simplify Processing History actions: Web Sharing now opens one options sheet with an optional **Remove App Store account metadata** toggle, and the remaining menu items are grouped with clearer names for decrypted/original files, FairPlay credentials, and download-account settings.\n- Paginate Processing History with 5, 10, 20, or 30 records per page and previous/next navigation. Extract and cache each app's real icon from the saved IPA, backfill older records on launch, and fall back to store artwork or a mu…",
+          "downloadURL": "https://github.com/Re13orn/IPA-Decrypt/releases/download/v1.2.8/IPA-Decrypt-iOS-1.1.6-unsigned.ipa",
+          "size": 100289966,
+          "sha256": "18c3783deca08f9a6286fe4b3db72648fc03ce71d4115af287ef9e2ee6de4cd4",
+          "minOSVersion": "16.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "允许同一局域网内的设备通过浏览器下载你选择分享的 IPA。"
+        }
+      },
+      "version": "1.1.6",
+      "versionDate": "2026-12-24T03:46:26Z",
+      "versionDescription": "# IPA Decrypt · macOS 1.2.7 / iOS 1.1.6\n\nThis release makes Processing History easier to verify and improves App detail interactions on macOS and iOS.\n\n## macOS 1.2.7 (build 19)\n\n- Show the real App version and build number read from each IPA's `Info.plist` in Processing History. The values apply to App Store, TestFlight, historical-version and local-import records, persist across launches, backfill legacy records, and can be searched.\n- Show the saved original IPA's actual file size and full SHA-256 digest in each history record. The digest is computed in streaming chunks on a background task, stored with the record, and backfilled for older records without rereading entire packages on every refresh.\n- Promote sharing the App Store link to a standalone button in App details and make version selection an explicit bordered button.\n- Report a clear waiting message when version selection or download is requested while another task is active, instead of ignoring the action.\n- Simplify Processing History actions: Web Sharing now opens one options sheet with an optional **Remove App Store account metadata** toggle, and the remaining menu items are grouped with clearer names for decrypted/original files, FairPlay credentials, and download-account settings.\n- Paginate Processing History with 5, 10, 20, or 30 records per page and previous/next navigation. Extract and cache each app's real icon from the saved IPA, backfill older records on launch, and fall back to store artwork or a mu…",
+      "downloadURL": "https://github.com/Re13orn/IPA-Decrypt/releases/download/v1.2.8/IPA-Decrypt-iOS-1.1.6-unsigned.ipa",
+      "size": 100289966
     }
   ],
   "news": [
@@ -675,6 +709,16 @@
       "notify": false
     },
     {
+      "title": "IPA Decrypt 1.1.6",
+      "identifier": "ipadecrypt-1.1.6",
+      "caption": "下载并解密 App Store 与 TestFlight IPA",
+      "date": "2026-12-24T03:46:26Z",
+      "tintColor": "bf5af2",
+      "appID": "local.ipalab.app",
+      "url": "https://github.com/Re13orn/IPA-Decrypt/releases/tag/v1.2.8",
+      "notify": false
+    },
+    {
       "title": "YouTube (YTKACE) 21.51.1",
       "identifier": "ytkace-21.51.1",
       "caption": "YTKACE 增强版 YouTube",
@@ -712,16 +756,6 @@
       "tintColor": "7c5cff",
       "appID": "com.huami.facet",
       "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.6",
-      "notify": false
-    },
-    {
-      "title": "BiliFast 1.6.2",
-      "identifier": "bilifast-1.6.2",
-      "caption": "主打播放更快的 B 站客户端",
-      "date": "2026-12-20T10:01:04Z",
-      "tintColor": "fb7299",
-      "appID": "com.kaichuan.bilifast",
-      "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.6.2-1",
       "notify": false
     }
   ]
