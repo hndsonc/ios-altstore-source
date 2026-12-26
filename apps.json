@@ -554,7 +554,7 @@
       "bundleIdentifier": "app.local.iPadn",
       "developerName": "mengangs",
       "subtitle": "下载已购与历史版本应用",
-      "localizedDescription": "在 iPhone 和 iPad 上搜索、下载、安装你拥有的 App，支持 iPhone、iPad、Apple TV 与 Mac 应用，包括历史版本与已下架应用。需要登录 Apple ID。公开仓库已归档于 v2.3.5，这是最后一个公开版本，后续版本通过作者爱发电/Telegram 渠道获取。需要 iOS 16+。\n\n上游仓库：https://github.com/mengangs/ipadn",
+      "localizedDescription": "在 iPhone 和 iPad 上搜索、下载、安装你拥有的 App，支持 iPhone、iPad、Apple TV 与 Mac 应用，包括历史版本与已下架应用。需要登录 Apple ID。本源为 hndsonc/ipadn fork 构建（基于最后一个公开版本 v2.3.5），修复了 TestFlight 登录 GrandSlam -29004 被拒的问题；作者后续版本通过爱发电/Telegram 渠道获取。需要 iOS 16+。\n\n上游仓库：https://github.com/hndsonc/ipadn",
       "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/ipadn.png",
       "tintColor": "3a6ea5",
       "category": "utilities",
@@ -568,26 +568,25 @@
         {
           "version": "2.3.5",
           "buildVersion": "41",
-          "date": "2026-11-23T15:22:42Z",
-          "localizedDescription": "## iPadn 2.3.5\r\n\r\n**目录 / Contents**：[简体中文](#-核心修复与优化) · [TestFlight 说明与免责](#-testflight-实验性说明与免责声明) · [English](#english) · [TestFlight Notice](#testflight-experimental-notice--disclaimer)\r\n\r\n本次为 **v2.3.5** 稳定性修复与体验升级版：根治 **iOS 16.0–16.2 强链接符号闪退**、**iOS 27.2 beta 2 历史版本加载闪退** 与 **iPadOS 全屏/专业模式导航栏异常**；**TestFlight 现支持切换下载 Apple TV 等多平台测试包**并统一展示单色客户端标识，同时修复大型/多变体游戏误报「产物校验失败，已清理」及详情页顶部虚化异常；在「设置 › 外观与图标」开放**自定义全部 177 个 Apple 商店地区**（支持搜索筛选、勾选、拖拽排序与国旗展示）；并修复 FairPlay 高熵插件误拒、登录 `5020`/2FA 提示、未购免费应用首次获取旧版报错与「应用包」批量导入打断问题。安装包均未签名，请使用自用签名工具签名后安装。\r\n\r\n### 🔧 核心修复与优化\r\n\r\n- **修复 iOS 16/27 闪退与 iPadOS 专业模式导航异常**\r\n  - 移除强链接 iOS 17+/18+ 的 `UnevenRoundedRectangle` 与全部 `.onGeometryChange` 调用，改用向后兼容路径与几何读取实现，根治 iOS 16.0 / 16.0.2 / 16.2 打开界面或卡片时因动态符号缺失导致的闪退。\r\n  - 修复 iOS 27.2 beta 2 在应用详情页加载历史版本时偶发崩溃的问题（修正版本行布局优先级与骨架屏几何回调防抖阈值）。\r\n  - 修复 iPadOS 全屏及开启「专业模式」后导航栏切换错乱、标题丢失与工具栏按钮跨标签泄露的问题，改为按当前活动标签隔离独立导航栈。\r\n- **TestFlight 支持 Apple TV 多平台下载、校验修复与顶部优化**\r\n  - TestFlight 详情页新增多平台切换（如 `iOS` / `Apple TV`），支持直接下载 Apple TV（tvOS）测试包，并与同一应用的 iOS 测试包独立索引、互不覆盖。\r\n  - 在「下载」「应用包」「存储空间」「包体详情」「解密详情」等全应用页面为 Apple TV 等非 iPhone 包并列展示单色客户端图标（紧邻单色 TestFlight 图标）；点击 TestFlight 任务与安装包详情均可查看来源、客户端与对应最低系统版本（如 `tvOS`）；Apple TV 测试包下载后与常规商店包一致不显示「安装」按钮且不触发自动安装。\r\n  - 修复 TestFlight 下载大型/多变体游戏（如多架构或超大二进制包）误报「产物校验失败，已清理」的问题：改用流式读取 Mach-O 头部前缀并兼容 FAT 32/64 位架构 `cryptid` 校验，修正替换 SINF 计数与完整变体（`packages.full`）筛选逻辑。\r\n  - 修复进入 TestFlight 应用详情页时顶部状态栏与封面衔接处出现浅色虚化断层的显示异常，改用不透明模糊与导航栏原生外观平滑衔接。\r\n- **设置开放自定义 177 个商店地区（支持搜索筛选与排序）**\r\n  - 在「设置 › 外观与图标 ›…",
-          "downloadURL": "https://github.com/mengangs/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
-          "size": 50052300,
-          "sha256": "87fbae3a85be6a9dfea945e6697a19de87c18cb73f04aa2bad358986bdb9d7a3",
+          "date": "2026-12-26T07:28:36Z",
+          "localizedDescription": "Fork build of the last public upstream release v2.3.5 with TestFlightKit + AppleAuth wired back in and a fix for TestFlight sign-in being rejected with GrandSlam -29004 (environment mismatch): the login now retries with a fresh device identity. Unsigned IPA; sign before installing.",
+          "downloadURL": "https://github.com/hndsonc/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
+          "size": 74422523,
+          "sha256": "07213223db92075c7c8c842adfb456aa884513358fbef85d9f044d57878cf9d3",
           "minOSVersion": "16.0"
         }
       ],
       "appPermissions": {
         "entitlements": [],
         "privacy": {
-          "NSFaceIDUsageDescription": "使用面容 ID 解锁 iPadn。",
-          "NSLocalNetworkUsageDescription": "通过本机回环地址加载签名资源和提供安装包文件，查找本机的安装服务，并在你开启「Wi‑Fi 传输」时向同一网络的电脑提供安装包。"
+          "NSLocalNetworkUsageDescription": "通过本机回环地址加载签名资源和提供安装包文件，并查找本机的安装服务。"
         }
       },
       "version": "2.3.5",
-      "versionDate": "2026-11-23T15:22:42Z",
-      "versionDescription": "## iPadn 2.3.5\r\n\r\n**目录 / Contents**：[简体中文](#-核心修复与优化) · [TestFlight 说明与免责](#-testflight-实验性说明与免责声明) · [English](#english) · [TestFlight Notice](#testflight-experimental-notice--disclaimer)\r\n\r\n本次为 **v2.3.5** 稳定性修复与体验升级版：根治 **iOS 16.0–16.2 强链接符号闪退**、**iOS 27.2 beta 2 历史版本加载闪退** 与 **iPadOS 全屏/专业模式导航栏异常**；**TestFlight 现支持切换下载 Apple TV 等多平台测试包**并统一展示单色客户端标识，同时修复大型/多变体游戏误报「产物校验失败，已清理」及详情页顶部虚化异常；在「设置 › 外观与图标」开放**自定义全部 177 个 Apple 商店地区**（支持搜索筛选、勾选、拖拽排序与国旗展示）；并修复 FairPlay 高熵插件误拒、登录 `5020`/2FA 提示、未购免费应用首次获取旧版报错与「应用包」批量导入打断问题。安装包均未签名，请使用自用签名工具签名后安装。\r\n\r\n### 🔧 核心修复与优化\r\n\r\n- **修复 iOS 16/27 闪退与 iPadOS 专业模式导航异常**\r\n  - 移除强链接 iOS 17+/18+ 的 `UnevenRoundedRectangle` 与全部 `.onGeometryChange` 调用，改用向后兼容路径与几何读取实现，根治 iOS 16.0 / 16.0.2 / 16.2 打开界面或卡片时因动态符号缺失导致的闪退。\r\n  - 修复 iOS 27.2 beta 2 在应用详情页加载历史版本时偶发崩溃的问题（修正版本行布局优先级与骨架屏几何回调防抖阈值）。\r\n  - 修复 iPadOS 全屏及开启「专业模式」后导航栏切换错乱、标题丢失与工具栏按钮跨标签泄露的问题，改为按当前活动标签隔离独立导航栈。\r\n- **TestFlight 支持 Apple TV 多平台下载、校验修复与顶部优化**\r\n  - TestFlight 详情页新增多平台切换（如 `iOS` / `Apple TV`），支持直接下载 Apple TV（tvOS）测试包，并与同一应用的 iOS 测试包独立索引、互不覆盖。\r\n  - 在「下载」「应用包」「存储空间」「包体详情」「解密详情」等全应用页面为 Apple TV 等非 iPhone 包并列展示单色客户端图标（紧邻单色 TestFlight 图标）；点击 TestFlight 任务与安装包详情均可查看来源、客户端与对应最低系统版本（如 `tvOS`）；Apple TV 测试包下载后与常规商店包一致不显示「安装」按钮且不触发自动安装。\r\n  - 修复 TestFlight 下载大型/多变体游戏（如多架构或超大二进制包）误报「产物校验失败，已清理」的问题：改用流式读取 Mach-O 头部前缀并兼容 FAT 32/64 位架构 `cryptid` 校验，修正替换 SINF 计数与完整变体（`packages.full`）筛选逻辑。\r\n  - 修复进入 TestFlight 应用详情页时顶部状态栏与封面衔接处出现浅色虚化断层的显示异常，改用不透明模糊与导航栏原生外观平滑衔接。\r\n- **设置开放自定义 177 个商店地区（支持搜索筛选与排序）**\r\n  - 在「设置 › 外观与图标 ›…",
-      "downloadURL": "https://github.com/mengangs/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
-      "size": 50052300
+      "versionDate": "2026-12-26T07:28:36Z",
+      "versionDescription": "Fork build of the last public upstream release v2.3.5 with TestFlightKit + AppleAuth wired back in and a fix for TestFlight sign-in being rejected with GrandSlam -29004 (environment mismatch): the login now retries with a fresh device identity. Unsigned IPA; sign before installing.",
+      "downloadURL": "https://github.com/hndsonc/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
+      "size": 74422523
     },
     {
       "name": "3uFPSync-iOS",
@@ -625,6 +624,16 @@
     }
   ],
   "news": [
+    {
+      "title": "iPadn 2.3.5",
+      "identifier": "ipadn-2.3.5",
+      "caption": "下载已购与历史版本应用",
+      "date": "2026-12-26T07:28:36Z",
+      "tintColor": "3a6ea5",
+      "appID": "app.local.iPadn",
+      "url": "https://github.com/hndsonc/ipadn/releases/tag/v2.3.5",
+      "notify": false
+    },
     {
       "title": "3uFPSync-iOS 1.0.7",
       "identifier": "3ufpsync-1.0.7",
@@ -713,16 +722,6 @@
       "tintColor": "fb7299",
       "appID": "com.kaichuan.bilifast",
       "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.6.2-1",
-      "notify": false
-    },
-    {
-      "title": "Reloc 1.0.7",
-      "identifier": "reloc-1.0.7",
-      "caption": "本机虚拟外设定位模拟",
-      "date": "2026-12-20T05:58:44Z",
-      "tintColor": "34c759",
-      "appID": "dev.reloc.ios",
-      "url": "https://github.com/hndsonc/Reloc/releases/tag/build-0c96a84",
       "notify": false
     }
   ]
