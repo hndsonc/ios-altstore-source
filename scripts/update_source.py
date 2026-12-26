@@ -196,6 +196,23 @@ APPS = [
         ],
         "asset_pattern": r"^MitmCat-sideload\.ipa$", "asset_template": "MitmCat-sideload.ipa",
     },
+    {
+        # Standard unsigned IPA (not the -lite variant). Upstream public
+        # repo is archived at v2.3.5; newer builds are sponsor-only via
+        # the author's Afdian/Telegram channels and are not redistributed.
+        "slug": "ipadn", "repo": "mengangs/ipadn", "name": "iPadn",
+        "developer": "mengangs", "subtitle": "下载已购与历史版本应用",
+        "description": "在 iPhone 和 iPad 上搜索、下载、安装你拥有的 App，支持 iPhone、iPad、Apple TV 与 Mac 应用，包括历史版本与已下架应用。需要登录 Apple ID。公开仓库已归档于 v2.3.5，这是最后一个公开版本，后续版本通过作者爱发电/Telegram 渠道获取。需要 iOS 16+。",
+        "tint": "3a6ea5", "category": "utilities",
+        "icon": "https://raw.githubusercontent.com/mengangs/ipadn/main/docs/images/icon.png",
+        "screenshots": [
+            "https://raw.githubusercontent.com/mengangs/ipadn/main/docs/images/zh/01-search.jpg",
+            "https://raw.githubusercontent.com/mengangs/ipadn/main/docs/images/zh/02-detail.jpg",
+            "https://raw.githubusercontent.com/mengangs/ipadn/main/docs/images/zh/03-versions.jpg",
+            "https://raw.githubusercontent.com/mengangs/ipadn/main/docs/images/zh/05-downloads.jpg",
+        ],
+        "asset_pattern": r"^iPadn-[\d.]+-unsigned\.ipa$", "asset_template": "iPadn-{v}-unsigned.ipa",
+    },
 ]
 
 
