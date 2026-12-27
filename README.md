@@ -26,7 +26,7 @@ IPA 均直接链接各上游 GitHub Release，未作修改。GitHub Actions 每�
 | Eros-FE | 1.9.2 | 15.6 | [erosTeam/eros_fe](https://github.com/erosTeam/eros_fe) |
 | BiliSail · 哔帆 | 1.3.4 | 15.0 | [CKopoer/BiliSail](https://github.com/CKopoer/BiliSail) |
 | BiliFast | 1.6.2 | 26.0 | [KaiC5504/BiliFast](https://github.com/KaiC5504/BiliFast) |
-| cilicili | 2.2.4 | 26.1 | [Rone89/cilicili](https://github.com/Rone89/cilicili) |
+| cilicili | 2.3 | 26.1 | [Rone89/cilicili](https://github.com/Rone89/cilicili) |
 | 轻哩 LiLite | 1.0.80 | 17.0 | [liuliuya2333/LiLite](https://github.com/liuliuya2333/LiLite) |
 | Reloc | 1.0.7 | 16.0 | [hndsonc/Reloc](https://github.com/hndsonc/Reloc) |
 | iReloc | 1.1.0 | 16.0 | [copymuse/iReloc](https://github.com/copymuse/iReloc) |

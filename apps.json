@@ -322,13 +322,13 @@
       ],
       "versions": [
         {
-          "version": "2.2.4",
-          "buildVersion": "1127",
-          "date": "2026-12-22T12:01:27Z",
-          "localizedDescription": "## v2.2.4 更新说明（Build 1127）\n\n本版本在 `v2.2.3`（Build `1040`）基础上，全面聚焦 **蜂窝与弱网视频起播全链路极速优化**、**iPad 与折叠屏（iPhone Duo）大屏交互升级**、**动态页 UP 主动态中心重构** 以及 **iPad 网格列数三档自定义调节**，累计合入 Build `1041`–`1127` 共 87 个迭代构建。\n\n---\n\n### 一、视频与直播起播全链路极速优化\n\n- **预解码池与零 `await` 同步 HLS 建桥**：\n  - 新增 `VideoPlaybackStandbyPool` 单槽预解码池与 `HLSBridgeRoutePlanCache` 同步建桥缓存；支持按压即预解码、滑屏误触 `260ms` 自动回收，以及跨视频残留立即停播回收。\n  - `HLSBridgeRoutePlanCache` 缓存键去序化并支持命中时实时重绑优选 CDN 节点；DASH 流 `standbyIdentity` 改为不可变流身份，免疫 `upos`/`mcdn` 节点重排失配。\n  - 在正常蜂窝网络下放开极轻量 `.routePlanOnly`（仅 ~6–10 KB `init+sidx`，零媒体分片），激活蜂窝零 `await` 同步建桥；低数据/省电/高温模式维持零预热门控。\n  - 真机蜂窝网络实测（`n=24`）：`播放器 Prepare` P50 降至 **`6ms`**，`VideoPlaybackStandbyPool` 启动后 **`15/15` 100% 命中（0 失配、0 驱逐）**，`总首帧` P50 **`408ms`** / P90 **`720ms`**。\n- **路由预热、首片推测预取与智能对冲**：\n  - 路由打开瞬间预热并复用 `VideoDetailViewModel`，消除页面过渡与详情拉取之间的空隙；支持 `seg-0` 流式推测预取、共享单端口本地 HLS 代理自愈、T0–T4 优先级调度、WBI `-352` 自动刷新与正常蜂窝 `220ms` 延迟对冲。\n  - 新增直播 HLS-TS 本地代理、分片快速故障转移与按压预热。\n- **SWR 本地快照与诊断仪表盘**：\n  - 首页、动态、观看记录等页面引入感知零等待 SWR 磁盘快照与预加载准入控制；观看记录新增分类筛选、按日期分组与单条左滑删除。\n  - 新增「起播各阶段耗时（P50/P90）与预解码池/SWR 命中率」诊断汇总报告，按构建号自动隔离统计口径。\n\n---\n\n### 二、iPad 与折叠屏（iPhone Duo）大屏体验升级\n\n- **iPad 网格列数三档自定义调节**（响应 #92）：\n  - 在 **我的 → 设置 → 首页、动态与搜索** 中（紧邻「视频封面比例」，仅 iPad 显示）新增 **iPad 网格列数** 设置，提供 **宽松（竖 2 横 3）**、**标准（竖 3 横 4，默认）**、**紧凑（竖 4 横 5）** 三档；统一生效于首页、每日必看、直播、动态、搜索发现与 UP 主空间，窄分屏仍自动按宽度退化，且自动纳入设置备份与恢复。\n- **大屏顶栏与视频详情页 Apple HIG 精修**：\n  - 首页与动态页在 iPad 和 Duo 内屏统一采用原生居中 Liquid Glass 分段切换器与左上头像/右上隐藏页入口，支持底部 Tab 自由排序（允许将首页移出首位）并修复 `TabBar` 显隐与搜索 Tab 切换同…",
-          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.2.4/bili-release-unsigned.ipa",
-          "size": 26321235,
-          "sha256": "b1ec0f44052968781d659041951e242ebdf2eeca7156ee4f241a0b4a6428747e",
+          "version": "2.3",
+          "buildVersion": "1305",
+          "date": "2026-12-27T04:52:10Z",
+          "localizedDescription": "## v2.3 更新说明（Build 1305）\n\n本版本在 `v2.2.4`（Build `1127`）基础上，累计合入 Build `1128`–`1305`（共 `194` 次提交），重点完成 **首页、详情页与全站评论区纯 UIKit 原生重构**、**播放器 Clear 玻璃控件与长按锁定倍速隐藏提醒**、**`LibraryStore` 细粒度 Observation 改造与 Swift 6 并发隔离清零** 以及 **十轮无损模块化拆分与稳定性加固**。\n\n---\n\n### 一、首页、视频详情页与全站评论区纯 UIKit 原生重构\n\n- **首页推荐流纯 UIKit 化**（Build `1166`–`1167`）：\n  - 迁移为纯 UIKit `UICollectionView`，引入 `CellStore` O(Δ) 增量复用，封面预取 `scale` 缓存键与展示端 100% 对齐。\n  - 对齐卡片边框、内边距、顶部间距（归入 `sectionInset`）、系统动态色透明度相乘及封面加载前底部遮罩隐藏规则。\n- **视频详情页简介与相关推荐原生化**（Build `1137`–`1156`）：\n  - 简介与相关推荐列表全面迁移为纯 UIKit `UICollectionView` 复用列表，相关推荐上限提升至 **20 条** 并接入登录态 Cookie。\n  - 拆解标题、头像与互动操作行、展开简介、合集/分 P 选集、空态/失败态为独立纯 UIKit Cell；加入快速滚动图片节流、同步解码内存池直出、字体缓存及 120Hz 热路径预计算。\n  - 按 Apple HIG 精修详情页纵向间距与 20pt 顶部对齐，修复 2 行标题被截断压成 1 行、UP 主头像复用停留在占位图标、无简介视频错显 UP 主名称、橡皮筋回弹点击跳动、展开简介闪烁与滚动重入无响应等问题。\n- **全 App 评论区纯 UIKit `UITableView` 化**（Build `1157`–`1165`）：\n  - 视频主评论、楼中楼回复、查看对话，以及动态 / 专栏 / 竖屏短视频评论弹窗全部迁移为纯 UIKit `UITableView`，彻底清零评论页 `UIHostingController`。\n  - 引入纯数学确定性算高、Store 增量复用、提前无感预加载分页、单订阅点赞分发、签名跳过冗余重配、头像与九宫格缓存键像素对齐及表情包后台预解码；统一评论弹窗顶部 `.soft` 边缘效果与全站 `gear` 设置图标。\n  - 移除纯 UIKit 迁移后残留的旧版 SwiftUI 死代码，并将 UI 测试桩全量 `#if DEBUG` 隔离出 Release 包（Build `1168`–`1169`）。\n\n---\n\n### 二、播放器交互、Clear 玻璃控件与多端体验升级\n\n- **长按锁定倍速隐藏提醒开关**（关闭 #101，Build `1294`）：\n  - 在 **我的 → 播放设置 → 手势与播放参数** 中新增「锁定倍速时隐藏倍速提醒」开关（默认关闭，纳入设置备份与搜索目录）。\n  - 开启后仅在锁定倍速态（`.locked`）隐藏顶部常驻倍速胶囊，长按加速拖动与恢复提示保持显示；支持再次长按松手或手动切换倍速干净退出锁定态。\n- **Clear 玻璃控件与全屏状态胶囊统一**（Build `1303`–`1304`）：\n  - 播放器操作按钮统一采用 Clear 交互玻璃，移除额外暗底与 UIKit 黑色着色，…",
+          "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.3/bili-release-unsigned.ipa",
+          "size": 26951462,
+          "sha256": "60b910497b24b0b9c64dfa55663e475656891d007b2841ca8ada8216b93d858c",
           "minOSVersion": "26.1"
         }
       ],
@@ -339,11 +339,11 @@
           "NSPhotoLibraryAddUsageDescription": "用于将动态图片保存到系统照片图库。"
         }
       },
-      "version": "2.2.4",
-      "versionDate": "2026-12-22T12:01:27Z",
-      "versionDescription": "## v2.2.4 更新说明（Build 1127）\n\n本版本在 `v2.2.3`（Build `1040`）基础上，全面聚焦 **蜂窝与弱网视频起播全链路极速优化**、**iPad 与折叠屏（iPhone Duo）大屏交互升级**、**动态页 UP 主动态中心重构** 以及 **iPad 网格列数三档自定义调节**，累计合入 Build `1041`–`1127` 共 87 个迭代构建。\n\n---\n\n### 一、视频与直播起播全链路极速优化\n\n- **预解码池与零 `await` 同步 HLS 建桥**：\n  - 新增 `VideoPlaybackStandbyPool` 单槽预解码池与 `HLSBridgeRoutePlanCache` 同步建桥缓存；支持按压即预解码、滑屏误触 `260ms` 自动回收，以及跨视频残留立即停播回收。\n  - `HLSBridgeRoutePlanCache` 缓存键去序化并支持命中时实时重绑优选 CDN 节点；DASH 流 `standbyIdentity` 改为不可变流身份，免疫 `upos`/`mcdn` 节点重排失配。\n  - 在正常蜂窝网络下放开极轻量 `.routePlanOnly`（仅 ~6–10 KB `init+sidx`，零媒体分片），激活蜂窝零 `await` 同步建桥；低数据/省电/高温模式维持零预热门控。\n  - 真机蜂窝网络实测（`n=24`）：`播放器 Prepare` P50 降至 **`6ms`**，`VideoPlaybackStandbyPool` 启动后 **`15/15` 100% 命中（0 失配、0 驱逐）**，`总首帧` P50 **`408ms`** / P90 **`720ms`**。\n- **路由预热、首片推测预取与智能对冲**：\n  - 路由打开瞬间预热并复用 `VideoDetailViewModel`，消除页面过渡与详情拉取之间的空隙；支持 `seg-0` 流式推测预取、共享单端口本地 HLS 代理自愈、T0–T4 优先级调度、WBI `-352` 自动刷新与正常蜂窝 `220ms` 延迟对冲。\n  - 新增直播 HLS-TS 本地代理、分片快速故障转移与按压预热。\n- **SWR 本地快照与诊断仪表盘**：\n  - 首页、动态、观看记录等页面引入感知零等待 SWR 磁盘快照与预加载准入控制；观看记录新增分类筛选、按日期分组与单条左滑删除。\n  - 新增「起播各阶段耗时（P50/P90）与预解码池/SWR 命中率」诊断汇总报告，按构建号自动隔离统计口径。\n\n---\n\n### 二、iPad 与折叠屏（iPhone Duo）大屏体验升级\n\n- **iPad 网格列数三档自定义调节**（响应 #92）：\n  - 在 **我的 → 设置 → 首页、动态与搜索** 中（紧邻「视频封面比例」，仅 iPad 显示）新增 **iPad 网格列数** 设置，提供 **宽松（竖 2 横 3）**、**标准（竖 3 横 4，默认）**、**紧凑（竖 4 横 5）** 三档；统一生效于首页、每日必看、直播、动态、搜索发现与 UP 主空间，窄分屏仍自动按宽度退化，且自动纳入设置备份与恢复。\n- **大屏顶栏与视频详情页 Apple HIG 精修**：\n  - 首页与动态页在 iPad 和 Duo 内屏统一采用原生居中 Liquid Glass 分段切换器与左上头像/右上隐藏页入口，支持底部 Tab 自由排序（允许将首页移出首位）并修复 `TabBar` 显隐与搜索 Tab 切换同…",
-      "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.2.4/bili-release-unsigned.ipa",
-      "size": 26321235
+      "version": "2.3",
+      "versionDate": "2026-12-27T04:52:10Z",
+      "versionDescription": "## v2.3 更新说明（Build 1305）\n\n本版本在 `v2.2.4`（Build `1127`）基础上，累计合入 Build `1128`–`1305`（共 `194` 次提交），重点完成 **首页、详情页与全站评论区纯 UIKit 原生重构**、**播放器 Clear 玻璃控件与长按锁定倍速隐藏提醒**、**`LibraryStore` 细粒度 Observation 改造与 Swift 6 并发隔离清零** 以及 **十轮无损模块化拆分与稳定性加固**。\n\n---\n\n### 一、首页、视频详情页与全站评论区纯 UIKit 原生重构\n\n- **首页推荐流纯 UIKit 化**（Build `1166`–`1167`）：\n  - 迁移为纯 UIKit `UICollectionView`，引入 `CellStore` O(Δ) 增量复用，封面预取 `scale` 缓存键与展示端 100% 对齐。\n  - 对齐卡片边框、内边距、顶部间距（归入 `sectionInset`）、系统动态色透明度相乘及封面加载前底部遮罩隐藏规则。\n- **视频详情页简介与相关推荐原生化**（Build `1137`–`1156`）：\n  - 简介与相关推荐列表全面迁移为纯 UIKit `UICollectionView` 复用列表，相关推荐上限提升至 **20 条** 并接入登录态 Cookie。\n  - 拆解标题、头像与互动操作行、展开简介、合集/分 P 选集、空态/失败态为独立纯 UIKit Cell；加入快速滚动图片节流、同步解码内存池直出、字体缓存及 120Hz 热路径预计算。\n  - 按 Apple HIG 精修详情页纵向间距与 20pt 顶部对齐，修复 2 行标题被截断压成 1 行、UP 主头像复用停留在占位图标、无简介视频错显 UP 主名称、橡皮筋回弹点击跳动、展开简介闪烁与滚动重入无响应等问题。\n- **全 App 评论区纯 UIKit `UITableView` 化**（Build `1157`–`1165`）：\n  - 视频主评论、楼中楼回复、查看对话，以及动态 / 专栏 / 竖屏短视频评论弹窗全部迁移为纯 UIKit `UITableView`，彻底清零评论页 `UIHostingController`。\n  - 引入纯数学确定性算高、Store 增量复用、提前无感预加载分页、单订阅点赞分发、签名跳过冗余重配、头像与九宫格缓存键像素对齐及表情包后台预解码；统一评论弹窗顶部 `.soft` 边缘效果与全站 `gear` 设置图标。\n  - 移除纯 UIKit 迁移后残留的旧版 SwiftUI 死代码，并将 UI 测试桩全量 `#if DEBUG` 隔离出 Release 包（Build `1168`–`1169`）。\n\n---\n\n### 二、播放器交互、Clear 玻璃控件与多端体验升级\n\n- **长按锁定倍速隐藏提醒开关**（关闭 #101，Build `1294`）：\n  - 在 **我的 → 播放设置 → 手势与播放参数** 中新增「锁定倍速时隐藏倍速提醒」开关（默认关闭，纳入设置备份与搜索目录）。\n  - 开启后仅在锁定倍速态（`.locked`）隐藏顶部常驻倍速胶囊，长按加速拖动与恢复提示保持显示；支持再次长按松手或手动切换倍速干净退出锁定态。\n- **Clear 玻璃控件与全屏状态胶囊统一**（Build `1303`–`1304`）：\n  - 播放器操作按钮统一采用 Clear 交互玻璃，移除额外暗底与 UIKit 黑色着色，…",
+      "downloadURL": "https://github.com/Rone89/cilicili/releases/download/v2.3/bili-release-unsigned.ipa",
+      "size": 26951462
     },
     {
       "name": "轻哩 LiLite",
@@ -568,11 +568,11 @@
         {
           "version": "2.3.5",
           "buildVersion": "41",
-          "date": "2026-12-27T04:03:33Z",
+          "date": "2026-12-27T05:19:23Z",
           "localizedDescription": "Fork build of the last public upstream release v2.3.5 with TestFlightKit + AppleAuth wired back in and a fix for TestFlight sign-in being rejected with GrandSlam -29004 (environment mismatch): the login now retries with a fresh device identity. Unsigned IPA; sign before installing.",
           "downloadURL": "https://github.com/hndsonc/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
-          "size": 50480105,
-          "sha256": "4c54196261d1d28b7c3197910ccb300a23132bc02ffa0739351e34cd3c838051",
+          "size": 50486460,
+          "sha256": "15ff1dabfab9591119a71f2dbaee7be329a0ca00274d2f4c2296dd9e90f0759a",
           "minOSVersion": "16.0"
         }
       ],
@@ -584,10 +584,10 @@
         }
       },
       "version": "2.3.5",
-      "versionDate": "2026-12-27T04:03:33Z",
+      "versionDate": "2026-12-27T05:19:23Z",
       "versionDescription": "Fork build of the last public upstream release v2.3.5 with TestFlightKit + AppleAuth wired back in and a fix for TestFlight sign-in being rejected with GrandSlam -29004 (environment mismatch): the login now retries with a fresh device identity. Unsigned IPA; sign before installing.",
       "downloadURL": "https://github.com/hndsonc/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
-      "size": 50480105
+      "size": 50486460
     },
     {
       "name": "3uFPSync-iOS",
@@ -663,10 +663,20 @@
       "title": "iPadn 2.3.5",
       "identifier": "ipadn-2.3.5",
       "caption": "下载已购与历史版本应用",
-      "date": "2026-12-27T04:03:33Z",
+      "date": "2026-12-27T05:19:23Z",
       "tintColor": "3a6ea5",
       "appID": "app.local.iPadn",
       "url": "https://github.com/hndsonc/ipadn/releases/tag/v2.3.5",
+      "notify": false
+    },
+    {
+      "title": "cilicili 2.3",
+      "identifier": "cilicili-2.3",
+      "caption": "原生 SwiftUI B 站客户端",
+      "date": "2026-12-27T04:52:10Z",
+      "tintColor": "00a1d6",
+      "appID": "com.rayc.cilicili",
+      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.3",
       "notify": false
     },
     {
@@ -737,16 +747,6 @@
       "tintColor": "0a84ff",
       "appID": "com.huami.gestultx",
       "url": "https://github.com/huami1314/GestaltX/releases/tag/v1.2.4",
-      "notify": false
-    },
-    {
-      "title": "cilicili 2.2.4",
-      "identifier": "cilicili-2.2.4",
-      "caption": "原生 SwiftUI B 站客户端",
-      "date": "2026-12-22T12:01:27Z",
-      "tintColor": "00a1d6",
-      "appID": "com.rayc.cilicili",
-      "url": "https://github.com/Rone89/cilicili/releases/tag/v2.2.4",
       "notify": false
     },
     {
