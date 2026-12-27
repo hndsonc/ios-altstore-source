@@ -571,8 +571,8 @@
           "date": "2026-12-27T07:33:06Z",
           "localizedDescription": "Local test build for device verification. Source updates will follow after testing passes.",
           "downloadURL": "https://github.com/hndsonc/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
-          "size": 50518778,
-          "sha256": "e1863787269beb5387b7cf96304817e84ac6ac9c35a5f9369684b5362d394ba9",
+          "size": 50519204,
+          "sha256": "208d12942f8f474778b63a32bacda965ed7afae1df37ad1baec9e1a4b4476ac9",
           "minOSVersion": "16.0"
         }
       ],
@@ -587,7 +587,7 @@
       "versionDate": "2026-12-27T07:33:06Z",
       "versionDescription": "Local test build for device verification. Source updates will follow after testing passes.",
       "downloadURL": "https://github.com/hndsonc/ipadn/releases/download/v2.3.5/iPadn-2.3.5-unsigned.ipa",
-      "size": 50518778
+      "size": 50519204
     },
     {
       "name": "3uFPSync-iOS",
