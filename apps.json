@@ -655,9 +655,53 @@
       "versionDescription": "# IPA Decrypt · macOS 1.2.8 / iOS 1.1.7\n\nThis maintenance release improves App Store request diagnostics on both platforms and adds dark and tinted app icons on iOS.\n\n## macOS 1.2.8 (build 20)\n\n- Failed store requests now show redacted Apple failure codes and HTTP status values in error messages and failed processing records. This covers free-license acquisition, version lookup and download requests.\n- Preserve the numeric Apple failure code when a `2059` temporarily-unavailable response triggers a fallback purchase attempt that also fails.\n\n## iOS 1.1.7 (build 17)\n\n- Include the same App Store request diagnostics and retry-code preservation as macOS.\n- Add dark and tinted app icon variants for iOS 18 and later appearance modes. The icons were originally designed and contributed by [@zclg7766-beep](https://github.com/zclg7766-beep) ([#14](https://github.com/Re13orn/IPA-Decrypt/issues/14)).\n\n## Validation\n\n- macOS and iOS Release builds pass.\n- Go tests cover numeric failure-code classification, fallback retry metadata preservation and redaction of raw error text; the offline Swift suite passes.\n- iOS `Assets.car` contains light, `UIAppearanceDark` and `ISAppearanceTintable` 1024×1024 AppIcon renditions.\n- The packaged macOS app passes ad-hoc signature verification and offline startup/helper checks; the DMG is mounted and verified.\n- The unsigned iOS device IPA passes installation-resource and platform checks.\n- Release source, dependency-lock and installation checks pass.\n- T…",
       "downloadURL": "https://github.com/Re13orn/IPA-Decrypt/releases/download/v1.2.9/IPA-Decrypt-iOS-1.1.7-unsigned.ipa",
       "size": 100704056
+    },
+    {
+      "name": "Kazumi",
+      "bundleIdentifier": "com.example.kazumi",
+      "developerName": "Predidit",
+      "subtitle": "基于自定义规则的番剧播放器",
+      "localizedDescription": "基于自定义规则的番剧采集与播放 App，支持流媒体在线观看、弹幕与实时超分辨率。未签名 IPA，侧载签名安装。需要 iOS 15+。\n\n上游仓库：https://github.com/Predidit/Kazumi",
+      "iconURL": "https://raw.githubusercontent.com/hndsonc/ios-altstore-source/main/icons/kazumi.png",
+      "tintColor": "ff8fab",
+      "category": "entertainment",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "2.5.2",
+          "buildVersion": "20502",
+          "date": "2026-12-28T12:51:38Z",
+          "localizedDescription": "Kazumi 2.5.2（上游 2.5.2）。",
+          "downloadURL": "https://github.com/Predidit/Kazumi/releases/download/2.5.2/Kazumi_ios_2.5.2_no_sign.ipa",
+          "size": 31508308,
+          "sha256": "9ea62906e23bfdacae093a67bb3b28b6faf5245a04c5df97fb56a834e9c9d9b6",
+          "minOSVersion": "15.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSPhotoLibraryAddUsageDescription": ""
+        }
+      },
+      "version": "2.5.2",
+      "versionDate": "2026-12-28T12:51:38Z",
+      "versionDescription": "Kazumi 2.5.2（上游 2.5.2）。",
+      "downloadURL": "https://github.com/Predidit/Kazumi/releases/download/2.5.2/Kazumi_ios_2.5.2_no_sign.ipa",
+      "size": 31508308
     }
   ],
   "news": [
+    {
+      "title": "Kazumi 2.5.2",
+      "identifier": "kazumi-2.5.2",
+      "caption": "基于自定义规则的番剧播放器",
+      "date": "2026-12-28T12:51:38Z",
+      "tintColor": "ff8fab",
+      "appID": "com.example.kazumi",
+      "url": "https://github.com/Predidit/Kazumi/releases/tag/2.5.2",
+      "notify": false
+    },
     {
       "title": "YouTube (YTKACE) 21.51.1",
       "identifier": "ytkace-21.51.1",
@@ -746,16 +790,6 @@
       "tintColor": "7c5cff",
       "appID": "com.huami.facet",
       "url": "https://github.com/huami1314/Facet/releases/tag/v0.2.6",
-      "notify": false
-    },
-    {
-      "title": "BiliFast 1.6.2",
-      "identifier": "bilifast-1.6.2",
-      "caption": "主打播放更快的 B 站客户端",
-      "date": "2026-12-20T10:01:04Z",
-      "tintColor": "fb7299",
-      "appID": "com.kaichuan.bilifast",
-      "url": "https://github.com/KaiC5504/BiliFast/releases/tag/v1.6.2-1",
       "notify": false
     }
   ]

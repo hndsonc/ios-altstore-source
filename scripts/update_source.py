@@ -244,6 +244,17 @@ APPS = [
         "asset_pattern": r"^IPA-Decrypt-iOS-[\d.]+-unsigned\.ipa$",
         "asset_template": "IPA-Decrypt-iOS-{v}-unsigned.ipa",
     },
+    {
+        # Multi-platform release; only the iOS no_sign IPA is listed.
+        "slug": "kazumi", "repo": "Predidit/Kazumi", "name": "Kazumi",
+        "developer": "Predidit", "subtitle": "基于自定义规则的番剧播放器",
+        "description": "基于自定义规则的番剧采集与播放 App，支持流媒体在线观看、弹幕与实时超分辨率。未签名 IPA，侧载签名安装。需要 iOS 15+。",
+        "tint": "ff8fab", "category": "entertainment",
+        "icon": "https://raw.githubusercontent.com/Predidit/Kazumi/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+        "screenshots": [],
+        "asset_pattern": r"^Kazumi_ios_[\d.]+_no_sign\.ipa$",
+        "asset_template": "Kazumi_ios_{v}_no_sign.ipa",
+    },
 ]
 
 

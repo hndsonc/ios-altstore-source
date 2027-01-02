@@ -36,4 +36,6 @@ IPA 均直接链接各上游 GitHub Release，未作修改。GitHub Actions 每�
 | 3uFPSync-iOS | 1.0.7 | 17.0 | [soci-art/3uFPSync-iOS](https://github.com/soci-art/3uFPSync-iOS) |
 | IPA Decrypt | 1.1.7 | 16.0 | [Re13orn/IPA-Decrypt](https://github.com/Re13orn/IPA-Decrypt) |
 
+| Kazumi | 2.5.2 | 15.0 | [Predidit/Kazumi](https://github.com/Predidit/Kazumi) |
+
 本源为非官方整理，各软件版权归其原作者所有。
